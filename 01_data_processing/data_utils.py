@@ -1,9 +1,4 @@
-"""Loading, cleaning and normalizing the course data.
-
-Every notebook in the project imports this file, so all parts use exactly the same data.
-The functions are the ones that were used in the Colab notebook (Copy_of_סדנה_מיקרוביום.ipynb),
-moved here unchanged except for paths.
-"""
+"""Loading, cleaning and normalizing the course data. Used by all parts of the project."""
 import os
 import re
 import sys

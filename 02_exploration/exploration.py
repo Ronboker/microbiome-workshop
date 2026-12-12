@@ -1,29 +1,21 @@
 # %% [markdown]
-# <div dir="rtl" align="right">
+# # Part 2: exploration
 #
-# # חלק 2: אקספלורציה - מיקרוביום ומטבולום עם omic חסר
+# In each dataset about 40% of the samples are missing the microbiome or the metabolome. The goal is to estimate
+# the distances between all samples as if both omics were measured.
 #
-# **המשימה:** בכל דאטהסט לכ-40% מהדגימות חסר המיקרוביום או המטבולום. צריך להעריך את המרחקים בין כל הדגימות,
-# כאילו שני ה-omics היו קיימים. המחברת הזו מרכזת את כל האקספלורציה שהרצנו בקולב
-# (`Copy_of_סדנה_מיקרוביום.ipynb` ו-`explore_colab.ipynb`, עכשיו ב-`02_project/archive`, מחוץ ל-repository).
+# * A - first look: basic numbers, species distributions, species correlation heatmaps, study groups
+# * B - by group: composition, diversity, time, PCA, PCoA + PERMANOVA
+# * C - differential abundance (genus, metabolites by KEGG) and consistency across datasets
+# * D - microbiome-metabolome correlations, same subject vs. different subjects
+# * E - batch effect, all datasets together
+# * F - checks for the model: ground truth, single omic, missingness, same-subject samples, feature weights,
+#   consistency of correlations, transfer from Yachida to Erawijantari
+# * G - co-occurrence networks (healthy vs. disease)
+# * H - figures for the slides
 #
-# | חלק | מה |
-# |---|---|
-# | א | היכרות: נתונים יבשים, התפלגות המינים, מפות חום של מינים, התפלגות קבוצות המחקר |
-# | ב | אקספלורציה לפי קבוצות: הרכב, diversity, זמן, PCA, PCoA + PERMANOVA |
-# | ג | differential abundance (genus, מטבוליטים לפי KEGG) ועקביות בין דאטהסטים |
-# | ד | קורלציות מיקרוביום-מטבולום ודמיון בתוך נבדק |
-# | ה | batch effect: כל הדאטהסטים ביחד |
-# | ו | בדיקות שמכוונות את המודל: ground truth, omic יחיד, מנגנון החוסר, תורמים מאותו נבדק, משקל הפיצ'רים, עקביות קורלציות, העברה Yachida → Erawijantari |
-# | ז | רשתות co-occurrence (בריאים מול חולים) |
-# | ח | גרפים למצגת |
-#
-# כל גרף נשמר ל-`results/figures` וכל טבלה ל-`results/tables`.
-#
-# **הרצה:** `python exploration.py` (כדקה). הקובץ בנוי מתאים (`# %%`), כך שאפשר גם להריץ אותו תא אחרי תא
-# ב-VS Code / Spyder / Jupyter, או להעתיק תאים לקולב.
-#
-# </div>
+# Figures are saved in `results/figures` and tables in `results/tables`.
+# Run with `python exploration.py` (about a minute), or cell by cell (`# %%`) in VS Code / Jupyter.
 
 # %%
 import os
@@ -73,12 +65,8 @@ SP = {n: D[n]['sp'].dropna(how='all').rename(columns=du.short_species) for n in 
 print('Loaded', len(NAMES), 'datasets from', config.RAW_DIR)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# # חלק א: היכרות עם הנתונים
-# ## נתונים יבשים
-#
-# </div>
+# # A. First look
+# ## Basic numbers
 
 # %%
 rows = []
@@ -95,13 +83,9 @@ for n in NAMES:
 RES.table(pd.DataFrame(rows).set_index('Dataset'), 'A1_summary')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## התפלגות המינים
-# המינים מוטים מאוד: רוב הערכים כמעט 0, ויש מעט דגימות עם ערכים קיצוניים (עד 17 סטיות תקן מהממוצע).
-# הדגימות האלה עלולות לשלוט ב-PCA של ה-ground truth. בשני דאטהסטי ה-IBD הרבה דגימות נשלטות על ידי מין יחיד.
-#
-# </div>
+# ## Species distribution
+# Species are very skewed: most values are near 0, with a few extreme samples (up to 17 SD above the mean).
+# These samples can dominate the ground-truth PCA. In the two IBD datasets many samples are dominated by one species.
 
 # %%
 rows = []
@@ -130,13 +114,9 @@ plt.tight_layout()
 RES.fig('A2_species_hist')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## מפות חום: מתאם Spearman בין 40 המינים עם השונות הגבוהה ביותר
-# ב-Franzosa יש בלוק dysbiosis מול בלוק Firmicutes בריאים (ציר בריא/חולה). ב-Mars המתאמים חלשים בהרבה.
-# בכל דאטהסט יש זוגות מינים מאותו genus עם ρ > 0.85, כלומר פיצ'רים כמעט כפולים.
-#
-# </div>
+# ## Spearman correlation of the 40 most variable species
+# Franzosa has a dysbiosis block against a block of healthy Firmicutes (a healthy/disease axis); in Mars the
+# correlations are much weaker. Every dataset has pairs of species from the same genus with rho > 0.85, i.e. near-duplicate features.
 
 # %%
 for n in ['FRANZOSA_IBD_2019', 'MARS_IBS_2020']:
@@ -149,12 +129,8 @@ for n in ['FRANZOSA_IBD_2019', 'MARS_IBS_2020']:
     RES.fig(f'A3_species_clustermap_{n}', fig=g.fig)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## התפלגות הדגימות לפי קבוצת מחקר
-# כל הדגימות, ואז רק הדגימות המלאות (שני ה-omics). ב-Erawijantari יש נבדק בריא אחד בלבד.
-#
-# </div>
+# ## Samples per study group
+# All samples, then complete samples only. Erawijantari has a single healthy subject.
 
 # %%
 for title, only_complete in [('all samples', False), ('complete samples only', True)]:
@@ -173,12 +149,8 @@ for title, only_complete in [('all samples', False), ('complete samples only', T
     RES.fig(f"A4_study_groups_{'complete' if only_complete else 'all'}")
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# # חלק ב: אקספלורציה לפי קבוצות
-# ## הרכב ברמת phylum לפי קבוצת מחקר
-#
-# </div>
+# # B. By group
+# ## Phylum composition per study group
 
 # %%
 all_ph = pd.concat([TAXA[n]['phylum'].mean() for n in NAMES], axis=1).mean(axis=1)
@@ -196,12 +168,8 @@ plt.tight_layout()
 RES.fig('B1_phylum_composition')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## מדדי סיכום לפי קבוצות (ממוצע לכל אדם)
-# Shannon לפי קבוצת גיל ולפי קבוצת מחקר, PC1 של המטבולום לפי קבוצת מחקר, ו-Shannon לאורך הזמן בדאטהסטים האורכיים.
-#
-# </div>
+# ## Summary metrics by group (one value per person)
+# Shannon by age group and by study group, metabolome PC1 by study group, and Shannon over time in the longitudinal datasets.
 
 # %%
 for by, color in [('Age_group', 'skyblue'), ('Study.Group', 'salmon')]:
@@ -245,11 +213,7 @@ plt.tight_layout()
 RES.fig('B4_longitudinal_shannon_over_time')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## בריאים מול חולים: 12 המטבוליטים שהכי מבדילים (Franzosa)
-#
-# </div>
+# ## Healthy vs. disease: the 12 most different metabolites (Franzosa)
 
 # %%
 name, omic = 'FRANZOSA_IBD_2019', 'mtb'
@@ -265,11 +229,7 @@ plt.suptitle(f'{short_names[name]} ({omic}, normalized): top-12 metabolites, hea
 RES.fig('B5_franzosa_top12_metabolites_healthy_vs_disease')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## PCA על הדאטה המנורמל, צבוע לפי קבוצת מחקר
-#
-# </div>
+# ## PCA of the normalized data, colored by study group
 
 # %%
 for omic, title in [('sp', 'Microbiome (CLR)'), ('mtb', 'Metabolome (log + z)')]:
@@ -289,11 +249,7 @@ for omic, title in [('sp', 'Microbiome (CLR)'), ('mtb', 'Metabolome (log + z)')]
     RES.fig(f'B6_pca_{omic}_by_study_group')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## PCoA על מרחקי Bray-Curtis, PERMANOVA, ומרחק ממוצע בין קבוצות
-#
-# </div>
+# ## PCoA (Bray-Curtis), PERMANOVA, and mean distance between groups
 
 # %%
 BC, rows = {}, []
@@ -331,13 +287,9 @@ RES.table(BCG.pivot_table(index=['dataset', 'group A'], columns='group B', value
           'B8_braycurtis_between_groups', round_=3)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# # חלק ג: differential abundance
-# Mann-Whitney בין חולים לבריאים (ממוצע לכל אדם), עם תיקון FDR (Benjamini-Hochberg). רק דאטהסטים עם 5 נבדקים
-# בריאים לפחות. genus ב-CLR; מטבוליטים ב-log+z, ומותאמים בין דאטהסטים לפי KEGG.
-#
-# </div>
+# # C. Differential abundance
+# Mann-Whitney between disease and healthy (one mean per person), with Benjamini-Hochberg FDR. Only datasets with
+# at least 5 healthy subjects. Genus in CLR; metabolites in log+z, matched across datasets by KEGG id.
 
 # %%
 DA_NAMES = [n for n in NAMES if T[n].drop_duplicates('Subject')['is_healthy'].sum() >= 5]
@@ -391,13 +343,9 @@ plt.title('Metabolites (by KEGG) found in >=3 datasets'); plt.tight_layout()
 RES.fig('C4_mtb_kegg_consistency_heatmap')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# # חלק ד: קורלציות מיקרוביום-מטבולום ודמיון בתוך נבדק
-# Spearman בין genus (CLR, prevalence ≥ 20%) למטבוליטים (log+z) על הדגימות המלאות, ו-Mantel r בין מרחקי
-# המיקרוביום למרחקי המטבולום. הקשר בין שני ה-omics חלש: Mantel r ≤ 0.37 בכל הדאטהסטים.
-#
-# </div>
+# # D. Microbiome-metabolome correlations
+# Spearman between genera (CLR, prevalence >= 20%) and metabolites (log+z) on complete samples, and Mantel r between
+# the microbiome and metabolome distances. The link is weak: Mantel r <= 0.37 in every dataset.
 
 # %%
 CORR, rows = {}, []
@@ -452,13 +400,9 @@ plt.tight_layout()
 RES.fig('D4_within_vs_between_subject')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# # חלק ה: batch effect - כל הדאטהסטים ביחד
-# מחברים את כל הדגימות על המינים המשותפים לכל 6 הדאטהסטים (CLR בתוך כל דאטהסט), לפני ואחרי מירכוז בתוך כל
-# דאטהסט. PERMANOVA על מרחק אוקלידי ב-CLR (Aitchison) עם שתי תוויות: דאטהסט ובריא/חולה.
-#
-# </div>
+# # E. Batch effect
+# All samples on the species shared by the 6 datasets (CLR within each dataset), before and after centering within
+# each dataset. PERMANOVA on the Euclidean distance in CLR space (Aitchison) with two labels: dataset and healthy/disease.
 
 # %%
 P = du.pooled_species(D, T, NAMES)
@@ -498,16 +442,12 @@ RES.fig('E3_all_datasets_pca_pcoa')
 RES.table(pd.DataFrame(rows).set_index('view'), 'E3_silhouette')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
+# # F. Checks for the model
+# Ground truth: species + metabolites -> StandardScaler -> PCA(2) -> Euclidean distance, on complete samples only.
+# Score: Mantel r between estimated and true distances.
 #
-# # חלק ו: בדיקות שמכוונות את המודל
-# מכאן הבדיקות קשורות ישירות למשימה. תזכורת ל-ground truth: מינים + מטבוליטים → StandardScaler → PCA(2) →
-# מרחק אוקלידי, על הדגימות **המלאות** בלבד. מדד ההצלחה: Mantel r בין המרחק המשוער למרחק האמיתי.
-#
-# ## ו1: ה-ground truth - כמה שונות הוא מסביר ומי שולט בו
-# סכום ריבועי ה-loadings של המינים בכל PC = החלק של המיקרוביום באותו PC.
-#
-# </div>
+# ## F1. Ground truth: explained variance and which omic dominates
+# Sum of squared species loadings in each PC = the microbiome's share of that PC.
 
 # %%
 GT, rows = {}, []
@@ -534,12 +474,8 @@ GT_TAB = pd.DataFrame(rows).set_index('Dataset')
 RES.table(GT_TAB, 'F1_ground_truth')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## ו2: כמה טוב כל omic לבד משחזר את ה-ground truth
-# ה-omic עם ה-r הגבוה הוא ה-omic השולט. דגימה שחסר לה בדיוק ה-omic הזה היא המקרה הקשה.
-#
-# </div>
+# ## F2. How well each omic alone recovers the ground truth
+# The omic with the higher r is the dominant one; a sample missing exactly that omic is the hard case.
 
 # %%
 rows = []
@@ -555,11 +491,7 @@ plt.tight_layout()
 RES.fig('F2_single_omic_vs_ground_truth')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## ו3: האם דגימות של אותו אדם קרובות יותר גם במרחב ה-ground truth? (Mars, iHMP)
-#
-# </div>
+# ## F3. Are samples of the same person closer in ground-truth space? (Mars, iHMP)
 
 # %%
 rows = []
@@ -576,13 +508,9 @@ for n in du.LONGITUDINAL:
 RES.table(pd.DataFrame(rows).set_index(['dataset', 'distance']), 'F3_within_vs_between_subject_gt')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## ו4: האם החוסר אקראי?
-# הסטטוס של כל דגימה (שני ה-omics / רק מינים / רק מטבוליטים) מול קבוצת המחקר (chi-square), הגיל
-# (Kruskal-Wallis) והזמן. p גדול = אין עדות לקשר, והחוסר נראה אקראי (MCAR), כך שסימולציה של חוסר אקראי ב-CV מייצגת.
-#
-# </div>
+# ## F4. Is the missingness random?
+# Status of each sample (both omics / species only / metabolites only) vs. study group (chi-square), age
+# (Kruskal-Wallis) and time. A large p means no evidence of a link, so random masking in CV is representative.
 
 # %%
 rows = []
@@ -607,13 +535,9 @@ RES.table(pd.crosstab(T['ERAWIJANTARI_GASTRIC_CANCER_2020']['Study.Group'],
                       du.missing_status(T['ERAWIJANTARI_GASTRIC_CANCER_2020'])), 'F4_erawijantari_group_x_status')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## ו5: האם ה-omic החסר קיים בדגימה אחרת של אותו נבדק? (Mars, iHMP)
-# אם כמעט לכל דגימה חסרה יש "תורם" מאותו אדם, זה מקור מידע חזק יותר מהקשר החלש בין ה-omics.
-# בגרף של ה-GNN זה מתורגם לצומת לכל נבדק.
-#
-# </div>
+# ## F5. Does the same subject have the missing omic in another sample? (Mars, iHMP)
+# If almost every incomplete sample has a "donor" from the same person, that is a stronger source of information
+# than the weak link between the omics. In the GNN this becomes a subject node.
 
 # %%
 def time_value(t):
@@ -644,13 +568,9 @@ RES.table(summary, 'F5_same_subject_donors')
 print('time gap units: Mars = timepoints, iHMP = weeks')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## ו6: אילו פיצ'רים קובעים את ה-ground truth?
-# לכל פיצ'ר: החלק שלו בשונות של 2 ה-PCs, $w_j = \sum_k \lambda_k v_{jk}^2 / (\lambda_1 + \lambda_2)$.
-# אם מעט פיצ'רים קובעים את רוב ה-PCs, שגיאה בהשלמה שלהם עולה הרבה, ואפשר להשתמש ב-$w_j$ כמשקל ב-loss.
-#
-# </div>
+# ## F6. Which features drive the ground truth?
+# Each feature's share of the variance of the 2 PCs: w_j = sum_k lambda_k v_jk^2 / (lambda_1 + lambda_2).
+# If a few features dominate, errors in imputing them matter most, and w_j could be used as a loss weight.
 
 # %%
 FEATURE_W, rows = {}, []
@@ -680,14 +600,10 @@ top8 = pd.concat({du.SHORT[n]: FEATURE_W[n].head(8).rename(index=lambda c: str(c
 RES.table(top8, 'F6_top8_features_per_dataset', round_=3)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## ו7: האם קשרי מין-מטבוליט חוזרים בין דאטהסטים?
-# לכל זוג דאטהסטים: מינים משותפים (prevalence ≥ 20% בשניהם) ומטבוליטים משותפים לפי KEGG. משווים את מטריצות
-# ה-Spearman: קורלציה בין ערכי ה-ρ, ואחוז הזוגות עם אותו סימן (מבין אלה עם |ρ| > 0.2 בשניהם).
-# בפועל רק Yachida ו-Erawijantari חולקים מספיק מזהי KEGG.
-#
-# </div>
+# ## F7. Do species-metabolite correlations repeat across datasets?
+# For each pair of datasets: shared species (prevalence >= 20% in both) and shared metabolites (by KEGG id). Compare the
+# Spearman matrices: correlation between rho values, and the share of pairs with the same sign (among |rho| > 0.2 in both).
+# In practice only Yachida and Erawijantari share enough KEGG ids.
 
 # %%
 KEGG = {n: du.kegg_of(n, D) for n in NAMES}
@@ -735,13 +651,9 @@ if ASSOC:
     RES.fig('F7_correlation_consistency_scatter')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## ו8: האם Yachida עוזר לנבא מטבוליטים ב-Erawijantari?
-# שני המחקרים היפניים מדדו מטבולום באותה פלטפורמה. Ridge מנבא את המטבוליטים המשותפים (KEGG, log+z) מהמינים
-# המשותפים (CLR), ותמיד מעריכים על Erawijantari (CV של 5 folds), Spearman לכל מטבוליט.
-#
-# </div>
+# ## F8. Does Yachida help predict Erawijantari metabolites?
+# Both Japanese studies used the same metabolomics platform. Ridge predicts the shared metabolites (KEGG, log+z) from
+# the shared species (CLR), always evaluated on Erawijantari (5-fold CV), Spearman per metabolite.
 
 # %%
 A, B = 'YACHIDA_CRC_2019', 'ERAWIJANTARI_GASTRIC_CANCER_2020'
@@ -783,14 +695,10 @@ plt.legend(); plt.title('Does Yachida help predict Erawijantari metabolites?')
 RES.fig('F8_transfer_yachida_to_erawijantari')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# # חלק ז: רשתות co-occurrence בין מיקרוביום למטבולום
-# 50 המינים ו-50 המטבוליטים עם השונות הגבוהה ביותר (דאטה מנורמל, דגימות מלאות), קשת = Spearman |r| ≥ 0.6.
-# ירוק = מין, טורקיז = מטבוליט, אדום = מתאם חיובי, כחול = שלילי. צמתים בלי קשת מוסרים.
-# **הסתייגות:** הסף לא מתוקן לריבוי השוואות (~5,000 זוגות ברשת), ובקבוצות קטנות חלק מהקשרים מקריים.
-#
-# </div>
+# # G. Co-occurrence networks
+# The 50 most variable species and 50 most variable metabolites (normalized data, complete samples); edge = Spearman |r| >= 0.6.
+# Green = species, teal = metabolite, red = positive, blue = negative. Nodes without edges are removed.
+# The threshold is not corrected for multiple testing (~5,000 pairs per network), so some edges in small groups are chance.
 
 # %%
 def cooccurrence_network(n, healthy_only=True, min_corr=0.6, top_n=50):
@@ -858,12 +766,8 @@ for n in NAMES:
 RES.table(pd.DataFrame(net_rows), 'G_network_summary', index=False)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# # חלק ח: גרפים למצגת
-# שני הגרפים שהיו ב-`slide_figures.py` עם מספרים שהועתקו ידנית, עכשיו מחושבים ישירות מהטבלאות שלמעלה.
-#
-# </div>
+# # H. Figures for the slides
+# Computed from the tables above.
 
 # %%
 plt.rcParams.update({'font.size': 16, 'axes.spines.top': False, 'axes.spines.right': False})

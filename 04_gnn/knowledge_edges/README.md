@@ -1,82 +1,53 @@
-# קשתות ידע ביולוגי: NJC19 ו-KEGG
+# Knowledge edges (NJC19, KEGG)
 
-מטרה: להוסיף לגרף של GRAPE קשתות מין ↔ מטבוליט שמגיעות מידע ביולוגי ידוע, ולא מהדאטה עצמו.
+Species–metabolite edges from prior biological knowledge, to add to the GRAPE graph.
 
-## הקבצים
+- `build_njc19_edges.py` – edges from NJC19 (Lim et al. 2020). Runs offline.
+- `kegg_fetch.py` – downloads pathway data from KEGG. Needs internet access to rest.kegg.jp, so run it in Colab. Not run yet.
+- `build_kegg_edges.py` – builds edges from the KEGG download. Runs offline.
 
-| קובץ | מה הוא עושה | איפה מריצים |
-|---|---|---|
-| `build_njc19_edges.py` | בונה קשתות מ-NJC19 (מה-zip שהורדת) | בכל מקום, בלי אינטרנט |
-| `kegg_fetch.py` | שולף נתונים גולמיים מ-KEGG ושומר CSV | **Colab** (צריך אינטרנט) |
-| `build_kegg_edges.py` | בונה קשתות מהקבצים ש-`kegg_fetch.py` שלף | בכל מקום, בלי אינטרנט |
-| `data/knowledge_edges/` | הפלט של NJC19 (כבר הורץ) | — |
+## Running
 
-## איך מריצים
+From the code folder:
 
 ```bash
-# NJC19, מתוך תיקיית הקוד (או: bash run_all.sh 4). הפלט נכתב ל-data/knowledge_edges, והכיסוי מועתק ל-results/
 python 04_gnn/knowledge_edges/build_njc19_edges.py --data data/raw \
     --njc19 data/external/NJC19/NJC19_network_data_and_code.zip --out data/knowledge_edges
+```
 
-# KEGG, שלב 1: רק ב-Colab (צריך גישה ל-rest.kegg.jp, שחסומה בסביבת ההרצה המקומית; עדיין לא הורץ)
-!python kegg_fetch.py --data <DATA>/raw --out kegg_raw
-# KEGG, שלב 2: אחרי שמורידים את kegg_raw לתיקייה הזו
+KEGG:
+
+```bash
+python kegg_fetch.py --data ../../data/raw --out kegg_raw       # needs internet
 python build_kegg_edges.py --data ../../data/raw --kegg kegg_raw --out ../../data/knowledge_edges
 ```
 
-## קבצי הפלט של NJC19 (בתיקייה `data/knowledge_edges/`)
+## NJC19 output (`data/knowledge_edges/`)
 
-| קובץ | תוכן |
-|---|---|
-| `njc19_activities_raw.csv` | כל 9,136 הפעילויות ב-NJC19, כולל השליליות. בלי סינון, לבדיקה |
-| `njc19_species_map.csv` | כל עמודת מין אצלנו: לאיזה מין ב-NJC19 היא מופתה ואיך (או למה לא) |
-| `njc19_metabolite_map.csv` | כל עמודת מטבוליט אצלנו: לאיזו תרכובת היא מופתה, לפי KEGG או לפי שם |
-| `njc19_edges.csv` | **הקשתות עצמן**: dataset, עמודת מין, עמודת מטבוליט, produces, consumes, מספר מקורות |
-| `njc19_coverage.csv` | כיסוי לכל דאטה-סט |
+- `njc19_edges.csv` – the edges: dataset, species column, metabolite column, produces / consumes, number of sources
+- `njc19_species_map.csv`, `njc19_metabolite_map.csv` – how each of our columns was mapped (or why not)
+- `njc19_coverage.csv` – coverage per dataset
+- `njc19_activities_raw.csv` – all NJC19 activities, unfiltered
 
-## כיסוי NJC19
-
-| דאטה-סט | מינים שמופו | מטבוליטים שמופו | קשתות |
+| Dataset | Species mapped | Metabolites mapped | Edges |
 |---|---|---|---|
-| Erawijantari | 69/187 (37%) | 82/187 (44%) | 266 |
-| Franzosa | 61/147 (42%) | 23/147 (16%) | 147 |
-| MARS | 65/174 (37%) | 21/24 (88%) | 285 |
-| Wang | 69/157 (44%) | 20/157 (13%) | 228 |
-| Yachida | 67/159 (42%) | 74/159 (47%) | 257 |
-| iHMP | 49/107 (46%) | 8/107 (7%) | 6 |
+| Erawijantari | 69/187 | 82/187 | 266 |
+| Franzosa | 61/147 | 23/147 | 147 |
+| Mars | 65/174 | 21/24 | 285 |
+| Wang | 69/157 | 20/157 | 228 |
+| Yachida | 67/159 | 74/159 | 257 |
+| iHMP | 49/107 | 8/107 | 6 |
 
-סה"כ 1,189 קשתות: 806 ייצור, 300 צריכה, 83 גם וגם. ב-256 מהן הראיה היא רק ברמת הסוג (genus).
+1,189 edges in total. Coverage is partial: many species are unnamed (e.g. `sp900548245`), NJC19 has only 266 small
+molecules, and most iHMP metabolites are unidentified, so NJC19 does not help there.
 
-**למה הכיסוי חלקי:**
-- **מינים:** 340 עמודות הן מינים בלי שם (למשל `sp900548245`). אין להם רשומה ב-NJC19. עוד 211 עמודות הן מינים עם שם ש-NJC19 לא מכיר.
-- **מטבוליטים:** NJC19 מכיל 266 מולקולות קטנות בלבד. רובן חומצות שומן קצרות שרשרת, סוכרים, חומצות אמינו וחומצות מרה. מטבוליטים אחרים, כמו ליפידים, לא מכוסים.
-- **iHMP:** רוב המטבוליטים לא מזוהים (`HILp_QI12177__NA`), ולכן כמעט אין קשתות. NJC19 לא יעזור בדאטה-סט הזה.
+## Main choices
 
-**מה הכי מחובר:** לקטט (160 קשתות), סוקצינט (139), פרופיונט (131), אצטט (126), בוטיראט (109). אלה תוצרי התסיסה המרכזיים במעי, וזה הגיוני ביולוגית.
+- GTDB genus names are converted to NCBI names (e.g. Phocaeicola → Bacteroides), only when the NCBI name exists in NJC19.
+- Only positive activities (produces / consumes) become edges.
+- Unnamed species are not mapped.
+- Metabolites are matched by KEGG id first, then by name (L-/D- prefixes removed, "X acid" = "X-ate").
+- Edges are built within each dataset only.
+- KEGG: global overview maps are removed, and metabolites in more than 30 pathways get no edges.
 
-## כל ההחלטות והסיבות
-
-| # | החלטה | למה |
-|---|---|---|
-| 1 | טבלת המרה ידנית של שמות סוגים מ-GTDB ל-NCBI (למשל Phocaeicola → Bacteroides) | הדאטה שלנו בטקסונומיית GTDB, ו-NJC19 בשמות NCBI. ההמרה מוסיפה 54 עמודות ממופות (ועוד 15 מהמרות ברמת המין). ההמרה מתבצעת רק אם השם המומר קיים ב-NJC19 |
-| 1b | 3 המרות ברמת המין (Agathobacter rectalis → Eubacterium rectale, Bariatricus comes → Coprococcus comes, Ruminiclostridium siraeum → Eubacterium siraeum) | גם שם המין השתנה, ואלה יצרני בוטיראט מרכזיים |
-| 2 | רק פעילויות חיוביות (ייצור/צריכה) הופכות לקשת. לא שליליות `(-)` ולא פירוק מקרומולקולות | `(-)` פירושו "לא קורה". מקרומולקולות לא נמדדות אצלנו |
-| 3 | הסרת סיומות GTDB (Blautia_A → Blautia) | GTDB מפצל סוג אחד ב-NCBI לכמה סוגים. ב-NJC19 זה אותו סוג |
-| 4 | מינים בלי שם (`sp…`) לא ממופים | אין להם רשומה ב-NJC19. ניחוש לפי סוג היה מכניס רעש |
-| 5 | בהתאמה לפי שם: הסרת L-/D-, ו-"X acid" = "X-ate" | אותה מולקולה. במדידה במעי לא מבחינים בין הצורות |
-| 6 | קודם KEGG, ורק אחר כך שם | KEGG חד-ערכי. התאמות לפי שם מסומנות `name` בקובץ המיפוי, ויש רק 10 כאלה. כדאי לעבור עליהן |
-| 7 | קשת רק בתוך אותו דאטה-סט | בגרף כל דאטה-סט מחזיק צמתי פיצ'ר משלו |
-| K1–K2 | השהיה של 0.4 שניות בין בקשות ל-KEGG. עד 3 זנים לכל מין | מגבלת הקצב של KEGG. פשרה בין כיסוי לזמן ריצה |
-| K3–K4 | שם מין = שתי המילים הראשונות. מסלול ספציפי לאורגניזם (eco00010) הופך למסלול הכללי (map00010) | כדי שיהיה אפשר להשוות מסלולים של מין למסלולים של מטבוליט |
-| K5 | הסרת מפות הסקירה הגלובליות (map011xx, map012xx) | הן מכילות כמעט הכול, ובלעדי ההסרה כל מין היה מחובר לכל מטבוליט |
-| K6 | מטבוליט שמופיע ביותר מ-30 מסלולים לא מקבל קשתות | מטבוליטים "מרכזיים" מחברים את כל המינים. הסף נקבע מראש ולא כוונן |
-
-## ההבדל בין שני המקורות
-
-- **NJC19** אומר שיש ראיה בספרות שהמין **מייצר או צורך** את המטבוליט. הקשתות ספציפיות, אבל מעטות.
-- **KEGG** אומר שלמין **יש גנים** של מסלול שהמטבוליט משתתף בו. אלה הרבה יותר קשתות, אבל פחות ספציפיות. העמודה `density_pct` ב-`kegg_coverage.csv` מראה איזה אחוז מהזוגות קיבלו קשת. אם הוא קרוב ל-100%, הקשתות לא אומרות כלום.
-
-## בדיקות שנעשו
-
-- `build_njc19_edges.py` הורץ על הדאטה האמיתי, והפלט ב-`data/knowledge_edges/`.
-- `kegg_fetch.py` ו-`build_kegg_edges.py` נבדקו עם תגובות KEGG מדומות (שני אורגניזמים ושני מטבוליטים), כדי לוודא שהקוד רץ מקצה לקצה ושההמרות נכונות. על KEGG האמיתי הם עוד לא הורצו, כי צריך אינטרנט.
+KEGG edges only mean that the species has genes of a pathway the metabolite is in, so they are denser and less specific than NJC19.

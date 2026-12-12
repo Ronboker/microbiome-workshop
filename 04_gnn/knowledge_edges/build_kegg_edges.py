@@ -1,16 +1,16 @@
 """
 build_kegg_edges.py
 ===================
-בונה קשתות מין <-> מטבוליט מהקבצים הגולמיים ש-kegg_fetch.py שלף מ-KEGG (בלי אינטרנט).
+Builds species <-> metabolite edges from the raw files that kegg_fetch.py downloaded from KEGG (offline).
 
-הכלל: קשת בין מין למטבוליט אם יש לפחות מסלול (pathway) אחד שמופיע גם בגנום של המין וגם
-ברשימת המסלולים של המטבוליט. המשקל = מספר המסלולים המשותפים.
+Rule: an edge between a species and a metabolite if at least one pathway appears both in the species' genome and
+in the metabolite's pathway list. Weight = number of shared pathways.
 
-שימו לב לחולשה של המקור הזה (בניגוד ל-NJC19): KEGG אומר שלמין *יש גנים* של מסלול שבו המטבוליט
-משתתף, לא שהמין מייצר או צורך אותו בפועל. לכן הקשתות כאן צפופות ופחות ספציפיות.
+Note the weakness of this source (unlike NJC19): KEGG says the species *has genes* of a pathway the metabolite
+takes part in, not that the species actually produces or consumes it. So these edges are dense and less specific.
 
-הרצה:
-  python build_kegg_edges.py --data <תיקיית הדאטה> --kegg kegg_raw --out out
+Usage:
+  python build_kegg_edges.py --data <data folder> --kegg kegg_raw --out out
 """
 import argparse
 import os
@@ -20,21 +20,21 @@ import pandas as pd
 
 from build_njc19_edges import DATASETS, gtdb_species_name, read_columns
 
-# DECISION K5: מסירים את מפות הסקירה הגלובליות של KEGG (map01100 Metabolic pathways, map01110,
-# map01120, map01200 וכו' - כל מה שמתחיל ב-map011 או map012).
-# הסיבה: אלה מפות-על שמכילות כמעט כל מטבוליט וכמעט כל חיידק, כך שבלי ההסרה כמעט כל מין
-# היה מחובר כמעט לכל מטבוליט, והקשת לא הייתה אומרת כלום.
+# DECISION K5: remove KEGG's global overview maps (map01100 Metabolic pathways, map01110,
+# map01120, map01200, etc. - everything starting with map011 or map012).
+# Reason: these maps contain almost every metabolite and almost every bacterium, so without removing them almost
+# every species would be linked to almost every metabolite, and an edge would mean nothing.
 GLOBAL_MAPS = re.compile(r'^map01[12]\d\d$')
 
-# DECISION K6: מטבוליט שמופיע ביותר מ-MAX_PATHWAYS מסלולים לא מקבל קשתות (למשל ATP, מים, CO2).
-# הסיבה: מטבוליטים "מרכזיים" כאלה משתתפים בהכול, ויחברו את כל המינים. הסף נקבע מראש ולא כוונן.
+# DECISION K6: a metabolite in more than MAX_PATHWAYS pathways gets no edges (e.g. ATP, water, CO2).
+# Reason: such hub metabolites take part in everything and would connect all species. The threshold was set in advance, not tuned.
 MAX_PATHWAYS = 30
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', required=True)
-    ap.add_argument('--kegg', required=True, help='התיקייה ש-kegg_fetch.py יצר')
+    ap.add_argument('--kegg', required=True, help='folder created by kegg_fetch.py')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -57,7 +57,7 @@ def main():
         mt_cols = read_columns(os.path.join(d, 'mtb.tsv'))
         mp = pd.read_csv(os.path.join(d, 'mtb.map.tsv'), sep='\t', dtype=str).drop_duplicates('Compound').set_index('Compound')
 
-        # מטבוליט -> KEGG (אותו כלל כמו בפייפליין: קודם מקובץ ה-map, אחר כך מתחילת שם העמודה)
+        # metabolite -> KEGG (same rule as the pipeline: first from the map file, then from the start of the column name)
         mt_kegg = {}
         for c in mt_cols:
             k = mp['KEGG'].get(c) if 'KEGG' in mp.columns and c in mp.index else None
@@ -83,13 +83,13 @@ def main():
         cov.append({'dataset': ds, 'n_species': len(sp_cols), 'species_in_kegg': len(sp_name),
                     'n_metabolites': len(mt_cols), 'metabolites_in_kegg': len(mt_kegg),
                     'n_edges': n_e,
-                    # צפיפות: איזה אחוז מהזוגות האפשריים קיבלו קשת. אם זה קרוב ל-100% הקשתות לא אינפורמטיביות.
+                    # density: share of possible pairs that got an edge. Close to 100% means the edges are not informative.
                     'density_pct': round(100 * n_e / n_pairs, 1) if n_pairs else 0.0})
 
     pd.DataFrame(edges).to_csv(os.path.join(a.out, 'kegg_edges.csv'), index=False)
     cov = pd.DataFrame(cov)
     cov.to_csv(os.path.join(a.out, 'kegg_coverage.csv'), index=False)
-    print(f'מטבוליטים שהוסרו כ"מרכזיים" (>{MAX_PATHWAYS} מסלולים): {sorted(hubs)}')
+    print(f'metabolites removed as hubs (>{MAX_PATHWAYS} pathways): {sorted(hubs)}')
     print(cov.to_string(index=False))
 
 

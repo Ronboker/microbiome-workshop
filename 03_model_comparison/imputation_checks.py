@@ -17,10 +17,9 @@ Checks (each one can be switched on/off in CONFIG):
  10. metric_robust   - do model rankings survive other distances + per-feature Spearman?
  11. code_sanity     - non-finite predictions, below-detection predictions, timing per condition
 
-Usage in Colab:
-    !pip -q install lightgbm statsmodels
+Usage (model_comparison.py runs it with the project data):
     import imputation_checks as ic
-    res = ic.main()                         # real data (edit DATA_DIR / DATASETS below)
+    res = ic.main()                         # real data (set DATA_DIR below)
     res = ic.main(use_synthetic=True)       # smoke test, ~2-4 min
 
 To test YOUR OWN imputers instead of the built-in ones, pass
@@ -54,7 +53,7 @@ except ImportError:
 # =============================================================================
 # CONFIG - edit here
 # =============================================================================
-DATA_DIR = "/content/drive/MyDrive/Workshop in Microbiome/data"  # set from config.RAW_DIR in model_comparison.py
+DATA_DIR = "../data/raw"  # model_comparison.py sets this from config.py
 OUT_DIR = DATA_DIR  # CSVs are written here
 
 # short name -> folder under DATA_DIR. Folder layout assumed (borenstein-lab
@@ -98,8 +97,7 @@ CONFIG = dict(
 # Data loading
 # =============================================================================
 def _read_tsv(path):
-    # the sample id is the "Sample" column when there is one (in Erawijantari's metadata the first column
-    # is "Dataset"); otherwise the first column. This was a patch in the Colab cell, now part of the module.
+    # sample id = the "Sample" column if there is one (in Erawijantari the first column is "Dataset")
     df = pd.read_csv(path, sep="\t")
     df = df.set_index("Sample") if "Sample" in df.columns else df.set_index(df.columns[0])
     df.index = df.index.astype(str)
@@ -114,8 +112,7 @@ def load_dataset(short_name, base=DATA_DIR):
     mt = _read_tsv(f"{d}/mtb.tsv")
     meta = _read_tsv(f"{d}/metadata.tsv")
     idx = sp.index.intersection(mt.index).intersection(meta.index)
-    # FIX (2026-12-12): samples whose species or metabolite row is entirely NaN are the samples that are
-    # missing an omic. Before this fix they were filled with 0 below and treated as complete samples.
+    # keep only complete samples (a row that is all NaN = that omic is missing)
     complete = sp.loc[idx].notna().any(axis=1) & mt.loc[idx].notna().any(axis=1)
     idx = idx[complete.values]
     sp = sp.loc[idx].apply(pd.to_numeric, errors="coerce").fillna(0).clip(lower=0)

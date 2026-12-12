@@ -1,27 +1,21 @@
 # %% [markdown]
-# <div dir="rtl" align="right">
+# # Part 3: model comparison
 #
-# # חלק 3: השוואת מודלים - baselines ו-benchmark
+# All the comparisons of simple models, on the same ground truth and score (Mantel r):
 #
-# כל ההשוואות בין מודלים פשוטים שהרצנו בקולב, על אותו ground truth ואותו מדד (Mantel r):
+# * 3.1 Naive baselines with simulated missingness (10-60%): mean / KNN / Ridge / PLS
+# * 3.2 Benchmark with subject-grouped CV, 3 seeds, raw vs. log input
+# * 3.3 Comparison to the numbers in the project document (3 vs. 5 folds, ridge_imp vs. direct ridge)
+# * 3.4 Input transforms: zero/floor indicators and clipping
+# * 3.5 All the simple models from the course, evaluated as in the submission, with Mantel permutation tests and Friedman / Wilcoxon
+# * 3.6 Using other samples of the same subject (Mars, iHMP)
+# * 3.7 Robustness checks (`imputation_checks.py`)
 #
-# | סעיף | מה | בקולב |
-# |---|---|---|
-# | 3.1 | baselines נאיביים על חוסר מדומה (10%–60%): mean / KNN / Ridge / PLS | בדיקה 3 |
-# | 3.2 | benchmark עם CV לפי נבדק, 3 seeds, קלט raw מול log | בדיקה 4 |
-# | 3.3 | אבחון: 3 מול 5 folds ו-ridge שמשלים מול ridge ישיר, מול המספרים מהמסמך | "אבחון" |
-# | 3.4 | האם סימון אפסים/רצפה וחיתוך ערכים קיצוניים עוזרים? | בדיקה 4ב |
-# | 3.5 | כל המודלים הפשוטים מהקורס, PCA כמו בהגשה, מבחן מנטל עם פרמוטציות, דירוג ומבחנים סטטיסטיים | בדיקה 4ד / 4 מלאה |
-# | 3.6 | מידע מאותו נבדק (Mars, iHMP): subject_mean מול KNN / RF | בדיקה 11 |
-# | 3.7 | בדיקות רובסטיות ושפיות (`imputation_checks.py`) | תאי imputation_checks |
+# Evaluation (3.2-3.6): complete samples only, ground truth computed on all complete samples of the dataset.
+# In each fold the models are trained on train only; in the test samples one omic is hidden and recovered.
+# Scenarios: `species_only`, `mtb_only`, and `mixed` (alternating, closest to the real test set).
 #
-# **ההערכה (בכל הסעיפים 3.2–3.6):** רק דגימות מלאות. ה-ground truth מחושב על כל הדגימות המלאות של הדאטהסט.
-# בכל fold המודלים לומדים רק על ה-train, ובדגימות ה-test מסתירים omic אחד ומשחזרים אותו. שלושה תרחישים:
-# רק מינים נצפו (`species_only`), רק מטבוליטים (`mtb_only`), וחצי-חצי (`mixed`, הכי דומה לסט הבדיקה).
-#
-# ⏱️ הרצה: `python model_comparison.py > results/model_comparison_log.txt` (כשעה על 2–4 מעבדים, רובה בסעיף 3.5).
-#
-# </div>
+# Run: `python model_comparison.py > results/model_comparison_log.txt` (about an hour, mostly 3.5).
 
 # %%
 import os
@@ -75,14 +69,10 @@ for n in NAMES:
           f"subjects = {COMPLETE[n]['meta']['Subject'].nunique()}")
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 3.1 baselines נאיביים על חוסר מדומה
-# על הדגימות המלאות מסתירים omic אחד (באקראי) ב-10%–60% מהדגימות, ומשלימים: **mean** ו-**KNN** (כמו במחברת
-# הקורס), ו-**Ridge** / **PLS** שלומדים על הדגימות המלאות לחזות omic אחד מהשני. אחר כך PCA על הכול ומרחקים.
-# כל אחוז חוזר 5 פעמים. **הערה:** ה-PCA מותאם מחדש על הדאטה המושלם, אז זה מעט אופטימי.
-#
-# </div>
+# ## 3.1 Naive baselines with simulated missingness
+# In the complete samples, one omic is hidden at random in 10-60% of the samples and filled in with mean or KNN
+# or with Ridge / PLS trained on the complete samples. Then PCA on everything and
+# distances. Each rate is repeated 5 times. Note: PCA is refit on the imputed data, so this is a bit optimistic.
 
 # %%
 rng = np.random.default_rng(0)
@@ -143,17 +133,13 @@ RES.table(BASE.pivot_table(index='dataset', columns=['method', 'missing %'], val
           '3_1_simulated_missingness', round_=3)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
+# ## 3.2 Benchmark with subject-grouped CV
+# Shuffled GroupKFold (5 folds, fewer when there are few subjects): no subject is in both train and test. 3 seeds = 3 splits.
+# * Impute then project: predict the missing omic (mean / KNN / RF / Ridge) and project on the train PCA.
+# * Direct: predict the 2 PCs from the observed omic (Ridge / PLS).
+# * oracle: both omics observed. Here PCA is fit on train only, so even the oracle is below 1.
 #
-# ## 3.2 benchmark עם cross-validation לפי נבדק
-# **GroupKFold עם ערבוב** (5 folds, פחות כשיש מעט נבדקים): אף נבדק לא מופיע גם ב-train וגם ב-test. 3 seeds = 3 חלוקות.
-# * **Impute → project:** חוזים את ה-omic החסר (mean / KNN / RF / Ridge) ומטילים על ה-PCA של ה-train.
-# * **Direct:** חוזים ישירות את 2 ה-PCs מה-omic הקיים (Ridge / PLS).
-# * **oracle:** שני ה-omics נצפו. כאן ה-PCA מותאם על ה-train בלבד, ולכן גם oracle לא מגיע ל-1.
-#
-# **קלט:** `raw` (z-score) או `log` (log ואז z-score). המטרה תמיד במרחב הגולמי, כמו ה-ground truth.
-#
-# </div>
+# Input: `raw` (z-score) or `log` (log, then z-score). The target is always the raw space, as in the ground truth.
 
 # %%
 def make_models_basic(n_train, seed=0):
@@ -172,7 +158,7 @@ def make_models_basic(n_train, seed=0):
 def run_fold(sp, mt, tr, te, D_gt, mode, seed=0, methods=None, pca_fit='train',
              make_models=make_models_basic, score=mantel_r):
     """One fold of the benchmark. Returns one row per (method, scenario).
-    pca_fit='train': the test samples are projected on scaler + PCA fit on train only (bדיקה 4).
+    pca_fit='train': the test samples are projected on scaler + PCA fit on train only (as in 3.2).
     pca_fit='all'  : like the submission and the ground truth: StandardScaler + PCA on train (true values)
                      + test (after imputation) together, so a perfect imputation gives exactly the GT (oracle = 1).
     Direct models predict train PCs, so they always use pca_fit='train'. The models always learn on train only."""
@@ -270,7 +256,7 @@ print('oracle Mantel r with pca_fit="all" (must be 1):', round(_r[0]['mantel_r']
 
 # %%
 SEEDS, MODES = ((0,) if os.environ.get('SMOKE_TEST') == '1' else (0, 1, 2)), ('raw', 'log')
-# rf_pc and gboost_pc lost on every dataset in an earlier run and are slow, so (as in Colab) they are not run here.
+# rf_pc and gboost_pc are left out: they were never better and are slow.
 METHODS = ['mean', 'knn', 'rf', 'ridge_imp', 'ridge', 'pls']
 RES4 = run_cv(METHODS, MODES, seeds=SEEDS, skip=lambda m, mode: m == 'rf' and mode != 'raw')  # RF only on raw
 RES.table(RES4, '3_2_benchmark_results', index=False, show=False)
@@ -327,14 +313,11 @@ plt.tight_layout()
 RES.fig('3_2_benchmark_mixed')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 3.3 אבחון: למה מספרי ה-baselines שונים מהמסמך?
-# שתי השערות: (1) במסמך "ridge" הוא ridge שמשלים את ה-omic החסר (`ridge_imp`), ובמחברת הוא חוזה ישירות את
-# ה-PCs; (2) במסמך היו 3 folds ולא 5. oracle תלוי רק בפיצול, ולכן הוא מראה איזה פיצול שימש. GroupKFold בלי ערבוב.
-# בסוגריים: הערך מהמסמך.
-#
-# </div>
+# ## 3.3 Comparison to the project document
+# Two possible reasons for the different baseline numbers: (1) in the document "ridge" imputes the missing omic
+# (`ridge_imp`) rather than predicting the PCs directly; (2) the document used 3 folds instead of 5. The oracle
+# depends only on the split, so it shows which split was used. GroupKFold without shuffling.
+# Document values are in brackets.
 
 # %%
 DOC = pd.DataFrame({'mean': [0.67, 0.74, 0.41, 0.50, 0.64, 0.50], 'knn': [0.69, 0.78, 0.48, 0.55, 0.66, 0.45],
@@ -360,13 +343,9 @@ RES.table(pd.DataFrame(err_rows).pivot_table(index=['folds', 'inputs'], columns=
                                              values='mean |difference from doc|'), '3_3_diagnostic_error_vs_doc', round_=3)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 3.4 האם סימון אפסים/רצפה וחיתוך ערכים קיצוניים עוזרים?
-# `log+detect`: ערכי רצפה הופכים ל-0, ומוסיפים עמודת 0/1 "זוהה" לכל מטבוליט שזוהה ב-5%–95% מהדגימות.
-# `log+clip`: חיתוך z ב-±4. המודלים המהירים בלבד, GroupKFold בלי ערבוב.
-#
-# </div>
+# ## 3.4 Input transforms
+# `log+detect`: floor values set to 0, plus a 0/1 "detected" column for each metabolite detected in 5-95% of samples.
+# `log+clip`: z clipped at +-4. Fast models only, GroupKFold without shuffling.
 
 # %%
 ABL = run_cv(['mean', 'knn', 'ridge', 'pls'], ['log', 'log+detect', 'log+clip', 'log+detect+clip'],
@@ -379,18 +358,14 @@ for scen in SCENARIOS:
               f'3_4_logz_ablation_{scen}', round_=3)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
+# ## 3.5 All the simple models from the course
+# 1. Models from the lectures: mean, median, KNN, linear regression, Ridge, Lasso, Elastic net, decision tree,
+#    Random Forest, AdaBoost, MLP, PLS, XGBoost, LightGBM, CatBoost.
+# 2. `pca_fit='all'`: StandardScaler and PCA on train + imputed test together, as in the submission (oracle = 1).
+# 3. Mantel test with 999 permutations per fold, pairwise ranking on the same splits, Friedman and Wilcoxon (Holm).
+# 4. All datasets on one scale: 0 = mean, 1 = oracle ("gap closed").
 #
-# ## 3.5 כל המודלים הפשוטים מהקורס, כמו בהגשה
-# 1. כל המודלים מההרצאות (intro to ML, Gradient Boosting, final project): mean, median, KNN, רגרסיה לינארית,
-#    Ridge, Lasso, Elastic net, עץ, Random Forest, AdaBoost, MLP, PLS, XGBoost, LightGBM, CatBoost.
-# 2. `pca_fit='all'`: StandardScaler ו-PCA על ה-train + ה-test המושלם ביחד, כמו בהגשה (oracle = 1).
-# 3. מבחן מנטל עם 999 פרמוטציות לכל fold, דירוג זוגי על אותן חלוקות, Friedman ו-Wilcoxon (Holm).
-# 4. כל הדאטהסטים על סולם משותף: 0 = mean, 1 = oracle ("gap closed").
-#
-# הגדרות כמו בקולב: seed 0, 5 folds, קלט log.
-#
-# </div>
+# Seed 0, 5 folds, log input.
 
 # %%
 import xgboost as xgb
@@ -461,7 +436,7 @@ METHODS_ALL = list(make_models_all(10).keys())
 if SMOKE:
     METHODS_ALL = ['mean', 'knn', 'ridge_imp', 'pls', 'xgb_imp', 'lgbm_imp', 'cat_imp']
 print('models:', METHODS_ALL)
-# each Mantel test starts from the same random state (default_rng(0)), as in Colab
+# each Mantel test starts from the same random state (default_rng(0))
 RES_ALL = run_cv(METHODS_ALL, MODES_ALL, seeds=SEEDS_ALL, n_folds=N_FOLDS_ALL, pca_fit='all',
                  make_models=make_models_all, score=lambda a, b: mantel_test(a, b, N_PERM))
 RES_ALL['model'] = RES_ALL['method'] + ' (' + RES_ALL['inputs'] + ')'
@@ -560,12 +535,8 @@ plt.tight_layout()
 RES.fig('3_5_gap_closed_all_datasets_mixed')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ### טבלאות מסוכמות לכל תרחיש
-# Mantel r ממוצע על ה-folds לכל מודל ודאטהסט, הממוצע על כל הדאטהסטים, הרווח מעל mean, הדירוג הממוצע וזמן ריצה.
-#
-# </div>
+# ### Summary tables per scenario
+# Mean Mantel r over folds per model and dataset, the average over datasets, gain over mean, mean rank and run time.
 
 # %%
 res = RES_ALL.copy()
@@ -599,14 +570,10 @@ for s_ in ['top', 'right']:
 RES.fig('3_5_slide_mean_vs_best', dpi=300)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 3.6 כמה עוזר מידע מאותו נבדק? (Mars, iHMP)
-# כאן הפיצול הוא **לפי דגימה** (KFold), בכוונה: לנבדק של דגימת test יש דגימות אחרות ב-train, כמו בסט הבדיקה
-# האמיתי. `subject_mean` = ממוצע ה-omic בדגימות ה-train של אותו נבדק (ואם אין, ממוצע כללי),
-# `subject+knn` = ממוצע של subject_mean ו-KNN. זה baseline שה-GNN (עם צומת לכל נבדק) צריך לנצח.
-#
-# </div>
+# ## 3.6 Same-subject information (Mars, iHMP)
+# Here the split is by sample (KFold), on purpose: the subject of a test sample has other samples in train, as in
+# the real test set. `subject_mean` = mean of the omic in the subject's train samples (overall mean if none),
+# `subject+knn` = average of subject_mean and KNN. This is the baseline for a GNN with a subject node.
 
 # %%
 def run_fold_subject(sp, mt, subj, tr, te, D_gt, seed=0):
@@ -674,19 +641,14 @@ for scen in SCENARIOS:
               f'3_6_subject_baseline_{scen}', round_=3)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
+# ## 3.7 Robustness checks (`imputation_checks.py`)
+# A separate module with its own metric (Mantel on log10 z-scored data, masking single cells instead of a whole omic),
+# to check that the conclusions do not depend on the setup: leakage across folds (KFold vs. GroupKFold), preprocessing
+# leakage, negative control (shuffled columns), positive control (synthetic data), MCAR / MNAR, learning curve,
+# transfer Franzosa <-> iHMP, and dataset-level statistics. Fast settings: 3 folds, 150 features per block, seed 0,
+# without `lgbm_imp` and `ens_ridge_knn`.
 #
-# ## 3.7 בדיקות רובסטיות ושפיות (`imputation_checks.py`)
-# מודול נפרד עם מדד משלו (Mantel על log10 z-scored, ומסכה של תאים בודדים ולא omic שלם), כדי לבדוק שהמסקנות
-# לא תלויות בהגדרות: דליפה בין folds (KFold מול GroupKFold), דליפה ב-preprocessing, בקרה שלילית (ערבוב עמודות),
-# בקרה חיובית (דאטה סינתטי), מנגנון חוסר (MCAR/MNAR), עקומת למידה, העברה Franzosa ↔ iHMP, וסטטיסטיקה ברמת הדאטהסט.
-# הגדרות כמו בקולב (הרצה מהירה): 3 folds, 150 פיצ'רים לבלוק, seed 0, בלי `lgbm_imp` ו-`ens_ridge_knn`.
-#
-# **תיקונים במודול:** (1) `load_dataset` מילא דגימות שחסר להן omic שלם ב-0 והתייחס אליהן כמלאות (כ-40% מהדגימות).
-# עכשיו נלקחות רק הדגימות המלאות, ולכן המספרים שונים מההרצה בקולב. (2) מזהה הדגימה נלקח מעמודת `Sample`
-# (ב-Erawijantari העמודה הראשונה היא `Dataset`). בקולב זה היה patch בתוך התא, ועכשיו זה חלק מהמודול.
-#
-# </div>
+# Only complete samples are used.
 
 # %%
 import io

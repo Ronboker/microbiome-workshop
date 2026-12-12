@@ -1,6 +1,6 @@
 """Shared analysis functions: the course ground truth, Mantel, PCoA, PERMANOVA, differential abundance,
 the LogZ input transform of the benchmark, subject-grouped folds, and a helper that saves every
-figure and table of a notebook into its results/ folder."""
+figure and table of a script into its results/ folder."""
 import re
 import time
 from pathlib import Path
@@ -177,7 +177,7 @@ def group_folds(groups, n_splits, seed):
 
 
 def n_folds_for(groups, wanted=5):
-    """Fewer subjects -> fewer folds (the rule used in the Colab notebook)."""
+    """Fewer subjects -> fewer folds."""
     return max(2, min(wanted, len(np.unique(groups)) // 8 or 2))
 
 

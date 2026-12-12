@@ -1,23 +1,16 @@
 # %% [markdown]
-# <div dir="rtl" align="right">
+# # Part 1: data processing
 #
-# # חלק 1: עיבוד הדאטה ויצירת `final_data`
+# Reads the raw course data (`data/raw`), checks it, normalizes it and writes the processed tables to `data/final_data`.
+# The functions are in `data_utils.py` and `analysis_utils.py`, which the other parts also use.
 #
-# המחברת קוראת את הדאטה הגולמי של הקורס (`data/raw`), בודקת אותו, מנרמלת, בונה טבלאות עזר
-# ושומרת את כל התוצרים ל-`data/final_data`. שאר החלקים (אקספלורציה, השוואת מודלים, GNN) משתמשים
-# באותן פונקציות מתוך `data_utils.py` ו-`analysis_utils.py`.
-#
-# | סעיף | מה | תוצר |
-# |---|---|---|
-# | 1 | טעינה ובדיקת תקינות: מבנה החוסרים, תאים בודדים חסרים, נבדקים | טבלאות בדיקה |
-# | 2 | טבלת דגימות: גיל, קבוצת מחקר וזמן כעמודות 0/1 | `sample_table.csv` |
-# | 3 | נרמול: CLR למינים, log + z-score למטבולום, ובדיקת ההטיה לפני ואחרי | `species_clr.csv`, `mtb_log_z.csv` |
-# | 4 | איחוד טקסונומי, prevalence ו-arcsine sqrt | `*_abundance.csv` |
-# | 5 | מדדי סיכום לכל דגימה (diversity, F/B, PC1 של המטבולום) | `sample_summary_metrics.csv` |
-# | 6 | טבלאות מאוחדות של כל הדאטהסטים (מינים משותפים, איחוד) | `all_datasets_*.csv` |
-# | 7 | הדגימות המלאות וה-ground truth (2 PCs) | `ground_truth_pcs.csv` |
-#
-# </div>
+# 1. Loading and data checks
+# 2. Sample table (age, study group and time as 0/1 columns)
+# 3. Normalization: CLR for species, log + z-score for metabolites
+# 4. Taxonomic aggregation, prevalence, arcsine sqrt
+# 5. Summary metrics per sample
+# 6. Pooled tables of all datasets
+# 7. Complete samples and the ground truth
 
 # %%
 import os
@@ -62,14 +55,11 @@ print('raw data :', config.RAW_DIR)
 print('final    :', FINAL)
 
 # %% [markdown]
-# <div dir="rtl" align="right">
+# ## 1. Loading and data checks
 #
-# ## 1. טעינה ובדיקת תקינות
-#
-# בכל דאטהסט ל-~40% מהדגימות חסר omic שלם (שורה של NaN). ב-Erawijantari יש בנוסף תאים בודדים
-# חסרים בתוך שורות שנמדדו (`Partial rows`), ובהמשך הם מקבלים 0. בשני הדאטהסטים האורכיים יש כמה דגימות לכל נבדק.
-#
-# </div>
+# In each dataset about 40% of the samples are missing a whole omic (a row of NaN). Erawijantari also has single
+# missing cells inside measured rows (`Partial rows`); these are set to 0 later. The two longitudinal datasets have
+# several samples per subject.
 
 # %%
 NAMES, D = du.load_all()
@@ -94,13 +84,9 @@ VALID = pd.DataFrame(rows).set_index('Dataset')
 RES.table(VALID, 'data_validation')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ### סקאלות הפיצ'רים
-# המינים הם relative abundance (כל שורה סוכמת ל-1). המטבולום בסקאלות שונות לגמרי בין הדאטהסטים, כי כל מחקר
-# מדד בפלטפורמה אחרת, ולכן אי אפשר להשוות ערכי מטבוליטים בין דאטהסטים.
-#
-# </div>
+# ### Feature scales
+# Species are relative abundances (each row sums to 1). Metabolite scales differ completely between datasets,
+# because each study used a different platform, so metabolite values cannot be compared across datasets.
 
 # %%
 rows = []
@@ -126,17 +112,13 @@ plt.tight_layout()
 RES.fig('value_distributions_log10')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
+# ## 2. Sample table
 #
-# ## 2. טבלת דגימות: כל משתנה קטגוריאלי כעמודות 0/1
+# * Age group: `fixed` uses the same bins for all datasets (<30, 30-44, 45-59, 60+), `quantile` uses the quartiles of each dataset.
+# * `Study.Group` -> `grp_*`, `Timepoint` (Mars only) -> `tp_*`, and in the pooled table `Dataset` -> `ds_*`.
+# * `is_healthy`, `has_species`, `has_mtb`, `complete`, `Age_missing`, and the number of single missing cells.
 #
-# * **קבוצת גיל:** `fixed` = אותם גבולות לכל הדאטהסטים (‎<30, 30–44, 45–59, 60+), `quantile` = רבעונים של כל דאטהסט.
-# * **Study.Group** → `grp_*`, **Timepoint** (רק ב-Mars) → `tp_*`, בטבלה המאוחדת גם **Dataset** → `ds_*`.
-# * `is_healthy`, `has_species`, `has_mtb`, `complete`, `Age_missing`, ומספר התאים הבודדים החסרים.
-#
-# שתי הגרסאות נשמרות: `sample_table.csv` (fixed, ברירת המחדל) ו-`sample_table_age_quantile.csv`.
-#
-# </div>
+# Both versions are saved: `sample_table.csv` (fixed, the default) and `sample_table_age_quantile.csv`.
 
 # %%
 T = du.sample_tables(D, NAMES, 'fixed')
@@ -154,14 +136,10 @@ for method, TT in [('fixed', T), ('quantile', T_Q)]:
     RES.table(over, f'age_groups_by_study_group_{method}', show=(method == 'fixed'))
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 3. נרמול
-# **מיקרוביום:** CLR ואז z-score. **מטבולום:** log (עם pseudocount לכל מטבוליט) ואז z-score.
-# הנרמול נעשה בתוך כל דאטהסט בנפרד. שימו לב: ה-ground truth של הקורס משתמש ב-StandardScaler על הערכים
-# **הגולמיים**, בלי לוג. הנרמול משמש לאקספלורציה וכקלט למודלים.
-#
-# </div>
+# ## 3. Normalization
+# Microbiome: CLR, then z-score. Metabolome: log (pseudocount per metabolite), then z-score. Each dataset is
+# normalized separately. Note that the course ground truth uses StandardScaler on the raw values, without log;
+# the normalized data is used for exploration and as model input.
 
 # %%
 NORM = du.normalize_all(D, NAMES)
@@ -195,13 +173,9 @@ plt.tight_layout()
 RES.fig('normalization_top_metabolite_before_after')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ### אפסים וערכי רצפה במטבולום
-# ערך שקטן פי $10^4$ מהחציון של המטבוליט נחשב "רצפה" (לא זוהה) ולא מדידה. הבדיקה הזו היא הבסיס
-# לאפשרות `log+detect` ב-benchmark (חלק 3).
-#
-# </div>
+# ### Zeros and floor values in the metabolome
+# A value more than 10^4 times smaller than the metabolite's median is treated as a floor value (not detected).
+# This is the basis for the `log+detect` input option in the model comparison.
 
 # %%
 rows = []
@@ -225,12 +199,8 @@ RES.fig('metabolome_zeros_and_floor')
 RES.table(pd.DataFrame(rows).set_index('Dataset'), 'metabolome_zeros_and_floor')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 4. איחוד טקסונומי, prevalence ו-arcsine sqrt
-# איחוד מינים לרמת genus / family / phylum (Le et al. 2020), וסינון לפי prevalence (MelonnPan, TAGINE).
-#
-# </div>
+# ## 4. Taxonomic aggregation, prevalence and arcsine sqrt
+# Species summed to genus / family / phylum (Le et al. 2020), and prevalence filtering (MelonnPan, TAGINE).
 
 # %%
 TAXA = du.taxa_tables(D, NAMES)
@@ -255,13 +225,9 @@ for n in NAMES:
 RES.table(pd.DataFrame(rows).set_index('Dataset'), 'taxonomic_levels_and_prevalence')
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 5. מדדי סיכום לכל דגימה
-# Shannon, Simpson, richness, החלק של המין הדומיננטי, log2 של היחס Firmicutes/Bacteroidota,
-# PC1 של המטבולום המנורמל ואחוז האפסים במטבולום.
-#
-# </div>
+# ## 5. Summary metrics per sample
+# Shannon, Simpson, richness, share of the dominant species, log2 Firmicutes/Bacteroidota ratio,
+# PC1 of the normalized metabolome, and the fraction of zeros in the metabolome.
 
 # %%
 S = du.summary_metrics(D, NAMES, NORM, TAXA, T)
@@ -270,14 +236,11 @@ for n in NAMES:
 display(S['MARS_IBS_2020'].head())
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 6. טבלאות מאוחדות של כל הדאטהסטים
-# * `all_datasets_species_shared_raw/clr/clr_centered.csv`: רק המינים שקיימים בכל 6 הדאטהסטים. CLR מחושב בתוך כל
-#   דאטהסט, ו-centered = אחרי מירכוז כל מין בתוך כל דאטהסט (תיקון batch פשוט).
-# * `all_datasets_species_union_raw.csv`: כל המינים מכל הדאטהסטים. NaN = המין לא קיים בדאטהסט (סונן במקור), וזה לא 0.
-#
-# </div>
+# ## 6. Pooled tables
+# * `all_datasets_species_shared_raw/clr/clr_centered.csv`: only the species present in all 6 datasets. CLR is computed
+#   within each dataset; `centered` also centers each species within each dataset (a simple batch correction).
+# * `all_datasets_species_union_raw.csv`: all species from all datasets. NaN means the species is not in that dataset
+#   (it was filtered out), which is not the same as 0.
 
 # %%
 P = du.pooled_species(D, T, NAMES)
@@ -289,13 +252,10 @@ save_final(P['UNION'], 'all_datasets_species_union_raw.csv')
 print(f"{len(P['shared'])} species shared by all datasets, {len(P['RAW'])} samples; union table {P['UNION'].shape}")
 
 # %% [markdown]
-# <div dir="rtl" align="right">
-#
-# ## 7. הדגימות המלאות וה-ground truth
-# ה-ground truth של הקורס: מינים + מטבוליטים (ערכים גולמיים, תא חסר בודד = 0) → StandardScaler → PCA(2) →
-# מרחק אוקלידי. נשמרים 2 ה-PCs של כל דגימה מלאה, כדי שכל מודל (כולל ה-GNN) יוכל לחשב את המרחקים בעצמו.
-#
-# </div>
+# ## 7. Complete samples and the ground truth
+# Course ground truth: species + metabolites (raw values, single missing cells = 0) -> StandardScaler -> PCA(2) ->
+# Euclidean distance. The 2 PCs of every complete sample are saved so any model (including the GNN) can compute
+# the distances itself.
 
 # %%
 COMPLETE = du.complete_samples(D, T, NAMES)

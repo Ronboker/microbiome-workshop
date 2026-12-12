@@ -1,23 +1,23 @@
 """
 build_njc19_edges.py
 ====================
-בונה קשתות ידע ביולוגי בין מינים למטבוליטים מתוך NJC19 (Lim et al. 2020, Scientific Data),
-עבור ששת הדאטה-סטים של הפרויקט. הפלט הוא קבצי CSV שאפשר לפתוח ולבדוק שורה-שורה,
-ושהפייפליין של GRAPE קורא כסוג קשת נוסף.
+Builds prior-knowledge edges between species and metabolites from NJC19 (Lim et al. 2020, Scientific Data)
+for the six project datasets. The output is CSV files that can be checked row by row,
+and that the GRAPE pipeline reads as an extra edge type.
 
-מה הסקריפט עושה, לפי הסדר:
-  1. קורא את קבצי ה-JSON של NJC19 מתוך ה-zip (בלי לחלץ לתיקייה).
-  2. ממפה כל עמודת מין בדאטה שלנו (שם GTDB) לשם מין ב-NJC19 (שם NCBI).
-  3. ממפה כל עמודת מטבוליט בדאטה שלנו לתרכובת ב-NJC19 (קודם לפי KEGG, אחר כך לפי שם).
-  4. לכל זוג (מין, מטבוליט) ששניהם מופו ויש ביניהם פעילות ב-NJC19 - כותב קשת.
-  5. כותב דוח כיסוי: כמה מהפיצ'רים שלנו בכל דאטה-סט הצלחנו למפות, וכמה קשתות יצאו.
+Steps:
+  1. Read the NJC19 JSON files from the zip (without extracting).
+  2. Map each species column (GTDB name) to an NJC19 species (NCBI name).
+  3. Map each metabolite column to an NJC19 compound (by KEGG first, then by name).
+  4. Write an edge for every mapped (species, metabolite) pair with an NJC19 activity.
+  5. Write a coverage report: how many features were mapped per dataset and how many edges were made.
 
-החלטות (וההסבר לכל אחת) מסומנות ב-# DECISION בקוד, וגם נכתבות ל-njc19_decisions.md.
+Decisions (and the reason for each) are marked # DECISION in the code.
 
-הרצה:
-  python build_njc19_edges.py --data <תיקיית הדאטה> --njc19 <NJC19_network_data_and_code.zip> --out <תיקיית פלט>
+Usage:
+  python build_njc19_edges.py --data <data folder> --njc19 <NJC19_network_data_and_code.zip> --out <output folder>
 
-תלויות: pandas בלבד.
+Requires only pandas.
 """
 import argparse
 import json
@@ -32,11 +32,11 @@ DATASETS = ['ERAWIJANTARI_GASTRIC_CANCER_2020', 'FRANZOSA_IBD_2019', 'MARS_IBS_2
             'WANG_ESRD_2020', 'YACHIDA_CRC_2019', 'iHMP_IBDMDB_2019']
 
 # ---------------------------------------------------------------------------------------------
-# DECISION 1: טבלת המרה בין שמות סוגים (genus) ב-GTDB לשמות ב-NCBI.
-# הסיבה: הדאטה שלנו משתמש בטקסונומיית GTDB, ו-NJC19 משתמש בשמות NCBI. ב-GTDB חלק מהמינים הועברו
-# לסוג חדש (למשל Bacteroides vulgatus -> Phocaeicola vulgatus). בלי הטבלה הזו המינים האלה לא ימופו.
-# הטבלה כתובה ידנית, רק עם המקרים הנפוצים במעי, כדי שיהיה אפשר לבדוק כל שורה.
-# ההמרה נעשית רק אם השם החדש קיים ב-NJC19, אחרת המין נשאר לא ממופה.
+# DECISION 1: conversion table from GTDB genus names to NCBI names.
+# Reason: our data uses GTDB taxonomy and NJC19 uses NCBI names. In GTDB some species were moved
+# to a new genus (e.g. Bacteroides vulgatus -> Phocaeicola vulgatus). Without this table they would not be mapped.
+# The table is written by hand, only for common gut genera, so every row can be checked.
+# The conversion is used only if the new name exists in NJC19; otherwise the species stays unmapped.
 GTDB_TO_NCBI_GENUS = {
     'Phocaeicola': 'Bacteroides',
     'Mediterraneibacter': 'Ruminococcus',
@@ -56,18 +56,18 @@ GTDB_TO_NCBI_GENUS = {
     'Latilactobacillus': 'Lactobacillus',
 }
 
-# DECISION 1b: המרות ברמת המין, כשגם שם המין (epithet) השתנה ולא רק הסוג.
-# הסיבה: אלה מינים מרכזיים במעי (יצרני בוטיראט) ש-NJC19 מכיר בשם הישן, וההמרה לפי סוג בלבד לא מוצאת אותם.
+# DECISION 1b: species-level conversions, where the epithet changed and not only the genus.
+# Reason: these are key gut species (butyrate producers) that NJC19 knows by the old name; a genus-only conversion misses them.
 GTDB_TO_NCBI_SPECIES = {
     'Agathobacter rectalis': 'Eubacterium rectale',
     'Bariatricus comes': 'Coprococcus comes',
     'Ruminiclostridium siraeum': 'Eubacterium siraeum',
 }
 
-# DECISION 2: אילו סוגי פעילות הופכים לקשת.
-# הסיבה: "(-)" ב-NJC19 פירושו שהספרות מראה שהפעילות *לא* קורית. זה לא קשר, ולכן לא נכנס כקשת
-# (נשמר רק בעמודה נפרדת בקובץ הפעילויות הגולמי, לבדיקה).
-# "Macromolecule degradation" לא נכנס כי המקרומולקולות (עמילן, מוצין וכו') לא נמדדות אצלנו.
+# DECISION 2: which activity types become edges.
+# Reason: "(-)" in NJC19 means the literature shows the activity does *not* happen. That is not a link, so it is not an edge
+# (it is kept only in a separate column of the raw activities file, for checking).
+# "Macromolecule degradation" is excluded because macromolecules (starch, mucin, ...) are not measured in our data.
 ACTIVITY_FLAGS = {
     'Production (export)': (1, 0),
     'Consumption (import)': (0, 1),
@@ -77,7 +77,7 @@ ACTIVITY_FLAGS = {
 
 # ---------------------------------------------------------------------------------------------
 def load_njc19(zip_path):
-    """קורא את שלושת קבצי ה-JSON מה-zip."""
+    """Read the three JSON files from the zip."""
     with zipfile.ZipFile(zip_path) as z:
         def rd(name):
             return json.loads(z.read(name).decode('utf-8'))
@@ -85,17 +85,17 @@ def load_njc19(zip_path):
 
 
 def norm_species(s):
-    """נרמול שם מין להשוואה: אותיות קטנות, רווח אחד, בלי סוגריים מרובעים ([Eubacterium] -> eubacterium)."""
+    """Normalize a species name for matching: lower case, single spaces, no square brackets ([Eubacterium] -> eubacterium)."""
     s = s.replace('[', '').replace(']', '')
     return re.sub(r'\s+', ' ', s).strip().lower()
 
 
 def gtdb_species_name(col):
     """
-    מחלץ את שם המין מעמודת GTDB מלאה ומנקה את הסיומות של GTDB.
+    Extract the species name from a full GTDB column name and remove GTDB suffixes.
     'd__..;g__Blautia_A;s__Blautia_A faecis' -> 'Blautia faecis'
-    DECISION 3: מסירים סיומות כמו _A/_G (Blautia_A -> Blautia).
-    הסיבה: GTDB מפצל סוג אחד ב-NCBI לכמה סוגים עם סיומות. ב-NCBI (וב-NJC19) זה אותו סוג.
+    DECISION 3: remove suffixes such as _A/_G (Blautia_A -> Blautia).
+    Reason: GTDB splits one NCBI genus into several suffixed genera. In NCBI (and NJC19) it is one genus.
     """
     m = re.search(r's__([^;]+)$', col)
     if not m:
@@ -106,14 +106,14 @@ def gtdb_species_name(col):
         return None
     genus = re.sub(r'_[A-Z]+$', '', parts[0])
     epithet = re.sub(r'_[A-Z]+$', '', parts[1])
-    # DECISION 4: מינים בלי שם (למשל 'sp900548245') לא ממופים - אין להם רשומה ב-NJC19.
+    # DECISION 4: unnamed species (e.g. 'sp900548245') are not mapped - they have no NJC19 entry.
     if re.match(r'^sp\d+', epithet):
         return None
     return f'{genus} {epithet}'
 
 
 def build_species_index(organisms):
-    """מילון: שם מנורמל (שם רשמי או שם נרדף) -> השם הרשמי ב-NJC19. רק מינים מיקרוביאליים."""
+    """Dict: normalized name (official name or synonym) -> official NJC19 name. Microbial species only."""
     idx = {}
     for name, info in organisms.items():
         if info.get('type') != 'microbial species':
@@ -125,7 +125,7 @@ def build_species_index(organisms):
 
 
 def map_species(col, sp_index):
-    """מחזיר (שם NJC19, סוג ההתאמה) או (None, סיבה)."""
+    """Returns (NJC19 name, match type) or (None, reason)."""
     name = gtdb_species_name(col)
     if name is None:
         return None, 'no_species_name'
@@ -147,9 +147,9 @@ def map_species(col, sp_index):
 # ---------------------------------------------------------------------------------------------
 def norm_compound(s):
     """
-    נרמול שם תרכובת להשוואה לפי שם (רק כשאין KEGG).
-    DECISION 5: מסירים קידומות סטריאו (L-, D-), ומאחדים 'X acid' עם 'X-ate' (acetic acid = acetate).
-    הסיבה: אלה אותה מולקולה בצורה המיוננת/לא מיוננת, ובמדידה במעי לא מבחינים ביניהן.
+    Normalize a compound name for name matching (only when there is no KEGG id).
+    DECISION 5: remove stereo prefixes (L-, D-) and treat 'X acid' as 'X-ate' (acetic acid = acetate).
+    Reason: these are the same molecule (ionized / not ionized), and gut measurements do not distinguish them.
     """
     s = str(s).lower().strip()
     s = re.sub(r'^(l|d|dl)-', '', s)
@@ -159,7 +159,7 @@ def norm_compound(s):
 
 
 def build_compound_index(compounds):
-    """שני מילונים: KEGG -> תרכובת NJC19, ושם מנורמל -> תרכובת NJC19. רק מולקולות קטנות."""
+    """Two dicts: KEGG -> NJC19 compound, and normalized name -> NJC19 compound. Small molecules only."""
     by_kegg, by_name = {}, {}
     for key, info in compounds.items():
         if info.get('type') != 'small molecule':
@@ -175,8 +175,8 @@ def build_compound_index(compounds):
 
 def metabolite_name_candidates(col, row):
     """
-    שמות אפשריים למטבוליט, לפי סדר עדיפות: Compound.Name מקובץ ה-map, ואז שם העמודה בלי
-    הקידומת הטכנית (NMR_, BA_Metabolites_, C00158_, 'HILIC-pos_Cluster_0152: ', HILp_TF55__).
+    Candidate names for a metabolite, in order: Compound.Name from the map file, then the column name without
+    the technical prefix (NMR_, BA_Metabolites_, C00158_, 'HILIC-pos_Cluster_0152: ', HILp_TF55__).
     """
     cands = []
     if row is not None and isinstance(row.get('Compound.Name'), str):
@@ -190,8 +190,8 @@ def metabolite_name_candidates(col, row):
 
 def map_metabolite(col, row, by_kegg, by_name):
     """
-    DECISION 6: קודם לפי מזהה KEGG, ורק אם אין התאמה - לפי שם.
-    הסיבה: KEGG הוא מזהה חד-ערכי ולכן מדויק יותר. התאמה לפי שם מסומנת בנפרד כדי שיהיה אפשר לבדוק אותה.
+    DECISION 6: match by KEGG id first, and by name only if there is no KEGG match.
+    Reason: a KEGG id is unique and therefore more precise. Name matches are marked separately so they can be checked.
     """
     kegg = None
     if row is not None and isinstance(row.get('KEGG'), str) and row['KEGG'].strip():
@@ -210,15 +210,15 @@ def map_metabolite(col, row, by_kegg, by_name):
 
 # ---------------------------------------------------------------------------------------------
 def read_columns(path):
-    """רק שורת הכותרת - אין צורך לטעון את כל הערכים."""
+    """Header row only - no need to load the values."""
     return list(pd.read_csv(path, sep='\t', nrows=0).columns[1:])
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data', required=True, help='תיקייה עם ששת הדאטה-סטים (species.tsv, mtb.tsv, mtb.map.tsv)')
-    ap.add_argument('--njc19', required=True, help='הנתיב ל-NJC19_network_data_and_code.zip')
-    ap.add_argument('--out', required=True, help='תיקיית פלט')
+    ap.add_argument('--data', required=True, help='folder with the six datasets (species.tsv, mtb.tsv, mtb.map.tsv)')
+    ap.add_argument('--njc19', required=True, help='path to NJC19_network_data_and_code.zip')
+    ap.add_argument('--out', required=True, help='output folder')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
@@ -226,7 +226,7 @@ def main():
     sp_index = build_species_index(organisms)
     by_kegg, by_name = build_compound_index(compounds)
 
-    # --- 0. טבלת הפעילויות הגולמית של NJC19 (כולל השליליות), לבדיקה ידנית
+    # --- 0. raw NJC19 activity table (including negative ones), for manual checking
     raw = pd.DataFrame([{'njc19_id': k, 'species': v['Species'],
                          'compound': v['Small-molecule metabolite or macromolecule'],
                          'activity': v['Metabolic activity'],
@@ -236,7 +236,7 @@ def main():
                         for k, v in network.items()])
     raw.to_csv(os.path.join(a.out, 'njc19_activities_raw.csv'), index=False)
 
-    # --- 1. פעילויות חיוביות: (מין, תרכובת) -> produces / consumes
+    # --- 1. positive activities: (species, compound) -> produces / consumes
     act = defaultdict(lambda: [0, 0, 0, False])  # produces, consumes, n_refs, genus_only
     for _, r in raw.iterrows():
         if r['activity'] not in ACTIVITY_FLAGS:
@@ -256,7 +256,7 @@ def main():
         mp = pd.read_csv(os.path.join(d, 'mtb.map.tsv'), sep='\t', dtype=str)
         mp = mp.drop_duplicates('Compound').set_index('Compound')
 
-        # --- 2. מיפוי מינים
+        # --- 2. species mapping
         sp_map = {}
         for col in sp_cols:
             hit, how = map_species(col, sp_index)
@@ -265,7 +265,7 @@ def main():
             if hit:
                 sp_map[col] = hit
 
-        # --- 3. מיפוי מטבוליטים
+        # --- 3. metabolite mapping
         mt_map = {}
         for col in mt_cols:
             row = mp.loc[col].to_dict() if col in mp.index else None
@@ -275,9 +275,9 @@ def main():
             if hit:
                 mt_map[col] = hit
 
-        # --- 4. קשתות. DECISION 7: קשת נבנית רק בתוך אותו דאטה-סט, בין עמודות שקיימות בו.
-        # הסיבה: בגרף של GRAPE כל דאטה-סט מחזיק צמתי פיצ'ר משלו (עם קשתות שיתוף בין דאטה-סטים),
-        # כך שהקשת צריכה להצביע על עמודה ספציפית בדאטה-סט ספציפי.
+        # --- 4. edges. DECISION 7: edges are built only within a dataset, between columns that exist in it.
+        # Reason: in the GRAPE graph each dataset has its own feature nodes,
+        # so an edge has to point to a specific column of a specific dataset.
         n_e = 0
         for scol, sname in sp_map.items():
             for mcol, cname in mt_map.items():
@@ -305,7 +305,7 @@ def main():
     cov = pd.DataFrame(cov_rows)
     cov.to_csv(os.path.join(a.out, 'njc19_coverage.csv'), index=False)
     print(cov.to_string(index=False))
-    print(f'\nסה"כ קשתות: {len(edge_rows)}. הקבצים נכתבו ל-{a.out}')
+    print(f'\ntotal edges: {len(edge_rows)}. files written to {a.out}')
 
 
 if __name__ == '__main__':
