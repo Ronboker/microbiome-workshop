@@ -1,0 +1,7 @@
+Dataset,Samples,Subjects,Samples/subject max,Species,Metabolites,Complete,Complete (%),Missing species,Missing metabolites,Both missing,Partial rows,Species rows sum to 1,Metadata = omics index
+Erawijantari (Gastric cancer),43,43,1,187,187,26,60,8,9,0,0,True,True
+Franzosa (IBD),220,220,1,147,147,132,60,44,44,0,0,True,True
+"Mars (IBS, longitudinal)",440,75,8,174,24,264,60,88,88,0,0,True,True
+Wang (ESRD),287,287,1,157,157,173,60,57,57,0,0,True,True
+Yachida (CRC),347,347,1,159,159,209,60,69,69,0,0,True,True
+"iHMP (IBD, longitudinal)",382,105,7,107,107,230,60,76,76,0,0,True,True

@@ -1,0 +1,5 @@
+data,label,R2,pseudo-F,p
+before centering,dataset,0.097,29.3,0.01
+before centering,healthy vs case,0.005,6.7,0.01
+after per-dataset centering,dataset,-0.0,-0.0,1.0
+after per-dataset centering,healthy vs case,0.006,8.5,0.01

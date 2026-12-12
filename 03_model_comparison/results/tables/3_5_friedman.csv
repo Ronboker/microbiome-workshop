@@ -1,0 +1,4 @@
+,Friedman p,best model
+mixed,2.4641775596656946e-22,ada_imp (log)
+species_only,2.7282835781716036e-21,ada_imp (log)
+mtb_only,1.7294866304103624e-26,lasso_imp (log)

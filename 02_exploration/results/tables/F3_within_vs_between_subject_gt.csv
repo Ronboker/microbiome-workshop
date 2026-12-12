@@ -1,0 +1,7 @@
+dataset,distance,within,between,within/between
+Mars,ground truth,4.978,7.154,0.7
+Mars,species only,5.052,6.873,0.74
+Mars,metabolites only,2.882,3.986,0.72
+iHMP,ground truth,3.8,4.926,0.77
+iHMP,species only,4.125,5.206,0.79
+iHMP,metabolites only,2.003,2.44,0.82

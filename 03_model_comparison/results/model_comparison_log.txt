@@ -1,0 +1,636 @@
+Erawijantari  complete samples =   26, subjects = 26
+Franzosa      complete samples =  132, subjects = 132
+Mars          complete samples =  264, subjects = 71
+Wang          complete samples =  173, subjects = 173
+Yachida       complete samples =  209, subjects = 209
+iHMP          complete samples =  230, subjects = 97
+<Figure size 3200x1800 with 6 Axes>
+method                              knn                        mean                         pls                       ridge                     
+missing %                            10     20     40     60     10     20     40     60     10     20     40     60     10     20     40     60
+dataset                                                                                                                                         
+ERAWIJANTARI_GASTRIC_CANCER_2020  0.924  0.935  0.817  0.472  0.890  0.788  0.578  0.596  0.874  0.763  0.839  0.672  0.957  0.852  0.875  0.684
+FRANZOSA_IBD_2019                 0.974  0.936  0.855  0.822  0.957  0.906  0.803  0.660  0.970  0.938  0.858  0.568  0.972  0.941  0.881  0.842
+MARS_IBS_2020                     0.953  0.880  0.808  0.691  0.954  0.909  0.763  0.619  0.949  0.910  0.801  0.747  0.960  0.907  0.821  0.715
+WANG_ESRD_2020                    0.989  0.894  0.937  0.834  0.987  0.964  0.860  0.741  0.921  0.929  0.915  0.688  0.980  0.976  0.767  0.838
+YACHIDA_CRC_2019                  0.992  0.958  0.939  0.693  0.871  0.955  0.907  0.657  0.796  0.797  0.396  0.660  0.776  0.858  0.943  0.859
+iHMP_IBDMDB_2019                  0.974  0.937  0.679  0.744  0.977  0.845  0.915  0.636  0.864  0.963  0.653  0.583  0.984  0.948  0.787  0.620
+PosixPath('results/tables/3_1_simulated_missingness.csv')
+oracle Mantel r with pca_fit="all" (must be 1): 1.0
+seed 0 done (2.6 min)
+seed 1 done (5.3 min)
+seed 2 done (8.0 min)
+rows: 3276
+
+=== scenario = mixed | inputs = raw  (mean ± sd over 3 seeds)
+                   oracle         mean          knn           rf    ridge_imp        ridge          pls best (not oracle)
+dataset                                                                                                                  
+Erawijantari  0.70 ± 0.19  0.59 ± 0.09  0.60 ± 0.04  0.56 ± 0.09  0.59 ± 0.08  0.50 ± 0.06  0.52 ± 0.08               knn
+Franzosa      0.94 ± 0.02  0.74 ± 0.02  0.73 ± 0.03  0.81 ± 0.02  0.77 ± 0.01  0.75 ± 0.03  0.74 ± 0.04                rf
+Mars          0.93 ± 0.01  0.43 ± 0.04  0.49 ± 0.04  0.53 ± 0.04  0.53 ± 0.03  0.53 ± 0.03  0.53 ± 0.03             ridge
+Wang          0.95 ± 0.02  0.54 ± 0.06  0.56 ± 0.05  0.56 ± 0.07  0.57 ± 0.07  0.53 ± 0.06  0.50 ± 0.05         ridge_imp
+Yachida       0.81 ± 0.05  0.54 ± 0.11  0.55 ± 0.11  0.52 ± 0.06  0.55 ± 0.14  0.46 ± 0.07  0.41 ± 0.08         ridge_imp
+iHMP          0.81 ± 0.05  0.54 ± 0.03  0.51 ± 0.05  0.51 ± 0.07  0.55 ± 0.04  0.49 ± 0.05  0.46 ± 0.07         ridge_imp
+
+=== scenario = mixed | inputs = log  (mean ± sd over 3 seeds)
+                   oracle         mean          knn rf    ridge_imp        ridge          pls best (not oracle)
+dataset                                                                                                        
+Erawijantari  0.70 ± 0.19  0.59 ± 0.09  0.59 ± 0.07     0.59 ± 0.08  0.14 ± 0.06  0.16 ± 0.05               knn
+Franzosa      0.94 ± 0.02  0.74 ± 0.02  0.80 ± 0.02     0.82 ± 0.02  0.78 ± 0.04  0.76 ± 0.04         ridge_imp
+Mars          0.93 ± 0.01  0.43 ± 0.04  0.49 ± 0.01     0.54 ± 0.03  0.52 ± 0.03  0.53 ± 0.03         ridge_imp
+Wang          0.95 ± 0.02  0.54 ± 0.06  0.56 ± 0.09     0.59 ± 0.08  0.45 ± 0.05  0.37 ± 0.04         ridge_imp
+Yachida       0.81 ± 0.05  0.54 ± 0.11  0.56 ± 0.09     0.59 ± 0.11  0.52 ± 0.05  0.50 ± 0.05         ridge_imp
+iHMP          0.81 ± 0.05  0.54 ± 0.03  0.51 ± 0.04     0.55 ± 0.04  0.41 ± 0.03  0.39 ± 0.03         ridge_imp
+
+=== scenario = species_only | inputs = raw  (mean ± sd over 3 seeds)
+                   oracle         mean          knn           rf    ridge_imp        ridge          pls best (not oracle)
+dataset                                                                                                                  
+Erawijantari  0.70 ± 0.19  0.49 ± 0.08  0.48 ± 0.14  0.46 ± 0.12  0.49 ± 0.07  0.50 ± 0.03  0.48 ± 0.05             ridge
+Franzosa      0.94 ± 0.02  0.67 ± 0.03  0.67 ± 0.01  0.76 ± 0.03  0.72 ± 0.03  0.69 ± 0.04  0.65 ± 0.02                rf
+Mars          0.93 ± 0.01  0.89 ± 0.01  0.89 ± 0.01  0.90 ± 0.01  0.89 ± 0.01  0.88 ± 0.01  0.89 ± 0.01                rf
+Wang          0.95 ± 0.02  0.31 ± 0.03  0.28 ± 0.02  0.27 ± 0.05  0.33 ± 0.03  0.29 ± 0.02  0.20 ± 0.02         ridge_imp
+Yachida       0.81 ± 0.05  0.32 ± 0.05  0.31 ± 0.05  0.28 ± 0.02  0.35 ± 0.05  0.34 ± 0.05  0.25 ± 0.06         ridge_imp
+iHMP          0.81 ± 0.05  0.51 ± 0.02  0.48 ± 0.03  0.46 ± 0.04  0.52 ± 0.01  0.51 ± 0.02  0.42 ± 0.04         ridge_imp
+
+=== scenario = species_only | inputs = log  (mean ± sd over 3 seeds)
+                   oracle         mean          knn rf    ridge_imp        ridge          pls best (not oracle)
+dataset                                                                                                        
+Erawijantari  0.70 ± 0.19  0.49 ± 0.08  0.49 ± 0.09     0.50 ± 0.07  0.27 ± 0.24  0.29 ± 0.15         ridge_imp
+Franzosa      0.94 ± 0.02  0.67 ± 0.03  0.75 ± 0.02     0.78 ± 0.02  0.73 ± 0.01  0.72 ± 0.01         ridge_imp
+Mars          0.93 ± 0.01  0.89 ± 0.01  0.89 ± 0.01     0.90 ± 0.01  0.86 ± 0.00  0.86 ± 0.01         ridge_imp
+Wang          0.95 ± 0.02  0.31 ± 0.03  0.32 ± 0.02     0.35 ± 0.04  0.31 ± 0.04  0.21 ± 0.04         ridge_imp
+Yachida       0.81 ± 0.05  0.32 ± 0.05  0.34 ± 0.01     0.38 ± 0.05  0.34 ± 0.04  0.33 ± 0.02         ridge_imp
+iHMP          0.81 ± 0.05  0.51 ± 0.02  0.45 ± 0.05     0.52 ± 0.01  0.44 ± 0.03  0.37 ± 0.04         ridge_imp
+
+=== scenario = mtb_only | inputs = raw  (mean ± sd over 3 seeds)
+                   oracle         mean          knn           rf    ridge_imp        ridge          pls best (not oracle)
+dataset                                                                                                                  
+Erawijantari  0.70 ± 0.19  0.71 ± 0.06  0.73 ± 0.03  0.71 ± 0.03  0.71 ± 0.05  0.65 ± 0.02  0.66 ± 0.01               knn
+Franzosa      0.94 ± 0.02  0.81 ± 0.01  0.80 ± 0.01  0.85 ± 0.01  0.82 ± 0.01  0.80 ± 0.02  0.80 ± 0.02                rf
+Mars          0.93 ± 0.01  0.30 ± 0.02  0.19 ± 0.04  0.29 ± 0.02  0.33 ± 0.02  0.32 ± 0.02  0.30 ± 0.02         ridge_imp
+Wang          0.95 ± 0.02  0.87 ± 0.02  0.87 ± 0.02  0.89 ± 0.02  0.87 ± 0.02  0.82 ± 0.01  0.82 ± 0.03                rf
+Yachida       0.81 ± 0.05  0.78 ± 0.04  0.78 ± 0.05  0.80 ± 0.05  0.71 ± 0.03  0.53 ± 0.02  0.53 ± 0.04                rf
+iHMP          0.81 ± 0.05  0.58 ± 0.04  0.54 ± 0.05  0.55 ± 0.05  0.59 ± 0.06  0.51 ± 0.06  0.50 ± 0.07         ridge_imp
+
+=== scenario = mtb_only | inputs = log  (mean ± sd over 3 seeds)
+                   oracle         mean          knn rf    ridge_imp        ridge          pls best (not oracle)
+dataset                                                                                                        
+Erawijantari  0.70 ± 0.19  0.71 ± 0.06  0.72 ± 0.04     0.72 ± 0.05  0.45 ± 0.01  0.46 ± 0.06         ridge_imp
+Franzosa      0.94 ± 0.02  0.81 ± 0.01  0.83 ± 0.01     0.84 ± 0.01  0.82 ± 0.01  0.80 ± 0.01         ridge_imp
+Mars          0.93 ± 0.01  0.30 ± 0.02  0.20 ± 0.04     0.35 ± 0.01  0.33 ± 0.01  0.31 ± 0.01         ridge_imp
+Wang          0.95 ± 0.02  0.87 ± 0.02  0.88 ± 0.02     0.88 ± 0.02  0.61 ± 0.03  0.57 ± 0.03         ridge_imp
+Yachida       0.81 ± 0.05  0.78 ± 0.04  0.79 ± 0.05     0.80 ± 0.05  0.68 ± 0.03  0.69 ± 0.02         ridge_imp
+iHMP          0.81 ± 0.05  0.58 ± 0.04  0.52 ± 0.03     0.58 ± 0.04  0.39 ± 0.03  0.38 ± 0.02         ridge_imp
+
+=== mixed: best model per dataset
+                         best            r           second   r (second)    gap  gap larger than sd?
+dataset                                                                                             
+Erawijantari        knn (raw)  0.60 ± 0.04        knn (log)  0.59 ± 0.07  0.011                False
+Franzosa      ridge_imp (log)  0.82 ± 0.02         rf (raw)  0.81 ± 0.02  0.006                False
+Mars          ridge_imp (log)  0.54 ± 0.03      ridge (raw)  0.53 ± 0.03  0.002                False
+Wang          ridge_imp (log)  0.59 ± 0.08  ridge_imp (raw)  0.57 ± 0.07  0.013                False
+Yachida       ridge_imp (log)  0.59 ± 0.11        knn (log)  0.56 ± 0.09  0.028                False
+iHMP          ridge_imp (raw)  0.55 ± 0.04  ridge_imp (log)  0.55 ± 0.04  0.009                False
+
+=== seconds per fold (inputs = raw)
+method        oracle  mean  knn    rf  ridge_imp  ridge  pls
+dataset                                                     
+Erawijantari     0.0   0.0  0.0  0.66       0.00   0.00  0.0
+Franzosa         0.0   0.0  0.0  3.39       0.01   0.01  0.0
+Mars             0.0   0.0  0.0  2.63       0.02   0.02  0.0
+Wang             0.0   0.0  0.0  9.16       0.02   0.01  0.0
+Yachida          0.0   0.0  0.0  8.97       0.04   0.02  0.0
+iHMP             0.0   0.0  0.0  6.79       0.02   0.01  0.0
+<Figure size 3600x1800 with 6 Axes>
+PosixPath('results/figures/3_2_benchmark_mixed.png')
+
+=== 3 folds | inputs = raw
+method             oracle         mean          knn    ridge_imp        ridge
+dataset                                                                      
+Erawijantari  0.78 (0.78)  0.67 (0.67)  0.69 (0.69)  0.67 (0.68)  0.63 (0.68)
+Franzosa      0.92 (0.94)  0.66 (0.74)  0.68 (0.78)  0.73 (0.81)  0.70 (0.81)
+Mars          0.92 (0.93)  0.41 (0.41)  0.48 (0.48)  0.50 (0.52)  0.49 (0.52)
+Wang          0.96 (0.95)  0.66 (0.50)  0.70 (0.55)  0.68 (0.54)  0.58 (0.54)
+Yachida       0.79 (0.81)  0.41 (0.64)  0.43 (0.66)  0.31 (0.70)  0.19 (0.70)
+iHMP          0.77 (0.79)  0.26 (0.50)  0.26 (0.45)  0.29 (0.50)  0.18 (0.50)
+
+=== 3 folds | inputs = log
+method             oracle         mean          knn    ridge_imp        ridge
+dataset                                                                      
+Erawijantari  0.78 (0.78)  0.67 (0.67)  0.68 (0.69)  0.68 (0.68)  0.36 (0.68)
+Franzosa      0.92 (0.94)  0.66 (0.74)  0.78 (0.78)  0.79 (0.81)  0.76 (0.81)
+Mars          0.92 (0.93)  0.41 (0.41)  0.48 (0.48)  0.51 (0.52)  0.52 (0.52)
+Wang          0.96 (0.95)  0.66 (0.50)  0.68 (0.55)  0.69 (0.54)  0.45 (0.54)
+Yachida       0.79 (0.81)  0.41 (0.64)  0.46 (0.66)  0.46 (0.70)  0.48 (0.70)
+iHMP          0.77 (0.79)  0.26 (0.50)  0.25 (0.45)  0.28 (0.50)  0.19 (0.50)
+
+=== 5 folds | inputs = raw
+method             oracle         mean          knn    ridge_imp        ridge
+dataset                                                                      
+Erawijantari  0.78 (0.78)  0.67 (0.67)  0.69 (0.69)  0.67 (0.68)  0.63 (0.68)
+Franzosa      0.92 (0.94)  0.68 (0.74)  0.67 (0.78)  0.70 (0.81)  0.66 (0.81)
+Mars          0.94 (0.93)  0.47 (0.41)  0.53 (0.48)  0.57 (0.52)  0.56 (0.52)
+Wang          0.94 (0.95)  0.42 (0.50)  0.42 (0.55)  0.46 (0.54)  0.45 (0.54)
+Yachida       0.90 (0.81)  0.59 (0.64)  0.62 (0.66)  0.63 (0.70)  0.56 (0.70)
+iHMP          0.85 (0.79)  0.59 (0.50)  0.53 (0.45)  0.59 (0.50)  0.50 (0.50)
+
+=== 5 folds | inputs = log
+method             oracle         mean          knn    ridge_imp        ridge
+dataset                                                                      
+Erawijantari  0.78 (0.78)  0.67 (0.67)  0.68 (0.69)  0.68 (0.68)  0.36 (0.68)
+Franzosa      0.92 (0.94)  0.68 (0.74)  0.72 (0.78)  0.76 (0.81)  0.71 (0.81)
+Mars          0.94 (0.93)  0.47 (0.41)  0.52 (0.48)  0.58 (0.52)  0.56 (0.52)
+Wang          0.94 (0.95)  0.42 (0.50)  0.51 (0.55)  0.46 (0.54)  0.36 (0.54)
+Yachida       0.90 (0.81)  0.59 (0.64)  0.64 (0.66)  0.65 (0.70)  0.52 (0.70)
+iHMP          0.85 (0.79)  0.59 (0.50)  0.55 (0.45)  0.59 (0.50)  0.40 (0.50)
+method          knn   mean  oracle  ridge  ridge_imp
+folds inputs                                        
+3     log     0.091  0.119   0.013  0.166      0.105
+      raw     0.111  0.119   0.013  0.176      0.142
+5     log     0.045  0.057   0.032  0.152      0.054
+      raw     0.068  0.057   0.032  0.081      0.068
+PosixPath('results/tables/3_3_diagnostic_error_vs_doc.csv')
+
+=== mixed
+method          knn                                       mean                                        pls                                      ridge                                    
+inputs          log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip
+dataset                                                                                                                                                                                 
+Erawijantari  0.682    0.672      0.672           0.662  0.672    0.672      0.672           0.672  0.277    0.185      0.198           0.187  0.364    0.228      0.312           0.231
+Franzosa      0.717    0.716      0.721           0.721  0.684    0.684      0.684           0.684  0.704    0.704      0.702           0.701  0.713    0.713      0.711           0.711
+Mars          0.519    0.518      0.519           0.518  0.470    0.470      0.470           0.470  0.570    0.571      0.571           0.572  0.559    0.559      0.561           0.561
+Wang          0.515    0.514      0.515           0.515  0.420    0.420      0.420           0.420  0.323    0.331      0.352           0.352  0.360    0.365      0.379           0.378
+Yachida       0.638    0.641      0.630           0.631  0.586    0.586      0.586           0.586  0.477    0.478      0.499           0.496  0.519    0.540      0.528           0.539
+iHMP          0.552    0.551      0.551           0.550  0.587    0.587      0.587           0.587  0.392    0.379      0.386           0.374  0.401    0.385      0.402           0.386
+
+=== species_only
+method          knn                                       mean                                        pls                                      ridge                                    
+inputs          log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip
+dataset                                                                                                                                                                                 
+Erawijantari  0.609    0.609      0.624           0.624  0.583    0.583      0.583           0.583  0.303    0.302      0.285           0.284  0.309    0.308      0.305           0.304
+Franzosa      0.689    0.689      0.692           0.692  0.648    0.648      0.648           0.648  0.692    0.692      0.687           0.687  0.699    0.699      0.698           0.698
+Mars          0.910    0.910      0.910           0.910  0.905    0.905      0.905           0.905  0.872    0.873      0.878           0.879  0.873    0.875      0.879           0.880
+Wang          0.302    0.302      0.302           0.302  0.282    0.282      0.282           0.282  0.227    0.227      0.227           0.227  0.276    0.276      0.276           0.276
+Yachida       0.377    0.377      0.367           0.367  0.327    0.327      0.327           0.327  0.324    0.326      0.317           0.324  0.344    0.344      0.344           0.344
+iHMP          0.401    0.401      0.401           0.401  0.486    0.486      0.486           0.486  0.374    0.374      0.361           0.361  0.419    0.419      0.421           0.421
+
+=== mtb_only
+method          knn                                       mean                                        pls                                      ridge                                    
+inputs          log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip    log log+clip log+detect log+detect+clip
+dataset                                                                                                                                                                                 
+Erawijantari  0.885    0.882      0.886           0.882  0.860    0.860      0.860           0.860  0.769    0.725      0.730           0.723  0.764    0.715      0.758           0.719
+Franzosa      0.828    0.828      0.829           0.829  0.805    0.805      0.805           0.805  0.798    0.798      0.799           0.799  0.823    0.823      0.821           0.821
+Mars          0.141    0.137      0.141           0.137  0.280    0.280      0.280           0.280  0.323    0.322      0.323           0.322  0.334    0.332      0.334           0.332
+Wang          0.889    0.887      0.889           0.889  0.878    0.878      0.878           0.878  0.604    0.619      0.658           0.653  0.619    0.629      0.680           0.674
+Yachida       0.862    0.862      0.863           0.863  0.869    0.869      0.869           0.869  0.714    0.710      0.725           0.722  0.729    0.762      0.747           0.760
+iHMP          0.595    0.596      0.595           0.596  0.592    0.592      0.592           0.592  0.372    0.359      0.372           0.359  0.395    0.376      0.395           0.376
+models: ['mean', 'median', 'knn', 'knn_dist', 'linreg_imp', 'ridge_imp', 'lasso_imp', 'enet_imp', 'tree_imp', 'rf', 'ada_imp', 'mlp_imp', 'pls', 'xgb_imp', 'lgbm_imp', 'cat_imp']
+seed 0 done (37.6 min)
+rows: 1428
+
+=== mixed | blocks (dataset x seed x fold) = 28
+                  mean Mantel r  gain over mean  gap closed (median)  mean rank  wins  beats mean (% blocks)  sec / fold
+model                                                                                                                   
+ada_imp (log)             0.645           0.057                0.141      4.893     4                 82.143      14.574
+enet_imp (log)            0.637           0.050                0.171      5.321     5                 78.571      11.200
+ridge_imp (log)           0.638           0.050                0.146      5.714     3                 82.143       0.023
+cat_imp (log)             0.631           0.043                0.111      5.964     3                 71.429      24.564
+lgbm_imp (log)            0.634           0.046                0.150      6.179     3                 75.000       3.529
+lasso_imp (log)           0.627           0.040                0.133      6.607     2                 82.143       8.873
+rf (log)                  0.629           0.041                0.110      7.357     3                 67.857       4.549
+mlp_imp (log)             0.625           0.037                0.079      8.429     2                 71.429       0.113
+xgb_imp (log)             0.618           0.031                0.078      8.679     0                 60.714      11.440
+knn_dist (log)            0.609           0.021                0.059      8.750     0                 64.286       0.004
+knn (log)                 0.608           0.020                0.059      9.143     1                 64.286       0.003
+mean                      0.588           0.000                0.000     10.179     0                  0.000       0.000
+tree_imp (log)            0.561          -0.027               -0.149     10.929     1                 35.714       0.032
+median (log)              0.561          -0.026               -0.048     11.107     1                 25.000       0.002
+pls (log)                 0.460          -0.128               -0.095     12.357     0                 35.714       0.005
+linreg_imp (log)          0.296          -0.291               -0.941     14.393     0                 21.429       0.012
+Friedman (any difference between the models?): p = 2.5e-22
+paired Wilcoxon: ada_imp (log) vs every other model
+                  mean diff  best wins  of       p  p (Holm)  significant
+model                                                                    
+linreg_imp (log)     0.3484         27  28  0.0000    0.0000         True
+pls (log)            0.1849         23  28  0.0000    0.0000         True
+mean                 0.0570         23  28  0.0000    0.0001         True
+median (log)         0.0834         24  28  0.0000    0.0006         True
+tree_imp (log)       0.0839         24  28  0.0002    0.0019         True
+xgb_imp (log)        0.0261         24  28  0.0010    0.0097         True
+knn (log)            0.0366         22  28  0.0019    0.0168         True
+knn_dist (log)       0.0358         22  28  0.0024    0.0195         True
+mlp_imp (log)        0.0200         21  28  0.0191    0.1338        False
+rf (log)             0.0159         19  28  0.0402    0.2413        False
+lasso_imp (log)      0.0171         16  28  0.1042    0.5209        False
+cat_imp (log)        0.0137         17  28  0.2359    0.9437        False
+ridge_imp (log)      0.0071         18  28  0.2642    0.9437        False
+lgbm_imp (log)       0.0110         16  28  0.3989    0.9437        False
+enet_imp (log)       0.0073         15  28  0.4791    0.9437        False
+                      winner      r  ada_imp (log)   mean
+dataset                                                  
+Erawijantari    median (log)  0.613          0.513  0.464
+Franzosa      lgbm_imp (log)  0.843          0.840  0.749
+Mars           cat_imp (log)  0.603          0.578  0.471
+Wang          lgbm_imp (log)  0.594          0.584  0.551
+Yachida       enet_imp (log)  0.656          0.626  0.599
+iHMP           ada_imp (log)  0.674          0.674  0.641
+
+=== species_only | blocks (dataset x seed x fold) = 28
+                  mean Mantel r  gain over mean  gap closed (median)  mean rank  wins  beats mean (% blocks)  sec / fold
+model                                                                                                                   
+ada_imp (log)             0.571           0.039                0.112      5.214     8                 85.714      14.574
+enet_imp (log)            0.571           0.038                0.091      5.393     1                 78.571      11.200
+lasso_imp (log)           0.560           0.028                0.076      6.321     3                 75.000       8.873
+knn_dist (log)            0.547           0.014                0.043      6.821     0                 67.857       0.004
+ridge_imp (log)           0.559           0.027                0.061      6.821     2                 67.857       0.023
+lgbm_imp (log)            0.549           0.017                0.073      6.893     3                 67.857       3.529
+knn (log)                 0.546           0.013                0.045      7.143     4                 64.286       0.003
+cat_imp (log)             0.539           0.007                0.037      7.857     1                 67.857      24.564
+rf (log)                  0.547           0.014                0.042      7.857     0                 60.714       4.549
+mlp_imp (log)             0.566           0.034                0.024      8.107     3                 57.143       0.113
+mean                      0.532           0.000                0.000      9.214     1                  0.000       0.000
+median (log)              0.531          -0.001               -0.004      9.321     0                 32.143       0.002
+xgb_imp (log)             0.511          -0.021               -0.031      9.607     0                 46.429      11.440
+pls (log)                 0.461          -0.072               -0.081     12.071     0                 28.571       0.005
+tree_imp (log)            0.451          -0.081               -0.212     12.286     1                 17.857       0.032
+linreg_imp (log)          0.276          -0.256               -0.903     15.071     1                  3.571       0.012
+Friedman (any difference between the models?): p = 2.7e-21
+paired Wilcoxon: ada_imp (log) vs every other model
+                  mean diff  best wins  of       p  p (Holm)  significant
+model                                                                    
+linreg_imp (log)     0.2950         27  28  0.0000    0.0000         True
+pls (log)            0.1104         25  28  0.0000    0.0002         True
+tree_imp (log)       0.1198         24  28  0.0001    0.0018         True
+mean                 0.0387         24  28  0.0010    0.0116         True
+median (log)         0.0398         23  28  0.0016    0.0171         True
+rf (log)             0.0244         16  28  0.0264    0.2636        False
+xgb_imp (log)        0.0597         20  28  0.0264    0.2636        False
+mlp_imp (log)        0.0050         22  28  0.0477    0.3820        False
+cat_imp (log)        0.0321         19  28  0.0505    0.3820        False
+lgbm_imp (log)       0.0216         20  28  0.0595    0.3820        False
+knn (log)            0.0256         19  28  0.3272    1.0000        False
+knn_dist (log)       0.0245         19  28  0.3620    1.0000        False
+ridge_imp (log)      0.0118         17  28  0.4117    1.0000        False
+lasso_imp (log)      0.0106         14  28  0.5824    1.0000        False
+enet_imp (log)       0.0004         13  28  0.9553    1.0000        False
+                       winner      r  ada_imp (log)   mean
+dataset                                                   
+Erawijantari    mlp_imp (log)  0.333          0.257  0.234
+Franzosa      lasso_imp (log)  0.789          0.781  0.721
+Mars           enet_imp (log)  0.964          0.964  0.959
+Wang           lgbm_imp (log)  0.353          0.325  0.281
+Yachida        enet_imp (log)  0.366          0.335  0.280
+iHMP            ada_imp (log)  0.638          0.638  0.600
+
+=== mtb_only | blocks (dataset x seed x fold) = 28
+                  mean Mantel r  gain over mean  gap closed (median)  mean rank  wins  beats mean (% blocks)  sec / fold
+model                                                                                                                   
+lasso_imp (log)           0.724           0.008                0.108      4.429     5                 85.714       8.873
+ridge_imp (log)           0.737           0.022                0.081      5.071     1                 82.143       0.023
+enet_imp (log)            0.734           0.019                0.092      5.107     6                 75.000      11.200
+rf (log)                  0.726           0.010                0.042      5.643     2                 64.286       4.549
+ada_imp (log)             0.723           0.008                0.063      6.321     0                 64.286      14.574
+cat_imp (log)             0.721           0.006                0.053      6.571     3                 71.429      24.564
+lgbm_imp (log)            0.711          -0.004                0.036      7.500     2                 60.714       3.529
+mlp_imp (log)             0.718           0.002               -0.003      8.643     3                 46.429       0.113
+mean                      0.715           0.000                0.000      8.714     0                  0.000       0.000
+median (log)              0.714          -0.001               -0.001      8.786     0                 46.429       0.002
+xgb_imp (log)             0.702          -0.014               -0.024      8.929     3                 46.429      11.440
+knn_dist (log)            0.661          -0.054               -0.078     10.321     0                 42.857       0.004
+knn (log)                 0.661          -0.054               -0.083     10.607     0                 39.286       0.003
+pls (log)                 0.531          -0.184               -0.462     12.571     1                 21.429       0.005
+tree_imp (log)            0.633          -0.082               -0.405     13.143     1                 14.286       0.032
+linreg_imp (log)          0.390          -0.325               -2.026     13.643     1                 10.714       0.012
+Friedman (any difference between the models?): p = 1.7e-26
+paired Wilcoxon: lasso_imp (log) vs every other model
+                  mean diff  best wins  of       p  p (Holm)  significant
+model                                                                    
+tree_imp (log)       0.0906         26  28  0.0000    0.0000         True
+linreg_imp (log)     0.3334         24  28  0.0000    0.0001         True
+pls (log)            0.1925         25  28  0.0000    0.0005         True
+knn (log)            0.0624         23  28  0.0006    0.0078         True
+knn_dist (log)       0.0624         23  28  0.0008    0.0087         True
+mean                 0.0084         24  28  0.0024    0.0244         True
+mlp_imp (log)        0.0061         23  28  0.0082    0.0740        False
+median (log)         0.0094         22  28  0.0103    0.0821        False
+xgb_imp (log)        0.0220         20  28  0.0136    0.0954        False
+lgbm_imp (log)       0.0123         19  28  0.0317    0.1903        False
+ada_imp (log)        0.0007         21  28  0.0426    0.2130        False
+cat_imp (log)        0.0026         20  28  0.0662    0.2650        False
+rf (log)            -0.0017         20  28  0.0946    0.2837        False
+ridge_imp (log)     -0.0133         18  28  0.2098    0.4196        False
+enet_imp (log)      -0.0104         16  28  0.7621    0.7621        False
+                       winner      r  lasso_imp (log)   mean
+dataset                                                     
+Erawijantari    mlp_imp (log)  0.720            0.531  0.717
+Franzosa      lasso_imp (log)  0.879            0.879  0.829
+Mars          ridge_imp (log)  0.345            0.344  0.282
+Wang                 rf (log)  0.950            0.948  0.940
+Yachida        lgbm_imp (log)  0.945            0.940  0.930
+iHMP          lasso_imp (log)  0.623            0.623  0.595
+             Friedman p       best model
+mixed               0.0    ada_imp (log)
+species_only        0.0    ada_imp (log)
+mtb_only            0.0  lasso_imp (log)
+PosixPath('results/tables/3_5_friedman.csv')
+<Figure size 4800x1200 with 6 Axes>
+<Figure size 2200x1000 with 1 Axes>
+PosixPath('results/figures/3_5_gap_closed_all_datasets_mixed.png')
+
+=== mixed
+ds          Erawijantari  Franzosa   Mars   Wang  Yachida   iHMP  ALL datasets  gain over mean  mean rank  sec / fold
+method                                                                                                               
+oracle             1.000     1.000  1.000  1.000    1.000  1.000         1.000           0.412        NaN       0.000
+ada_imp            0.513     0.840  0.578  0.584    0.626  0.674         0.645           0.057      4.893      14.574
+ridge_imp          0.462     0.833  0.583  0.582    0.646  0.648         0.638           0.050      5.714       0.023
+enet_imp           0.437     0.836  0.574  0.571    0.656  0.670         0.637           0.050      5.321      11.200
+lgbm_imp           0.399     0.843  0.593  0.594    0.641  0.639         0.634           0.046      6.179       3.529
+cat_imp            0.412     0.836  0.603  0.569    0.633  0.645         0.631           0.043      5.964      24.564
+rf                 0.485     0.831  0.594  0.559    0.610  0.636         0.629           0.041      7.357       4.549
+lasso_imp          0.417     0.833  0.554  0.560    0.645  0.671         0.627           0.040      6.607       8.873
+mlp_imp            0.575     0.780  0.557  0.565    0.613  0.637         0.625           0.037      8.429       0.113
+xgb_imp            0.459     0.824  0.584  0.566    0.602  0.612         0.618           0.031      8.679      11.440
+knn_dist           0.491     0.817  0.527  0.554    0.641  0.576         0.609           0.021      8.750       0.004
+knn                0.491     0.816  0.527  0.552    0.641  0.573         0.608           0.020      9.143       0.003
+mean               0.464     0.749  0.471  0.551    0.599  0.641         0.588           0.000     10.179       0.001
+median             0.613     0.628  0.468  0.529    0.513  0.637         0.561          -0.026     11.107       0.002
+tree_imp           0.583     0.716  0.553  0.441    0.466  0.613         0.561          -0.027     10.929       0.032
+pls                0.124     0.745  0.547  0.342    0.450  0.415         0.460          -0.128     12.357       0.005
+linreg_imp         0.471     0.318  0.523  0.039    0.222  0.273         0.296          -0.291     14.393       0.012
+
+=== species_only
+ds          Erawijantari  Franzosa   Mars   Wang  Yachida   iHMP  ALL datasets  gain over mean  mean rank  sec / fold
+method                                                                                                               
+oracle             1.000     1.000  1.000  1.000    1.000  1.000         1.000           0.468        NaN       0.000
+ada_imp            0.257     0.781  0.964  0.325    0.335  0.638         0.571           0.039      5.214      14.574
+enet_imp           0.252     0.789  0.964  0.305    0.366  0.621         0.571           0.038      5.393      11.200
+mlp_imp            0.333     0.750  0.955  0.334    0.343  0.588         0.566           0.034      8.107       0.113
+lasso_imp          0.202     0.789  0.964  0.272    0.364  0.628         0.560           0.028      6.321       8.873
+ridge_imp          0.210     0.781  0.957  0.318    0.343  0.607         0.559           0.027      6.821       0.023
+lgbm_imp           0.141     0.783  0.960  0.353    0.337  0.559         0.549           0.017      6.893       3.529
+rf                 0.314     0.771  0.962  0.271    0.294  0.574         0.547           0.014      7.857       4.549
+knn_dist           0.180     0.747  0.960  0.352    0.353  0.542         0.547           0.014      6.821       0.004
+knn                0.185     0.746  0.960  0.348    0.352  0.537         0.546           0.013      7.143       0.003
+cat_imp            0.166     0.759  0.961  0.301    0.302  0.595         0.539           0.007      7.857      24.564
+mean               0.234     0.721  0.959  0.281    0.280  0.600         0.532           0.000      9.214       0.001
+median             0.211     0.719  0.959  0.278    0.292  0.601         0.531          -0.001      9.321       0.002
+xgb_imp            0.134     0.749  0.961  0.297    0.277  0.500         0.511          -0.021      9.607      11.440
+pls                0.158     0.706  0.864  0.198    0.306  0.410         0.461          -0.072     12.071       0.005
+tree_imp           0.184     0.628  0.952  0.142    0.200  0.495         0.451          -0.081     12.286       0.032
+linreg_imp         0.258     0.311  0.907 -0.045    0.005  0.213         0.276          -0.256     15.071       0.012
+
+=== mtb_only
+ds          Erawijantari  Franzosa   Mars   Wang  Yachida   iHMP  ALL datasets  gain over mean  mean rank  sec / fold
+method                                                                                                               
+oracle             1.000     1.000  1.000  1.000    1.000  1.000         1.000           0.285        NaN       0.000
+ridge_imp          0.714     0.864  0.345  0.947    0.941  0.603         0.737           0.022      5.071       0.023
+enet_imp           0.647     0.878  0.343  0.947    0.937  0.618         0.734           0.019      5.107      11.200
+rf                 0.702     0.870  0.298  0.950    0.942  0.582         0.726           0.010      5.643       4.549
+lasso_imp          0.531     0.879  0.344  0.948    0.940  0.623         0.724           0.008      4.429       8.873
+ada_imp            0.653     0.853  0.319  0.948    0.943  0.594         0.723           0.008      6.321      14.574
+cat_imp            0.689     0.869  0.302  0.946    0.941  0.567         0.721           0.006      6.571      24.564
+mlp_imp            0.720     0.845  0.311  0.940    0.917  0.572         0.718           0.002      8.643       0.113
+mean               0.717     0.829  0.282  0.940    0.930  0.595         0.715           0.000      8.714       0.001
+median             0.713     0.830  0.280  0.940    0.930  0.593         0.714          -0.001      8.786       0.002
+lgbm_imp           0.612     0.856  0.291  0.948    0.945  0.578         0.711          -0.004      7.500       3.529
+xgb_imp            0.640     0.848  0.277  0.946    0.943  0.533         0.702          -0.014      8.929      11.440
+knn                0.589     0.860  0.150  0.935    0.938  0.468         0.661          -0.054     10.607       0.003
+knn_dist           0.591     0.861  0.147  0.935    0.938  0.468         0.661          -0.054     10.321       0.004
+tree_imp           0.455     0.787  0.247  0.913    0.853  0.472         0.633          -0.082     13.143       0.032
+pls                0.438     0.785  0.306  0.536    0.692  0.393         0.531          -0.184     12.571       0.005
+linreg_imp         0.658     0.404  0.283  0.412    0.337  0.355         0.390          -0.325     13.643       0.012
+<Figure size 1400x900 with 1 Axes>
+PosixPath('results/figures/3_5_slide_mean_vs_best.png')
+test samples whose subject has other samples in train: {'Mars': 0.96, 'iHMP': 0.84}
+
+=== scenario = mixed (sample-level KFold, mean Mantel r)
+method   oracle   mean    knn     rf  subject_mean  subject+knn
+dataset                                                        
+Mars      0.991  0.523  0.608  0.620         0.694        0.692
+iHMP      0.962  0.650  0.619  0.612         0.723        0.720
+
+=== scenario = species_only (sample-level KFold, mean Mantel r)
+method   oracle   mean    knn     rf  subject_mean  subject+knn
+dataset                                                        
+Mars      0.991  0.959  0.966  0.966         0.963        0.968
+iHMP      0.962  0.616  0.540  0.499         0.537        0.609
+
+=== scenario = mtb_only (sample-level KFold, mean Mantel r)
+method   oracle   mean    knn     rf  subject_mean  subject+knn
+dataset                                                        
+Mars      0.991  0.301  0.233  0.310         0.444        0.438
+iHMP      0.962  0.582  0.570  0.626         0.570        0.619
+
+
+==========================================================================================
+9. STATS AT DATASET LEVEL (unit = dataset, not fold)
+==========================================================================================
+
+--- mixed
+
+  per-dataset means (mantel_euclid_z); best on average = ridge_imp
+model           knn   mean  median  ridge_imp
+dataset                                      
+Erawijantari  0.975  0.970   0.960      0.982
+Franzosa      0.989  0.985   0.984      0.992
+Mars          0.985  0.978   0.978      0.988
+Wang          0.974  0.971   0.970      0.980
+Yachida       0.985  0.977   0.975      0.987
+iHMP          0.991  0.985   0.983      0.994
+  Friedman over 6 datasets: p = 0.00044
+
+  ridge_imp minus each model, dataset-level (cluster-bootstrap 95% CI over datasets):
+        mean_diff  ci_low  ci_high  datasets_best_wins  n_datasets  wilcoxon_p
+model                                                                         
+knn        0.0041  0.0027   0.0058                   6           6      0.0312
+mean       0.0094  0.0081   0.0109                   6           6      0.0312
+median     0.0122  0.0096   0.0165                   6           6      0.0312
+  -> CI that crosses 0 = no evidence that the best model is better. With 6 datasets the smallest possible two-sided Wilcoxon p is 0.031.
+
+  mixed model (random intercept per dataset), coef = model - ridge_imp:
+          coef       p
+knn    -0.0041  0.2513
+mean   -0.0094  0.0089
+median -0.0122  0.0007
+
+--- species_only
+
+  per-dataset means (mantel_euclid_z); best on average = ridge_imp
+model           knn   mean  median  ridge_imp
+dataset                                      
+Erawijantari  0.983  0.983   0.981      0.987
+Franzosa      0.992  0.983   0.981      0.995
+Mars          0.987  0.983   0.982      0.990
+Wang          0.984  0.971   0.970      0.988
+Yachida       0.987  0.981   0.979      0.991
+iHMP          0.996  0.991   0.990      0.997
+  Friedman over 6 datasets: p = 0.00044
+
+  ridge_imp minus each model, dataset-level (cluster-bootstrap 95% CI over datasets):
+        mean_diff  ci_low  ci_high  datasets_best_wins  n_datasets  wilcoxon_p
+model                                                                         
+knn        0.0031  0.0019   0.0040                   6           6      0.0312
+mean       0.0093  0.0060   0.0129                   6           6      0.0312
+median     0.0108  0.0075   0.0144                   6           6      0.0312
+  -> CI that crosses 0 = no evidence that the best model is better. With 6 datasets the smallest possible two-sided Wilcoxon p is 0.031.
+
+  mixed model (random intercept per dataset), coef = model - ridge_imp:
+          coef       p
+knn    -0.0031  0.1407
+mean   -0.0093  0.0000
+median -0.0108  0.0000
+
+--- mtb_only
+
+  per-dataset means (mantel_euclid_z); best on average = ridge_imp
+model           knn   mean  median  ridge_imp
+dataset                                      
+Erawijantari  0.954  0.936   0.916      0.955
+Franzosa      0.985  0.975   0.973      0.988
+Mars          0.967  0.949   0.949      0.973
+Wang          0.971  0.967   0.965      0.973
+Yachida       0.966  0.954   0.951      0.968
+iHMP          0.977  0.968   0.966      0.988
+  Friedman over 6 datasets: p = 0.00044
+
+  ridge_imp minus each model, dataset-level (cluster-bootstrap 95% CI over datasets):
+        mean_diff  ci_low  ci_high  datasets_best_wins  n_datasets  wilcoxon_p
+model                                                                         
+knn        0.0040  0.0017   0.0069                   6           6      0.0312
+mean       0.0159  0.0115   0.0200                   6           6      0.0312
+median     0.0207  0.0138   0.0285                   6           6      0.0312
+  -> CI that crosses 0 = no evidence that the best model is better. With 6 datasets the smallest possible two-sided Wilcoxon p is 0.031.
+
+  mixed model (random intercept per dataset), coef = model - ridge_imp:
+          coef       p
+knn    -0.0040  0.6054
+mean   -0.0159  0.0380
+median -0.0207  0.0070
+
+==========================================================================================
+10. METRIC ROBUSTNESS (baseline, all conditions)
+==========================================================================================
+
+  model means per metric:
+           mantel_euclid_z  mantel_aitchison  mantel_bray  mantel_masked_only  feat_spearman_median  feat_frac_rho_gt_0.3
+model                                                                                                                    
+ridge_imp            0.984             0.971        0.916                 NaN                 0.622                 0.822
+knn                  0.980             0.966        0.925                 NaN                 0.489                 0.695
+mean                 0.973             0.944        0.891                 NaN                   NaN                   NaN
+median               0.970             0.935        0.889                 NaN                   NaN                   NaN
+
+  Kendall tau of model ranking vs mantel_euclid_z (1 = same order):
+    mantel_aitchison         tau = 1.00
+    mantel_bray              tau = 0.67
+    mantel_masked_only       tau = nan
+    feat_spearman_median     tau = 1.00
+    feat_frac_rho_gt_0.3     tau = 1.00
+
+==========================================================================================
+11. CODE SANITY
+==========================================================================================
+
+  errors: none
+
+  non-finite predictions (should be 0) and mean fraction of predictions below the detection level (back-transform < 0, clipped):
+           nonfinite  below_detect
+model                             
+knn                0        0.0000
+mean               0        0.0000
+median             0        0.0000
+ridge_imp          0        0.0016
+
+  sec/fold per model x condition (should DIFFER across conditions):
+condition  mixed  mtb_only  species_only
+model                                   
+knn        0.042     0.019         0.023
+mean       0.001     0.001         0.001
+median     0.002     0.001         0.001
+ridge_imp  0.499     0.220         0.271
+
+==========================================================================================
+2. LEAKAGE ACROSS FOLDS: KFold minus GroupKFold (longitudinal datasets, seed 0)
+==========================================================================================
+model                   knn   mean  median  ridge_imp
+dataset condition                                    
+Mars    mixed         0.003  0.001   0.001      0.003
+        mtb_only      0.008  0.005   0.004      0.004
+        species_only  0.002 -0.003  -0.002      0.001
+iHMP    mixed         0.002  0.003   0.003      0.002
+        mtb_only      0.005  0.004   0.005      0.000
+        species_only  0.000  0.000   0.000      0.000
+  -> >0.02 for model-based imputers (and ~0 for mean) = subject leakage inflates KFold results.
+
+==========================================================================================
+3. PREPROCESSING LEAKAGE: prep fit on train+test minus train-only (mixed)
+==========================================================================================
+model           knn   mean  median  ridge_imp
+dataset                                      
+Erawijantari  0.007  0.004   0.009      0.001
+Franzosa      0.001  0.000   0.000      0.001
+Mars          0.000  0.002   0.002     -0.000
+Wang          0.010  0.008   0.008      0.009
+Yachida       0.000  0.002   0.001      0.002
+iHMP          0.000  0.001   0.001      0.001
+  -> large differences mean results depend on where pseudocount/filter/scaling are fit; make sure your pipeline fits them inside the fold.
+
+==========================================================================================
+4. NEGATIVE CONTROL: train columns shuffled (mixed); gain over mean should be <= ~0
+==========================================================================================
+
+  [mantel_euclid_z, gain over mean]
+model           knn  mean  median  ridge_imp
+dataset                                     
+Erawijantari -0.002   0.0  -0.010     -0.002
+Franzosa     -0.002   0.0  -0.002     -0.001
+Mars         -0.002   0.0  -0.001     -0.001
+Wang         -0.002   0.0  -0.001     -0.000
+Yachida      -0.002   0.0  -0.002     -0.001
+iHMP         -0.002   0.0  -0.001     -0.001
+
+  [feat_spearman_median on masked cells; should be ~0 for every model]
+model           knn  mean  median  ridge_imp
+dataset                                     
+Erawijantari  0.027   NaN     NaN      0.017
+Franzosa     -0.008   NaN     NaN     -0.008
+Mars         -0.028   NaN     NaN     -0.014
+Wang         -0.001   NaN     NaN      0.003
+Yachida      -0.010   NaN     NaN      0.012
+iHMP         -0.022   NaN     NaN     -0.023
+  -> any model clearly > 0 here learns something it should not (leakage or bug).
+
+==========================================================================================
+5. POSITIVE CONTROL: synthetic low-rank (should beat mean clearly) vs pure noise (should not)
+==========================================================================================
+
+  [mantel_euclid_z, gain over mean]
+model                  knn  mean  median  ridge_imp
+check                                              
+positive_ctrl        0.016   0.0  -0.006      0.025
+positive_ctrl_noise -0.028   0.0  -0.012     -0.018
+
+  [feat_spearman_median on masked cells; low-rank >> 0, noise ~ 0]
+model                  knn  mean  median  ridge_imp
+check                                              
+positive_ctrl        0.411   NaN     NaN      0.459
+positive_ctrl_noise -0.016   NaN     NaN      0.015
+  -> on the full matrix Mantel saturates (observed cells dominate); the per-feature Spearman looks at the imputed cells alone. (mean/median are constant -> NaN.)
+
+==========================================================================================
+6. MISSINGNESS: gain over mean by rate x mechanism (mixed, averaged over datasets)
+==========================================================================================
+model             knn  mean  median  ridge_imp
+mechanism rate                                
+mcar      0.3   0.011   0.0  -0.005      0.017
+mnar      0.3   0.011   0.0  -0.006      0.019
+
+==========================================================================================
+7. LEARNING CURVE: mantel_euclid_z by train fraction (mixed, averaged over datasets)
+==========================================================================================
+model         knn   mean  median  ridge_imp
+train_frac                                 
+0.5         0.985  0.979   0.977      0.987
+1.0         0.983  0.978   0.975      0.987
+  -> still rising at 1.0 = models are data-limited; more samples would help.
+
+5 figures in results/figures
+41 tables in results/tables
+run time: 48.7 min

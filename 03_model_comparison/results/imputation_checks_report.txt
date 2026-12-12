@@ -1,0 +1,276 @@
+Erawijantari: n=26, species=187, mtb=187, longitudinal=no
+Franzosa: n=132, species=147, mtb=147, longitudinal=no
+Mars: n=264, species=174, mtb=24, longitudinal=yes
+Wang: n=173, species=157, mtb=157, longitudinal=no
+Yachida: n=209, species=159, mtb=159, longitudinal=no
+iHMP: n=230, species=107, mtb=107, longitudinal=yes
+[00:01:15] baseline Erawijantari mixed seed 0
+[00:01:17] baseline Erawijantari species_only seed 0
+[00:01:18] baseline Erawijantari mtb_only seed 0
+[00:01:18] baseline Franzosa mixed seed 0
+[00:01:20] baseline Franzosa species_only seed 0
+[00:01:22] baseline Franzosa mtb_only seed 0
+[00:01:23] baseline Mars mixed seed 0
+[00:01:24] baseline Mars species_only seed 0
+[00:01:26] baseline Mars mtb_only seed 0
+[00:01:26] baseline Wang mixed seed 0
+[00:01:28] baseline Wang species_only seed 0
+[00:01:30] baseline Wang mtb_only seed 0
+[00:01:31] baseline Yachida mixed seed 0
+[00:01:33] baseline Yachida species_only seed 0
+[00:01:34] baseline Yachida mtb_only seed 0
+[00:01:36] baseline iHMP mixed seed 0
+[00:01:38] baseline iHMP species_only seed 0
+[00:01:38] baseline iHMP mtb_only seed 0
+[00:01:39] leakage_cv Mars mixed
+[00:01:41] leakage_cv Mars species_only
+[00:01:42] leakage_cv Mars mtb_only
+[00:01:43] leakage_cv iHMP mixed
+[00:01:45] leakage_cv iHMP species_only
+[00:01:46] leakage_cv iHMP mtb_only
+[00:01:46] leakage_prep Erawijantari
+[00:01:48] leakage_prep Franzosa
+[00:01:50] leakage_prep Mars
+[00:01:52] leakage_prep Wang
+[00:01:54] leakage_prep Yachida
+[00:01:56] leakage_prep iHMP
+[00:01:58] negative_ctrl Erawijantari
+[00:02:00] negative_ctrl Franzosa
+[00:02:02] negative_ctrl Mars
+[00:02:03] negative_ctrl Wang
+[00:02:06] negative_ctrl Yachida
+[00:02:08] negative_ctrl iHMP
+[00:02:10] positive_ctrl
+[00:02:13] missingness Erawijantari rate=0.3 mcar
+[00:02:15] missingness Erawijantari rate=0.3 mnar
+[00:02:16] missingness Franzosa rate=0.3 mcar
+[00:02:18] missingness Franzosa rate=0.3 mnar
+[00:02:21] missingness Mars rate=0.3 mcar
+[00:02:22] missingness Mars rate=0.3 mnar
+[00:02:24] missingness Wang rate=0.3 mcar
+[00:02:27] missingness Wang rate=0.3 mnar
+[00:02:29] missingness Yachida rate=0.3 mcar
+[00:02:32] missingness Yachida rate=0.3 mnar
+[00:02:34] missingness iHMP rate=0.3 mcar
+[00:02:36] missingness iHMP rate=0.3 mnar
+[00:02:38] learning_curve Erawijantari frac=0.5
+[00:02:39] learning_curve Franzosa frac=0.5
+[00:02:41] learning_curve Mars frac=0.5
+[00:02:43] learning_curve Wang frac=0.5
+[00:02:45] learning_curve Yachida frac=0.5
+[00:02:47] learning_curve iHMP frac=0.5
+[00:02:49] transfer Franzosa -> iHMP
+[00:02:49] transfer iHMP -> Franzosa
+
+saved results/tables/imputation_checks_real.csv
+
+==========================================================================================
+9. STATS AT DATASET LEVEL (unit = dataset, not fold)
+==========================================================================================
+
+--- mixed
+
+  per-dataset means (mantel_euclid_z); best on average = ridge_imp
+model           knn   mean  median  ridge_imp
+dataset                                      
+Erawijantari  0.975  0.970   0.960      0.982
+Franzosa      0.989  0.985   0.984      0.992
+Mars          0.985  0.978   0.978      0.988
+Wang          0.974  0.971   0.970      0.980
+Yachida       0.985  0.977   0.975      0.987
+iHMP          0.991  0.985   0.983      0.994
+  Friedman over 6 datasets: p = 0.00044
+
+  ridge_imp minus each model, dataset-level (cluster-bootstrap 95% CI over datasets):
+        mean_diff  ci_low  ci_high  datasets_best_wins  n_datasets  wilcoxon_p
+model                                                                         
+knn        0.0041  0.0027   0.0058                   6           6      0.0312
+mean       0.0094  0.0081   0.0109                   6           6      0.0312
+median     0.0122  0.0096   0.0165                   6           6      0.0312
+  -> CI that crosses 0 = no evidence that the best model is better. With 6 datasets the smallest possible two-sided Wilcoxon p is 0.031.
+
+  mixed model (random intercept per dataset), coef = model - ridge_imp:
+          coef       p
+knn    -0.0041  0.2513
+mean   -0.0094  0.0089
+median -0.0122  0.0007
+
+--- species_only
+
+  per-dataset means (mantel_euclid_z); best on average = ridge_imp
+model           knn   mean  median  ridge_imp
+dataset                                      
+Erawijantari  0.983  0.983   0.981      0.987
+Franzosa      0.992  0.983   0.981      0.995
+Mars          0.987  0.983   0.982      0.990
+Wang          0.984  0.971   0.970      0.988
+Yachida       0.987  0.981   0.979      0.991
+iHMP          0.996  0.991   0.990      0.997
+  Friedman over 6 datasets: p = 0.00044
+
+  ridge_imp minus each model, dataset-level (cluster-bootstrap 95% CI over datasets):
+        mean_diff  ci_low  ci_high  datasets_best_wins  n_datasets  wilcoxon_p
+model                                                                         
+knn        0.0031  0.0019   0.0040                   6           6      0.0312
+mean       0.0093  0.0060   0.0129                   6           6      0.0312
+median     0.0108  0.0075   0.0144                   6           6      0.0312
+  -> CI that crosses 0 = no evidence that the best model is better. With 6 datasets the smallest possible two-sided Wilcoxon p is 0.031.
+
+  mixed model (random intercept per dataset), coef = model - ridge_imp:
+          coef       p
+knn    -0.0031  0.1407
+mean   -0.0093  0.0000
+median -0.0108  0.0000
+
+--- mtb_only
+
+  per-dataset means (mantel_euclid_z); best on average = ridge_imp
+model           knn   mean  median  ridge_imp
+dataset                                      
+Erawijantari  0.954  0.936   0.916      0.955
+Franzosa      0.985  0.975   0.973      0.988
+Mars          0.967  0.949   0.949      0.973
+Wang          0.971  0.967   0.965      0.973
+Yachida       0.966  0.954   0.951      0.968
+iHMP          0.977  0.968   0.966      0.988
+  Friedman over 6 datasets: p = 0.00044
+
+  ridge_imp minus each model, dataset-level (cluster-bootstrap 95% CI over datasets):
+        mean_diff  ci_low  ci_high  datasets_best_wins  n_datasets  wilcoxon_p
+model                                                                         
+knn        0.0040  0.0017   0.0069                   6           6      0.0312
+mean       0.0159  0.0115   0.0200                   6           6      0.0312
+median     0.0207  0.0138   0.0285                   6           6      0.0312
+  -> CI that crosses 0 = no evidence that the best model is better. With 6 datasets the smallest possible two-sided Wilcoxon p is 0.031.
+
+  mixed model (random intercept per dataset), coef = model - ridge_imp:
+          coef       p
+knn    -0.0040  0.6054
+mean   -0.0159  0.0380
+median -0.0207  0.0070
+
+==========================================================================================
+10. METRIC ROBUSTNESS (baseline, all conditions)
+==========================================================================================
+
+  model means per metric:
+           mantel_euclid_z  mantel_aitchison  mantel_bray  mantel_masked_only  feat_spearman_median  feat_frac_rho_gt_0.3
+model                                                                                                                    
+ridge_imp            0.984             0.971        0.916                 NaN                 0.622                 0.822
+knn                  0.980             0.966        0.925                 NaN                 0.489                 0.695
+mean                 0.973             0.944        0.891                 NaN                   NaN                   NaN
+median               0.970             0.935        0.889                 NaN                   NaN                   NaN
+
+  Kendall tau of model ranking vs mantel_euclid_z (1 = same order):
+    mantel_aitchison         tau = 1.00
+    mantel_bray              tau = 0.67
+    mantel_masked_only       tau = nan
+    feat_spearman_median     tau = 1.00
+    feat_frac_rho_gt_0.3     tau = 1.00
+
+==========================================================================================
+11. CODE SANITY
+==========================================================================================
+
+  errors: none
+
+  non-finite predictions (should be 0) and mean fraction of predictions below the detection level (back-transform < 0, clipped):
+           nonfinite  below_detect
+model                             
+knn                0        0.0000
+mean               0        0.0000
+median             0        0.0000
+ridge_imp          0        0.0016
+
+  sec/fold per model x condition (should DIFFER across conditions):
+condition  mixed  mtb_only  species_only
+model                                   
+knn        0.042     0.019         0.023
+mean       0.001     0.001         0.001
+median     0.002     0.001         0.001
+ridge_imp  0.499     0.220         0.271
+
+==========================================================================================
+2. LEAKAGE ACROSS FOLDS: KFold minus GroupKFold (longitudinal datasets, seed 0)
+==========================================================================================
+model                   knn   mean  median  ridge_imp
+dataset condition                                    
+Mars    mixed         0.003  0.001   0.001      0.003
+        mtb_only      0.008  0.005   0.004      0.004
+        species_only  0.002 -0.003  -0.002      0.001
+iHMP    mixed         0.002  0.003   0.003      0.002
+        mtb_only      0.005  0.004   0.005      0.000
+        species_only  0.000  0.000   0.000      0.000
+  -> >0.02 for model-based imputers (and ~0 for mean) = subject leakage inflates KFold results.
+
+==========================================================================================
+3. PREPROCESSING LEAKAGE: prep fit on train+test minus train-only (mixed)
+==========================================================================================
+model           knn   mean  median  ridge_imp
+dataset                                      
+Erawijantari  0.007  0.004   0.009      0.001
+Franzosa      0.001  0.000   0.000      0.001
+Mars          0.000  0.002   0.002     -0.000
+Wang          0.010  0.008   0.008      0.009
+Yachida       0.000  0.002   0.001      0.002
+iHMP          0.000  0.001   0.001      0.001
+  -> large differences mean results depend on where pseudocount/filter/scaling are fit; make sure your pipeline fits them inside the fold.
+
+==========================================================================================
+4. NEGATIVE CONTROL: train columns shuffled (mixed); gain over mean should be <= ~0
+==========================================================================================
+
+  [mantel_euclid_z, gain over mean]
+model           knn  mean  median  ridge_imp
+dataset                                     
+Erawijantari -0.002   0.0  -0.010     -0.002
+Franzosa     -0.002   0.0  -0.002     -0.001
+Mars         -0.002   0.0  -0.001     -0.001
+Wang         -0.002   0.0  -0.001     -0.000
+Yachida      -0.002   0.0  -0.002     -0.001
+iHMP         -0.002   0.0  -0.001     -0.001
+
+  [feat_spearman_median on masked cells; should be ~0 for every model]
+model           knn  mean  median  ridge_imp
+dataset                                     
+Erawijantari  0.027   NaN     NaN      0.017
+Franzosa     -0.008   NaN     NaN     -0.008
+Mars         -0.028   NaN     NaN     -0.014
+Wang         -0.001   NaN     NaN      0.003
+Yachida      -0.010   NaN     NaN      0.012
+iHMP         -0.022   NaN     NaN     -0.023
+  -> any model clearly > 0 here learns something it should not (leakage or bug).
+
+==========================================================================================
+5. POSITIVE CONTROL: synthetic low-rank (should beat mean clearly) vs pure noise (should not)
+==========================================================================================
+
+  [mantel_euclid_z, gain over mean]
+model                  knn  mean  median  ridge_imp
+check                                              
+positive_ctrl        0.016   0.0  -0.006      0.025
+positive_ctrl_noise -0.028   0.0  -0.012     -0.018
+
+  [feat_spearman_median on masked cells; low-rank >> 0, noise ~ 0]
+model                  knn  mean  median  ridge_imp
+check                                              
+positive_ctrl        0.411   NaN     NaN      0.459
+positive_ctrl_noise -0.016   NaN     NaN      0.015
+  -> on the full matrix Mantel saturates (observed cells dominate); the per-feature Spearman looks at the imputed cells alone. (mean/median are constant -> NaN.)
+
+==========================================================================================
+6. MISSINGNESS: gain over mean by rate x mechanism (mixed, averaged over datasets)
+==========================================================================================
+model             knn  mean  median  ridge_imp
+mechanism rate                                
+mcar      0.3   0.011   0.0  -0.005      0.017
+mnar      0.3   0.011   0.0  -0.006      0.019
+
+==========================================================================================
+7. LEARNING CURVE: mantel_euclid_z by train fraction (mixed, averaged over datasets)
+==========================================================================================
+model         knn   mean  median  ridge_imp
+train_frac                                 
+0.5         0.985  0.979   0.977      0.987
+1.0         0.983  0.978   0.975      0.987
+  -> still rising at 1.0 = models are data-limited; more samples would help.

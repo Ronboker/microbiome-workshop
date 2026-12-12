@@ -1,0 +1,782 @@
+dataset,metabolite_column,kegg,njc19_compound,match
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00158_Citrate,C00158,Citrate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00186_Lactate,C00186,"L-Lactate ([S]-Lactate, Lactate, D-Lactate, [R]-Lactate)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00042_Succinate,C00042,Succinate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00163_Propionate,C00163,Propanoate (Propionate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00037_Gly,C00037,L-Glycine (Glycine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00246_Butyrate,C00246,Butyrate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00041_Ala,C00041,"L-Alanine (D-Alanine, Alanine)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00429_Dihydrouracil,C00429,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00025_Glu,C00025,"L-Glutamate (L-Glutamic acid, Glutamate, D-Glutamate)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00183_Val,C00183,"L-Valine (Valine, D-Valine)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00123_Leu,C00123,L-Leucine (Leucine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00047_Lys,C00047,"L-Lysine (Lysine, D-Lysine)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00791_Creatinine,C00791,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01921_Glycocholate,C01921,Glycocholate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00431_5-Aminovalerate,C00431,5-Aminovalerate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00148_Pro,C00148,"L-Proline (Proline, D-Proline)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00140_N-Acetylglucosamine,C00140,N-Acetyl-D-Glucosamine (N-Acetylglucosamine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00695_Cholate,C00695,Cholic acid (Cholate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00086_Urea,C00086,Urea,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01620_Threonate,C01620,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00366_Urate,C00366,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00082_Tyr,C00082,L-Tyrosine (Tyrosine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00188_Thr,C00188,L-Threonine (Threonine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00407_Ile,C00407,L-Isoleucine (Isoleucine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01672_Cadaverine,C01672,Cadaverine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00079_Phe,C00079,"L-Phenylalanine (Phenylalanine, D-Phenylalanine)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00898_Tartrate,C00898,"meso-Tartrate (meso-Tartaric acid, Tartrate, L-tartrate, L-Tartaric acid)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00327_Citrulline,C00327,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C04483_DCA,C04483,Deoxycholic acid,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,"C00134_Putrescine(1,4-Butanediamine)",C00134,Putrescine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00803_Pentanoate,C00803,"Valerate (Pentanoic acid, Pentanoate)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00385_Xanthine,C00385,Xanthine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00049_Asp,C00049,"L-Aspartate (Aspartate, D-Aspartate)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00073_Met,C00073,L-Methionine (D-Methionine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00300_Creatine,C00300,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00296_Quinate,C00296,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C08262_3-Methylbutanoate,C08262,Isovalerate (3-Methylbutanoic acid),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00077_Ornithine,C00077,L-Ornithine (Ornithine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00334_GABA,C00334,4-Aminobutyrate (GABA),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01089_3-Hydroxybutyrate,C01089,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05852_2-Hydroxyphenylacetate,C05852,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02630_2-Hydroxyglutarate,C02630,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05582_Homovanillate,C05582,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00106_Uracil,C00106,Uracil,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00062_Arg,C00062,L-Arginine (Arginine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00064_Gln,C00064,"L-Glutamine (D-Glutamine, Glutamine)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00245_Taurine,C00245,Taurine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00135_His,C00135,L-Histidine (Histidine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02356_2AB,C02356,2-Aminobutyric acid (2-Aminobutyrate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05122_Taurocholate,C05122,Taurocholate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C11284_3-Indolebutyrate,C11284,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00065_Ser,C00065,"L-Serine (Serine, D-Serine)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C03264_2-Hydroxy-4-methylpentanoate,C03264,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01879_5-Oxoproline,C01879,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C11118_1-Methyl-2-pyrrolidinone,C11118,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02679_Dodecanoate,C02679,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00191_Glucuronate,C00191,D-Glucuronic acid (D-Glucuronate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00270_N-Acetylneuraminate,C00270,"N-Acetylneuraminic acid (N-acetylneuraminate, Neu5Ac, Sialic acid)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00483_Tyramine,C00483,Tyramine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00114_Choline,C00114,Choline,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00711_Malate,C00711,"L-Malate ([S]-Malate, L-Malic acid, Malate, D-Malate, [R]-Malate)",name
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01744_3-(4-Hydroxyphenyl)propionate,C01744,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02714_N-Acetylputrescine,C02714,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00233_4-Methyl-2-oxopentanoate,C00233,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05629_3-Phenylpropionate,C05629,"3-phenylpropionic acid (Phenylpropanoate, 3-phenylpropionate)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00078_Trp,C00078,L-Tryptophan (Tryptophan),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00489_Glutarate,C00489,Glutarate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00642_p-Hydroxyphenylacetate,C00642,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01013_3-Hydroxypropionate,C01013,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00785_Urocanate,C00785,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05984_2-Hydroxybutyrate,C05984,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00178_Thymine,C00178,Thymine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00116_Glycerol,C00116,Glycerol,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00022_Pyruvate,C00022,Pyruvate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01585_Hexanoate,C01585,Caproate (Hexanoate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05607_3-Phenyllactate,C05607,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00262_Hypoxanthine,C00262,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00329_Glucosamine,C00329,D-Glucosamine (Glucosamine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00257_Gluconate,C00257,"D-Gluconate (D-Gluconic acid, Gluconate)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02273_Digalacturonate,C02273,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00417_cis-Aconitate,C00417,"cis-Aconitate (trans-Aconitate, trans-Aconitic acid)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C09815_Benzamide,C09815,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01551_Allantoin,C01551,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05123_Isethionate,C05123,Isethionate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01181_gamma-Butyrobetaine,C01181,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01015_Hydroxyproline,C01015,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00581_Guanidinoacetate,C00581,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00388_Histamine,C00388,Histamine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00879_Mucate,C00879,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01042_N-Acetylaspartate,C01042,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02989_Methionine sulfoxide,C02989,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00318_Carnitine,C00318,L-Carnitine (D-Carnitine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00253_Nicotinate,C00253,"Niacin (Vitamin B3, Nicotinic acid, Nicotinate, Nicotinamide, Vitamin B3)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01586_Hippurate,C01586,Hippurate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00258_Glycerate,C00258,"D-Glycerate (Glycerate, [R]-Glycerate, Glyceric acid)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00311_Isocitrate,C00311,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00378_Thiamine,C00378,"Thiamine (Vitamin B1, Thiamin)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00299_Uridine,C00299,Uridine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C06103_6-Hydroxyhexanoate,C06103,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02713_N-Acetylmuramate,C02713,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C06104_Adipate,C06104,Adipate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00491_Cystine,C00491,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00093_Glycerophosphate,C00093,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02693_Indole-3-acetamide,C02693,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00624_N-Acetylglutamate,C00624,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,-_2-Hydroxyisobutyrate,,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00346_Ethanolamine phosphate,C00346,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00099_beta-Ala,C00099,beta-alanine (3-Aminopropionate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02656_Pimelate,C02656,Pimelate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00160_Glycolate,C00160,Glycolate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,-_2-Hydroxypentanoate,,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00630_Isobutyryl CoA,C00630,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01152_3-Methylhistidine,C01152,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00295_Orotate,C00295,Orotic acid (Orotate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00637_Indole-3-acetaldehyde,C00637,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00408_Pipecolate,C00408,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00122_Fumarate,C00122,Fumarate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00315_Spermidine,C00315,Spermidine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00026_2-Oxoglutarate,C00026,alpha-ketoglutarate (2-oxoglutarate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00141_2-Oxoisopentanoate,C00141,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05145_3-Aminoisobutyrate,C05145,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00383_Malonate,C00383,Malonate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00003_NAD+,C00003,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00213_Sarcosine,C00213,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00954_Indole-3-acetate,C00954,Indole-3-acetate (Indoleacetate),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05635_5-Hydroxyindoleacetate,C05635,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00438_Carbamoylaspartate,C00438,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C17714_Heptanoate,C17714,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,-_3-Indoxyl sulfate,,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00719_Betaine,C00719,Betaine (Glycine betaine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00214_Thymidine,C00214,Thymidine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00864_Pantothenate,C00864,"Pantothenic acid (Vitamin B5, Pantothenate)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00993_Ala-Ala,C00993,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00337_Dihydroorotate,C00337,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02710_N-Acetylleucine,C02710,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00449_Saccharopine,C00449,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C10172_Proline betaine,C10172,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00152_Asn,C00152,L-Asparagine (Asparagine),kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00423_trans-Cinnamate,C00423,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00576_Betaine aldehyde,C00576,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,-_2-Hydroxyoctanoate,,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00612_N1-Acetylspermidine,C00612,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05771_Isopropanolamine,C05771,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02614_Citramalate,C02614,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C16741_5-Hydroxylysine,C16741,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02642_3-Ureidopropionate,C02642,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02043_Indolelactate,C02043,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00294_Inosine,C00294,Inosine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02712_N-Acetylmethionine,C02712,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01004_Trigonelline,C01004,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02341_trans-Aconitate,C02341,"cis-Aconitate (trans-Aconitate, trans-Aconitic acid)",kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,-_SDMA,,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,-_N-Acetylvaline,,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,"C03793_N6,N6,N6-Trimethyllysine",C03793,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C03761_3-Hydroxy-3-methylglutarate,C03761,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05568_beta-Imidazolelactate,C05568,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00020_AMP,C00020,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02918_1-Methylnicotinamide,C02918,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00083_Malonyl CoA,C00083,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,-_Ophthalmate,,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00588_Phosphorylcholine,C00588,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00818_Saccharate,C00818,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02155_Gly-Leu,C02155,Glycyl-leucine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02835_Imidazole-4-acetate,C02835,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C11145_Methanesulfonate,C11145,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00156_p-Hydroxybenzoate,C00156,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,"C03722_2,3-Pyridinedicarboxylate",C03722,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01425_Glu-Glu,C01425,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01262_Anserine,C01262,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C08261_Azelate,C08261,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05135_4-(beta-Acetylaminoethyl)imidazole,C05135,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00493_Shikimate,C00493,Shikimate,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C03626_ADMA,C03626,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02115_Alpha-Methylserine,C02115,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C06772_Diethanolamine,C06772,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C05660_5-Methoxyindoleacetate,C05660,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00670_Glycerophosphorylcholine,C00670,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01959_Taurocyamine,C01959,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00197_3PG,C00197,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C01020_6-Hydroxynicotinate,C01020,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02571_o-Acetylcarnitine,C02571,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02037_Gly-Gly,C02037,Glycylglycine,kegg
+ERAWIJANTARI_GASTRIC_CANCER_2020,C03139_Guanidinosuccinate,C03139,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00482_Sinapate,C00482,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00092_G6P,C00092,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C02678_Dodecanedioate,C02678,,not_in_njc19
+ERAWIJANTARI_GASTRIC_CANCER_2020,C00437_N-Acetylornithine,C00437,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0193: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0989: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0907: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0894: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0194: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0406: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0772: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0220: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0882: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1378: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1258: cholate,C00695,Cholic acid (Cholate),kegg
+FRANZOSA_IBD_2019,C8-pos_Cluster_0126: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0151: butyrobetaine,C01181,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0635: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0434: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1376: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1574: taurochenodesoxycholic acid,C05465,Taurochenodeoxycholate,kegg
+FRANZOSA_IBD_2019,C18-neg_Cluster_0833: deoxycholic acid,C04483,Deoxycholic acid,kegg
+FRANZOSA_IBD_2019,C18-neg_Cluster_0250: oleic acid,C00712,Oleic acid ([9Z]-Octadecenoic acid),kegg
+FRANZOSA_IBD_2019,C18-neg_Cluster_1013: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0359: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1121: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0930: cholate,C00695,Cholic acid (Cholate),kegg
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0143: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0246: linoleic acid,C01595,Linoleic acid (Omega-6 fatty acid),kegg
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0230: carnitine,C00487,L-Carnitine (D-Carnitine),name
+FRANZOSA_IBD_2019,C8-pos_Cluster_2218: C54:3 TAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1120: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0108: hypoxanthine,C00262,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1377: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0478: cholestenone,C00599,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_2211: C54:4 TAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0992: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0011: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0572: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0105: leucine,C00123,L-Leucine (Leucine),kegg
+FRANZOSA_IBD_2019,C18-neg_Cluster_2047: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_2207: C54:5 TAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0022: choline,C00114,Choline,kegg
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0093: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0807: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_1364: C36:2 DAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0031: phenyllactate,C05607,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0927: piperine,C03882,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0066: valine,C00183,"L-Valine (Valine, D-Valine)",kegg
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0611: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0318: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_2201: C54:6 TAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_1358: C36:3 DAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0323: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0136: piperine,C03882,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_1360: chenodeoxycholate/deoxycholate*,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1649: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0212: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0376: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0315: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0242: phenylalanine,C00079,"L-Phenylalanine (Phenylalanine, D-Phenylalanine)",kegg
+FRANZOSA_IBD_2019,C18-neg_Cluster_2021: urobilin,C05794,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_1609: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0918: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0018: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0797: thiamine,C00378,"Thiamine (Vitamin B1, Thiamin)",kegg
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_1763: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0375: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0255: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0020: lactate,C00186,"L-Lactate ([S]-Lactate, Lactate, D-Lactate, [R]-Lactate)",kegg
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0053: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1270: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1735: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0112: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_1403: cholate,C00695,Cholic acid (Cholate),kegg
+FRANZOSA_IBD_2019,C8-pos_Cluster_0094: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0697: pentadecanoate,C16537,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0249: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0086: N-acetylputrescine,C02714,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0378: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0244: alpha-linolenic acid,C06427,"alpha-Linolenic acid (Omega-3 fatty acid, eicosapentaenoic acid)",kegg
+FRANZOSA_IBD_2019,C18-neg_Cluster_0831: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_2136: C52:3 TAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0450: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1254: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0455: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0544: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_2132: C52:4 TAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_2181: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0446: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0860: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0070: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_1430: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0036: creatinine,C00791,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_1886: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0041: proline,C00148,"L-Proline (Proline, D-Proline)",kegg
+FRANZOSA_IBD_2019,C18-neg_Cluster_1810: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0317: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0166: glutamate,C00302,"L-Glutamate (L-Glutamic acid, Glutamate, D-Glutamate)",name
+FRANZOSA_IBD_2019,C8-pos_Cluster_0222: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0122: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0900: ketodeoxycholate,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0453: C2 carnitine,C02571,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_1008: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0395: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_2140: C52:2 TAG*,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1329: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0082: N-methylproline,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0611: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0817: atenolol,C13235,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_1882: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1197: glycoursodeoxycholic acid,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_1303: lithocholate,C03990,Lithocholic acid,kegg
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0395: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0248: phenylalanine,C00079,"L-Phenylalanine (Phenylalanine, D-Phenylalanine)",kegg
+FRANZOSA_IBD_2019,C8-pos_Cluster_1431: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1109: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0924: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0878: C16:0 LPC,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0219: 2-hydroxyhexadecanoate,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0981: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0157: lysine,C00047,"L-Lysine (Lysine, D-Lysine)",kegg
+FRANZOSA_IBD_2019,C18-neg_Cluster_0037: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_1335: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0069: succite,C00042,Succinate,kegg
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_1307: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0072: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0481: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0142: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1225: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0585: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1743: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_2194: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1323: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0010: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1379: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_1079: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1129: chenodeoxycholate,C02528,Chenodeoxycholic acid (Chenodeoxycholate),kegg
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_1994: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0091: leucine,C00123,L-Leucine (Leucine),kegg
+FRANZOSA_IBD_2019,C8-pos_Cluster_1570: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_0016: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0196: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0182: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0311: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0475: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0090: creatine,C00300,,not_in_njc19
+FRANZOSA_IBD_2019,C18-neg_Cluster_1114: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-neg_Cluster_0813: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,C8-pos_Cluster_0564: NA,,,not_in_njc19
+FRANZOSA_IBD_2019,HILIC-pos_Cluster_0152: acetylcholine,C01996,,not_in_njc19
+MARS_IBS_2020,BA_Metabolites_Deoxycholic acid,C04483,Deoxycholic acid,kegg
+MARS_IBS_2020,BA_Metabolites_Cholic acid,C00695,Cholic acid (Cholate),kegg
+MARS_IBS_2020,BA_Metabolites_Lithocholic acid,,Lithocholic acid,name
+MARS_IBS_2020,BA_Metabolites_Chenodeoxycholic acid,C02528,Chenodeoxycholic acid (Chenodeoxycholate),kegg
+MARS_IBS_2020,BA_Metabolites_Ursodeoxycholic acid,C07880,Ursodeoxycholic acid,kegg
+MARS_IBS_2020,NMR_Acetate,C00033,Acetate,kegg
+MARS_IBS_2020,NMR_Succinate,C00042,Succinate,kegg
+MARS_IBS_2020,NMR_Butyrate,C00246,Butyrate,kegg
+MARS_IBS_2020,NMR_Propionate,C00163,Propanoate (Propionate),kegg
+MARS_IBS_2020,NMR_Alanine,C00041,"L-Alanine (D-Alanine, Alanine)",kegg
+MARS_IBS_2020,NMR_Leucine,C00123,L-Leucine (Leucine),kegg
+MARS_IBS_2020,NMR_Glycine,C00037,L-Glycine (Glycine),kegg
+MARS_IBS_2020,NMR_Isovalerate,C08262,Isovalerate (3-Methylbutanoic acid),kegg
+MARS_IBS_2020,NMR_Isoleucine,C00407,L-Isoleucine (Isoleucine),kegg
+MARS_IBS_2020,NMR_Lactate,C00256,"L-Lactate ([S]-Lactate, Lactate, D-Lactate, [R]-Lactate)",kegg
+MARS_IBS_2020,NMR_Lysine,C00047,"L-Lysine (Lysine, D-Lysine)",kegg
+MARS_IBS_2020,NMR_Valine,C00183,"L-Valine (Valine, D-Valine)",kegg
+MARS_IBS_2020,NMR_Glucose,C00031,D-Glucose (Glucose),kegg
+MARS_IBS_2020,NMR_2-Methylbutyrate,C18319,2-methylbutyrate (2-methylbutanoic acid),kegg
+MARS_IBS_2020,NMR_Tyrosine,C00082,L-Tyrosine (Tyrosine),kegg
+MARS_IBS_2020,NMR_b_xylose,,,not_in_njc19
+MARS_IBS_2020,NMR_b_arabinose,C02479,,not_in_njc19
+MARS_IBS_2020,NMR_Hypoxanthine,C00262,,not_in_njc19
+MARS_IBS_2020,NMR_Uracil,C00106,Uracil,kegg
+WANG_ESRD_2020,Indole,C00463,Indole,kegg
+WANG_ESRD_2020,p-Cresol,C01468,"p-Cresol (4-methylphenol, 4-cresol)",kegg
+WANG_ESRD_2020,Butyric acid,C00246,Butyrate,kegg
+WANG_ESRD_2020,882_unknown,,,not_in_njc19
+WANG_ESRD_2020,Ethanol,C00469,Ethanol,kegg
+WANG_ESRD_2020,Phenol,C00146,Phenol,kegg
+WANG_ESRD_2020,o-Cymene,,,not_in_njc19
+WANG_ESRD_2020,Heptanoic acid,C17714,,not_in_njc19
+WANG_ESRD_2020,"Indolizine, 3-methyl-",,,not_in_njc19
+WANG_ESRD_2020,(-)-Borneol,C01411,,not_in_njc19
+WANG_ESRD_2020,Dimethyl sulfone,C11142,,not_in_njc19
+WANG_ESRD_2020,Dimethyl trisulfide,C08372,,not_in_njc19
+WANG_ESRD_2020,Acetoin,C00466,"Acetoin (3-hydroxybutanone, acetyl methyl carbinol, [R]-Acetoin)",kegg
+WANG_ESRD_2020,"Butanoic acid, 3-methyl-",C08262,Isovalerate (3-Methylbutanoic acid),kegg
+WANG_ESRD_2020,(-)-Menthone,C00843,,not_in_njc19
+WANG_ESRD_2020,"Cyclobutane, 1,2-diethenyl-3,4-dimethyl-",,,not_in_njc19
+WANG_ESRD_2020,Hexanoic acid,C01585,Caproate (Hexanoate),kegg
+WANG_ESRD_2020,"Butanoic acid, 2-methyl-",C18319,2-methylbutyrate (2-methylbutanoic acid),kegg
+WANG_ESRD_2020,Acetic acid,C00033,Acetate,kegg
+WANG_ESRD_2020,Cyclohexanecarboxylic acid,C09822,,not_in_njc19
+WANG_ESRD_2020,Benzaldehyde,C00261,Benzaldehyde,kegg
+WANG_ESRD_2020,Propionic acid,C00163,Propanoate (Propionate),kegg
+WANG_ESRD_2020,"1,3-Cyclohexadiene, 5-(1,5-dimethyl-4-hexenyl)-2-methyl-, [S-(R*,S*)]-",,,not_in_njc19
+WANG_ESRD_2020,"Hexanoic acid, methyl ester",,,not_in_njc19
+WANG_ESRD_2020,"1,4-Methano-1H-Cyclopropa[d]pyridazine, 4,4a,5,5a-tetrahydro-6,6-dimethyl-",,,not_in_njc19
+WANG_ESRD_2020,Ethyl Acetate,C00849,,not_in_njc19
+WANG_ESRD_2020,Toluene,C01455,Toluene,kegg
+WANG_ESRD_2020,Camphene,C06076,,not_in_njc19
+WANG_ESRD_2020,Methyl valerate,,,not_in_njc19
+WANG_ESRD_2020,Vinyl crotonate,,,not_in_njc19
+WANG_ESRD_2020,"Cyclohexene, 3-(1,5-dimethyl-4-hexenyl)-6-methylene-, [S-(R*,S*)]-",C16776,,not_in_njc19
+WANG_ESRD_2020,n-Pentadecanol,,,not_in_njc19
+WANG_ESRD_2020,"Butanoic acid, butyl ester",,,not_in_njc19
+WANG_ESRD_2020,"Oxime-, methoxy-phenyl-_",,,not_in_njc19
+WANG_ESRD_2020,Methanethiol,C00409,,not_in_njc19
+WANG_ESRD_2020,Methyl butyrate,,,not_in_njc19
+WANG_ESRD_2020,"1-Pentene, 4,4-dimethyl-1,3-diphenyl-1-(trimethylsilyloxy)-",,,not_in_njc19
+WANG_ESRD_2020,"Butanoic acid, propyl ester",,,not_in_njc19
+WANG_ESRD_2020,272_Xylene,,,not_in_njc19
+WANG_ESRD_2020,"2,3-Butanedione",C00741,,not_in_njc19
+WANG_ESRD_2020,Phenylethyl Alcohol,C05853,,not_in_njc19
+WANG_ESRD_2020,Styrene,C07083,,not_in_njc19
+WANG_ESRD_2020,1-Hexadecanol,C00823,,not_in_njc19
+WANG_ESRD_2020,"2,3-Pentanedione",,,not_in_njc19
+WANG_ESRD_2020,Methyl Alcohol,C00132,Methanol,kegg
+WANG_ESRD_2020,Phenylacetaldehyde,C00601,,not_in_njc19
+WANG_ESRD_2020,2-Butanone,C02845,,not_in_njc19
+WANG_ESRD_2020,3-Pentanol,,,not_in_njc19
+WANG_ESRD_2020,Myrcene,C06074,,not_in_njc19
+WANG_ESRD_2020,"Phenol, 4-ethyl-",C13637,,not_in_njc19
+WANG_ESRD_2020,Acetone,C00207,Acetone,kegg
+WANG_ESRD_2020,2-Piperidinone,,,not_in_njc19
+WANG_ESRD_2020,"Propanoic acid, 2-methyl-",,,not_in_njc19
+WANG_ESRD_2020,Eucalyptol,C09844,,not_in_njc19
+WANG_ESRD_2020,Carbon disulfide,C19033,,not_in_njc19
+WANG_ESRD_2020,1-Butanol,C06142,Butanol,kegg
+WANG_ESRD_2020,"(1R)-2,6,6-Trimethylbicyclo[3.1.1]hept-2-ene",C09880,,not_in_njc19
+WANG_ESRD_2020,Terpinene,C09900,,not_in_njc19
+WANG_ESRD_2020,1-Hexanol,C00854,,not_in_njc19
+WANG_ESRD_2020,"Cyclopentasiloxane, decamethyl-",,,not_in_njc19
+WANG_ESRD_2020,1-Propanol,C05979,"Propanol (n-propanol, 1-Propanol)",kegg
+WANG_ESRD_2020,Linalool,C03985,,not_in_njc19
+WANG_ESRD_2020,"Naphthalene, 1,2,3,5,6,7,8,8a-octahydro-1,8a-dimethyl-7-(1-methylethenyl)-",,,not_in_njc19
+WANG_ESRD_2020,"2(3H)-Furanone, 5-heptyldihydro-",,,not_in_njc19
+WANG_ESRD_2020,"Methylamine, N,N-dimethyl-",C00565,Trimethylamine,kegg
+WANG_ESRD_2020,Octadecane,,,not_in_njc19
+WANG_ESRD_2020,"(2E,4E)-3,7-Dimethylocta-2,4-diene",,,not_in_njc19
+WANG_ESRD_2020,Benzyl methyl ketone,C15512,,not_in_njc19
+WANG_ESRD_2020,973_unknown,,,not_in_njc19
+WANG_ESRD_2020,Ethylbenzene,C07111,,not_in_njc19
+WANG_ESRD_2020,269_Xylene,,,not_in_njc19
+WANG_ESRD_2020,2-Undecanone,C01875,,not_in_njc19
+WANG_ESRD_2020,Tributyl phosphate,C14439,,not_in_njc19
+WANG_ESRD_2020,Benzene,C01407,,not_in_njc19
+WANG_ESRD_2020,"1,2-Benzenedicarboxylic acid, bis(2-methylpropyl) ester",C15205,,not_in_njc19
+WANG_ESRD_2020,"Octane, 2,4,6-trimethyl-",,,not_in_njc19
+WANG_ESRD_2020,"Cyclohexasiloxane, dodecamethyl-",,,not_in_njc19
+WANG_ESRD_2020,2-Octanone,,,not_in_njc19
+WANG_ESRD_2020,Bis[bicyclo[3.2.0]hept-2-en-4-yl]ether,,,not_in_njc19
+WANG_ESRD_2020,Anethole,C10428,,not_in_njc19
+WANG_ESRD_2020,"2,5-Dihydroxybenzaldehyde, 2TMS derivative",,,not_in_njc19
+WANG_ESRD_2020,Sulcatone,C07287,,not_in_njc19
+WANG_ESRD_2020,"Propanoic acid, propyl ester",,,not_in_njc19
+WANG_ESRD_2020,Hexadecanal,C00517,,not_in_njc19
+WANG_ESRD_2020,"Isophthalic acid, butyl tridec-2-ynyl ester",,,not_in_njc19
+WANG_ESRD_2020,1-Pentadecyne,,,not_in_njc19
+WANG_ESRD_2020,309_Xylene,,,not_in_njc19
+WANG_ESRD_2020,"1-Propanone, 1-cyclopropyl-",,,not_in_njc19
+WANG_ESRD_2020,"Cyclohexanecarboxylic acid, ethyl ester",,,not_in_njc19
+WANG_ESRD_2020,"Propanoic acid, butyl ester",,,not_in_njc19
+WANG_ESRD_2020,"4-Octanone, 5-hydroxy-2,7-dimethyl-",,,not_in_njc19
+WANG_ESRD_2020,2-Nonanone,,,not_in_njc19
+WANG_ESRD_2020,trans-2-Dodecen-1-ol,,,not_in_njc19
+WANG_ESRD_2020,"Benzeneacetic acid, methyl ester",,,not_in_njc19
+WANG_ESRD_2020,Ethyl propionate,,,not_in_njc19
+WANG_ESRD_2020,2-Tridecanone,,,not_in_njc19
+WANG_ESRD_2020,"Cycloheptasiloxane, tetradecamethyl-",,,not_in_njc19
+WANG_ESRD_2020,Isopentanol,C07328,,not_in_njc19
+WANG_ESRD_2020,875_unknown,,,not_in_njc19
+WANG_ESRD_2020,"Ethanone, 1-(2-aminophenyl)-",,,not_in_njc19
+WANG_ESRD_2020,S-Methyl 3-methylbutanethioate,,,not_in_njc19
+WANG_ESRD_2020,2-Oxohexane,,,not_in_njc19
+WANG_ESRD_2020,"Phthalic acid, hexyl tridec-2-yn-1-yl ester",,,not_in_njc19
+WANG_ESRD_2020,Pentadecanal,C01948,,not_in_njc19
+WANG_ESRD_2020,Methyl acetate,C17530,,not_in_njc19
+WANG_ESRD_2020,"R(-)3,7-Dimethyl-1,6-octadiene",,,not_in_njc19
+WANG_ESRD_2020,"Cyclohexanecarboxylic acid, methyl ester",,,not_in_njc19
+WANG_ESRD_2020,1105_unknown,,,not_in_njc19
+WANG_ESRD_2020,Dodecane,C08374,,not_in_njc19
+WANG_ESRD_2020,3-Phenylpropanol,,,not_in_njc19
+WANG_ESRD_2020,1-Octen-3-ol,C14272,,not_in_njc19
+WANG_ESRD_2020,1152_unknown,,,not_in_njc19
+WANG_ESRD_2020,2-Pentadecanone,,,not_in_njc19
+WANG_ESRD_2020,Carbon dioxide,C00011,CO2,kegg
+WANG_ESRD_2020,"2-Octene, 2-methyl-6-methylene-",,,not_in_njc19
+WANG_ESRD_2020,Methyl propionate,,,not_in_njc19
+WANG_ESRD_2020,Methyl salicylate,C12305,,not_in_njc19
+WANG_ESRD_2020,Isobutyl isovalerate,,,not_in_njc19
+WANG_ESRD_2020,2-Heptanone,C08380,,not_in_njc19
+WANG_ESRD_2020,"1H-Pyrrole-2,5-dione, 3-ethyl-4-methyl-",,,not_in_njc19
+WANG_ESRD_2020,"Z-1,6-Tridecadiene",,,not_in_njc19
+WANG_ESRD_2020,"Decane, 2,4,6-trimethyl-",,,not_in_njc19
+WANG_ESRD_2020,Linalyl acetate,C09863,,not_in_njc19
+WANG_ESRD_2020,Copaene,C09639,,not_in_njc19
+WANG_ESRD_2020,1-Cyclohexyldimethylsilyloxyoctadecane,,,not_in_njc19
+WANG_ESRD_2020,Pentadecane,C08388,,not_in_njc19
+WANG_ESRD_2020,Hexadecane,C14499,,not_in_njc19
+WANG_ESRD_2020,"Decane, 2,2,3-trimethyl-",,,not_in_njc19
+WANG_ESRD_2020,Methyl hexadecanoic acid,C16995,,not_in_njc19
+WANG_ESRD_2020,Mequinol,,,not_in_njc19
+WANG_ESRD_2020,"2-Heptanone, 5-methyl-",,,not_in_njc19
+WANG_ESRD_2020,679_unknown,,,not_in_njc19
+WANG_ESRD_2020,Benzyl alcohol,C00556,Benzyl alcohol,kegg
+WANG_ESRD_2020,2-Nonanol,,,not_in_njc19
+WANG_ESRD_2020,"Bicyclo[4.1.0]heptane, 7-methylene-",,,not_in_njc19
+WANG_ESRD_2020,Tetradecanal,,,not_in_njc19
+WANG_ESRD_2020,"5,9-Undecadien-2-one, 6,10-dimethyl-",C13297,,not_in_njc19
+WANG_ESRD_2020,"3,4-Dihydroxyphenylglycol",C05576,,not_in_njc19
+WANG_ESRD_2020,"Cyclopropane, 1-methyl-1-(1-methylethyl)-2-nonyl-",,,not_in_njc19
+WANG_ESRD_2020,385_unknown,,,not_in_njc19
+WANG_ESRD_2020,Quinoline,C06413,,not_in_njc19
+WANG_ESRD_2020,"1-Heptanol, 3-methyl-",,,not_in_njc19
+WANG_ESRD_2020,"1,4-p-Menthadien-7-al",,,not_in_njc19
+WANG_ESRD_2020,1228_unknown,,,not_in_njc19
+WANG_ESRD_2020,"Propanoic acid, 2-methyl-, anhydride",,,not_in_njc19
+WANG_ESRD_2020,"Bicyclo[2.2.1]hept-2-ene, 2-[(2,4-dinitrophenyl)thio]-",,,not_in_njc19
+WANG_ESRD_2020,Methyl 3-phenylpropanoate,,,not_in_njc19
+WANG_ESRD_2020,"Thiophene, 2-pentyl-",,,not_in_njc19
+WANG_ESRD_2020,2-Decanone,,,not_in_njc19
+WANG_ESRD_2020,"Cyclohexene, 1-methyl-4-(1-methylethylidene)-",C06075,,not_in_njc19
+WANG_ESRD_2020,"5-Tetradecene, (E)-",,,not_in_njc19
+WANG_ESRD_2020,"Disiloxane, hexamethyl-",,,not_in_njc19
+WANG_ESRD_2020,"Heptane, 2,2,4,6,6-pentamethyl-",,,not_in_njc19
+WANG_ESRD_2020,"2-Bromomethyl-1,3-dioxolane",,,not_in_njc19
+WANG_ESRD_2020,Methyl tetradecanoate,,,not_in_njc19
+WANG_ESRD_2020,"Carbonic acid, prop-1-en-2-yl tetradecyl ester",,,not_in_njc19
+WANG_ESRD_2020,"2-Undecene, 9-methyl-, (E)-",,,not_in_njc19
+YACHIDA_CRC_2019,C00086_Urea,C00086,Urea,kegg
+YACHIDA_CRC_2019,C00163_Propionate,C00163,Propanoate (Propionate),kegg
+YACHIDA_CRC_2019,C00429_Dihydrouracil,C00429,,not_in_njc19
+YACHIDA_CRC_2019,C00246_Butyrate,C00246,Butyrate,kegg
+YACHIDA_CRC_2019,C00042_Succinate,C00042,Succinate,kegg
+YACHIDA_CRC_2019,C00186_Lactate,C00186,"L-Lactate ([S]-Lactate, Lactate, D-Lactate, [R]-Lactate)",kegg
+YACHIDA_CRC_2019,C00431_5-Aminovalerate,C00431,5-Aminovalerate,kegg
+YACHIDA_CRC_2019,C00791_Creatinine,C00791,,not_in_njc19
+YACHIDA_CRC_2019,C05852_2-Hydroxyphenylacetate,C05852,,not_in_njc19
+YACHIDA_CRC_2019,C00037_Gly,C00037,L-Glycine (Glycine),kegg
+YACHIDA_CRC_2019,C00025_Glu,C00025,"L-Glutamate (L-Glutamic acid, Glutamate, D-Glutamate)",kegg
+YACHIDA_CRC_2019,C00695_Cholate,C00695,Cholic acid (Cholate),kegg
+YACHIDA_CRC_2019,C00041_Ala,C00041,"L-Alanine (D-Alanine, Alanine)",kegg
+YACHIDA_CRC_2019,C00366_Urate,C00366,,not_in_njc19
+YACHIDA_CRC_2019,C01921_Glycocholate,C01921,Glycocholate,kegg
+YACHIDA_CRC_2019,C01672_Cadaverine,C01672,Cadaverine,kegg
+YACHIDA_CRC_2019,C00123_Leu,C00123,L-Leucine (Leucine),kegg
+YACHIDA_CRC_2019,C00803_Valerate,C00803,"Valerate (Pentanoic acid, Pentanoate)",kegg
+YACHIDA_CRC_2019,C00183_Val,C00183,"L-Valine (Valine, D-Valine)",kegg
+YACHIDA_CRC_2019,C00047_Lys,C00047,"L-Lysine (Lysine, D-Lysine)",kegg
+YACHIDA_CRC_2019,C01620_Threonate,C01620,,not_in_njc19
+YACHIDA_CRC_2019,C08262_Isovalerate,C08262,Isovalerate (3-Methylbutanoic acid),kegg
+YACHIDA_CRC_2019,C07151_Metformin,C07151,,not_in_njc19
+YACHIDA_CRC_2019,C00134_Putrescine,C00134,Putrescine,kegg
+YACHIDA_CRC_2019,C00148_Pro,C00148,"L-Proline (Proline, D-Proline)",kegg
+YACHIDA_CRC_2019,C00245_Taurine,C00245,Taurine,kegg
+YACHIDA_CRC_2019,C00079_Phe,C00079,"L-Phenylalanine (Phenylalanine, D-Phenylalanine)",kegg
+YACHIDA_CRC_2019,C02703_Serine O-sulfate,C02703,,not_in_njc19
+YACHIDA_CRC_2019,C01089_3-Hydroxybutyrate,C01089,,not_in_njc19
+YACHIDA_CRC_2019,_DCA,,,not_in_njc19
+YACHIDA_CRC_2019,C01744_3-(4-Hydroxyphenyl)propionate,C01744,,not_in_njc19
+YACHIDA_CRC_2019,C00049_Asp,C00049,"L-Aspartate (Aspartate, D-Aspartate)",kegg
+YACHIDA_CRC_2019,C00044_GTP,C00044,,not_in_njc19
+YACHIDA_CRC_2019,C04137_Octopine,C04137,,not_in_njc19
+YACHIDA_CRC_2019,C00489_Glutarate,C00489,Glutarate,kegg
+YACHIDA_CRC_2019,C00587_m-Hydroxybenzoate,C00587,,not_in_njc19
+YACHIDA_CRC_2019,C00311_Isocitrate,C00311,,not_in_njc19
+YACHIDA_CRC_2019,C00300_Creatine,C00300,,not_in_njc19
+YACHIDA_CRC_2019,C00407_Ile,C00407,L-Isoleucine (Isoleucine),kegg
+YACHIDA_CRC_2019,C00296_Quinate,C00296,,not_in_njc19
+YACHIDA_CRC_2019,C05145_3-Aminoisobutyrate,C05145,,not_in_njc19
+YACHIDA_CRC_2019,C00898_Tartrate,C00898,"meso-Tartrate (meso-Tartaric acid, Tartrate, L-tartrate, L-Tartaric acid)",kegg
+YACHIDA_CRC_2019,C00378_Thiamine,C00378,"Thiamine (Vitamin B1, Thiamin)",kegg
+YACHIDA_CRC_2019,C01586_Hippurate,C01586,Hippurate,kegg
+YACHIDA_CRC_2019,C00191_Glucuronate,C00191,D-Glucuronic acid (D-Glucuronate),kegg
+YACHIDA_CRC_2019,C05122_Taurocholate,C05122,Taurocholate,kegg
+YACHIDA_CRC_2019,C11284_3-Indolebutyrate,C11284,,not_in_njc19
+YACHIDA_CRC_2019,C02679_Dodecanoate,C02679,,not_in_njc19
+YACHIDA_CRC_2019,C05582_Homovanillate,C05582,,not_in_njc19
+YACHIDA_CRC_2019,C00642_p-Hydroxyphenylacetate,C00642,,not_in_njc19
+YACHIDA_CRC_2019,C00135_His,C00135,L-Histidine (Histidine),kegg
+YACHIDA_CRC_2019,C00062_Arg,C00062,L-Arginine (Arginine),kegg
+YACHIDA_CRC_2019,C00064_Gln,C00064,"L-Glutamine (D-Glutamine, Glutamine)",kegg
+YACHIDA_CRC_2019,C00077_Ornithine,C00077,L-Ornithine (Ornithine),kegg
+YACHIDA_CRC_2019,C00188_Thr,C00188,L-Threonine (Threonine),kegg
+YACHIDA_CRC_2019,C00334_GABA,C00334,4-Aminobutyrate (GABA),kegg
+YACHIDA_CRC_2019,C00082_Tyr,C00082,L-Tyrosine (Tyrosine),kegg
+YACHIDA_CRC_2019,C02356_2AB,C02356,2-Aminobutyric acid (2-Aminobutyrate),kegg
+YACHIDA_CRC_2019,C00581_Guanidinoacetate,C00581,,not_in_njc19
+YACHIDA_CRC_2019,C01585_Hexanoate,C01585,Caproate (Hexanoate),kegg
+YACHIDA_CRC_2019,C01042_N-Acetylaspartate,C01042,,not_in_njc19
+YACHIDA_CRC_2019,C05629_3-Phenylpropionate,C05629,"3-phenylpropionic acid (Phenylpropanoate, 3-phenylpropionate)",kegg
+YACHIDA_CRC_2019,C00257_Gluconate,C00257,"D-Gluconate (D-Gluconic acid, Gluconate)",kegg
+YACHIDA_CRC_2019,C02714_N-Acetylputrescine,C02714,,not_in_njc19
+YACHIDA_CRC_2019,C05584_4-Hydroxy-3-methoxymandelate,C05584,,not_in_njc19
+YACHIDA_CRC_2019,C01181_gamma-Butyrobetaine,C01181,,not_in_njc19
+YACHIDA_CRC_2019,C01152_3-Methylhistidine,C01152,,not_in_njc19
+YACHIDA_CRC_2019,C11118_1-Methyl-2-pyrrolidinone,C11118,,not_in_njc19
+YACHIDA_CRC_2019,C00065_Ser,C00065,"L-Serine (Serine, D-Serine)",kegg
+YACHIDA_CRC_2019,"C11003_2,4-Dimethylaniline",C11003,,not_in_njc19
+YACHIDA_CRC_2019,C00078_Trp,C00078,L-Tryptophan (Tryptophan),kegg
+YACHIDA_CRC_2019,C00879_Mucate,C00879,,not_in_njc19
+YACHIDA_CRC_2019,C00099_beta-Ala,C00099,beta-alanine (3-Aminopropionate),kegg
+YACHIDA_CRC_2019,C00073_Met,C00073,L-Methionine (D-Methionine),kegg
+YACHIDA_CRC_2019,C11527_4-Hydroxymandelate,C11527,,not_in_njc19
+YACHIDA_CRC_2019,C00942_cGMP,C00942,,not_in_njc19
+YACHIDA_CRC_2019,C01551_Allantoin,C01551,,not_in_njc19
+YACHIDA_CRC_2019,C01879_5-Oxoproline,C01879,,not_in_njc19
+YACHIDA_CRC_2019,C06104_Adipate,C06104,Adipate,kegg
+YACHIDA_CRC_2019,C00327_Citrulline,C00327,,not_in_njc19
+YACHIDA_CRC_2019,C00931_Porphobilinogen,C00931,,not_in_njc19
+YACHIDA_CRC_2019,C02630_2-Hydroxyglutarate,C02630,,not_in_njc19
+YACHIDA_CRC_2019,C01046_N-Methylglutamate,C01046,,not_in_njc19
+YACHIDA_CRC_2019,C00417_cis-Aconitate,C00417,"cis-Aconitate (trans-Aconitate, trans-Aconitic acid)",kegg
+YACHIDA_CRC_2019,C00388_Histamine,C00388,Histamine,kegg
+YACHIDA_CRC_2019,C00178_Thymine,C00178,Thymine,kegg
+YACHIDA_CRC_2019,C00114_Choline,C00114,Choline,kegg
+YACHIDA_CRC_2019,C00299_Uridine,C00299,Uridine,kegg
+YACHIDA_CRC_2019,C00576_Betaine aldehyde,C00576,,not_in_njc19
+YACHIDA_CRC_2019,C10172_Proline betaine,C10172,,not_in_njc19
+YACHIDA_CRC_2019,C03618_threo-beta-methylaspartate,C03618,,not_in_njc19
+YACHIDA_CRC_2019,C01104_Trimethylamine N-oxide,C01104,Trimethylamine N-oxide (Trimethylamine-N-oxide),kegg
+YACHIDA_CRC_2019,3-Indoxyl sulfate,,,not_in_njc19
+YACHIDA_CRC_2019,C00270_N-Acetylneuraminate,C00270,"N-Acetylneuraminic acid (N-acetylneuraminate, Neu5Ac, Sialic acid)",kegg
+YACHIDA_CRC_2019,C05123_Isethionate,C05123,Isethionate,kegg
+YACHIDA_CRC_2019,C00213_Sarcosine,C00213,,not_in_njc19
+YACHIDA_CRC_2019,C00483_Tyramine,C00483,Tyramine,kegg
+YACHIDA_CRC_2019,2-Hydroxypentanoate,,,not_in_njc19
+YACHIDA_CRC_2019,C02341_trans-Aconitate,C02341,"cis-Aconitate (trans-Aconitate, trans-Aconitic acid)",kegg
+YACHIDA_CRC_2019,C02735_Phenylethanolamine,C02735,,not_in_njc19
+YACHIDA_CRC_2019,C00258_Glycerate,C00258,"D-Glycerate (Glycerate, [R]-Glycerate, Glyceric acid)",kegg
+YACHIDA_CRC_2019,C02115_Alpha-Methylserine,C02115,,not_in_njc19
+YACHIDA_CRC_2019,C00318_Carnitine,C00318,L-Carnitine (D-Carnitine),kegg
+YACHIDA_CRC_2019,C01004_Trigonelline,C01004,,not_in_njc19
+YACHIDA_CRC_2019,C01013_3-Hydroxypropionate,C01013,,not_in_njc19
+YACHIDA_CRC_2019,C00140_N-Acetylglucosamine,C00140,N-Acetyl-D-Glucosamine (N-Acetylglucosamine),kegg
+YACHIDA_CRC_2019,C00637_Indole-3-acetaldehyde,C00637,,not_in_njc19
+YACHIDA_CRC_2019,C01015_Hydroxyproline,C01015,,not_in_njc19
+YACHIDA_CRC_2019,C00156_p-Hydroxybenzoate,C00156,,not_in_njc19
+YACHIDA_CRC_2019,C06103_6-Hydroxyhexanoate,C06103,,not_in_njc19
+YACHIDA_CRC_2019,C00630_Isobutyryl CoA,C00630,,not_in_njc19
+YACHIDA_CRC_2019,C00383_Malonate,C00383,Malonate,kegg
+YACHIDA_CRC_2019,C06423_Octanoate,C06423,Octanoate (Caprylic acid),kegg
+YACHIDA_CRC_2019,C00624_N-Acetylglutamate,C00624,,not_in_njc19
+YACHIDA_CRC_2019,C16741_5-Hydroxylysine,C16741,,not_in_njc19
+YACHIDA_CRC_2019,C00160_Glycolate,C00160,Glycolate,kegg
+YACHIDA_CRC_2019,C00093_Glycerophosphate,C00093,,not_in_njc19
+YACHIDA_CRC_2019,C00122_Fumarate,C00122,Fumarate,kegg
+YACHIDA_CRC_2019,C02571_o-Acetylcarnitine,C02571,,not_in_njc19
+YACHIDA_CRC_2019,C03173_(Methylthio)acetate,C03173,,not_in_njc19
+YACHIDA_CRC_2019,C00482_Sinapate,C00482,,not_in_njc19
+YACHIDA_CRC_2019,C00719_Betaine,C00719,Betaine (Glycine betaine),kegg
+YACHIDA_CRC_2019,C00152_Asn,C00152,L-Asparagine (Asparagine),kegg
+YACHIDA_CRC_2019,C00315_Spermidine,C00315,Spermidine,kegg
+YACHIDA_CRC_2019,C02656_Pimelate,C02656,Pimelate,kegg
+YACHIDA_CRC_2019,C00993_Ala-Ala,C00993,,not_in_njc19
+YACHIDA_CRC_2019,C00408_Pipecolate,C00408,,not_in_njc19
+YACHIDA_CRC_2019,C00423_trans-Cinnamate,C00423,,not_in_njc19
+YACHIDA_CRC_2019,C05984_2-Hydroxybutyrate,C05984,,not_in_njc19
+YACHIDA_CRC_2019,2-Hydroxyoctanoate,,,not_in_njc19
+YACHIDA_CRC_2019,C00026_2-Oxoglutarate,C00026,alpha-ketoglutarate (2-oxoglutarate),kegg
+YACHIDA_CRC_2019,C03264_2-Hydroxy-4-methylpentanoate,C03264,,not_in_njc19
+YACHIDA_CRC_2019,C00003_NAD+,C00003,,not_in_njc19
+YACHIDA_CRC_2019,C00385_Xanthine,C00385,Xanthine,kegg
+YACHIDA_CRC_2019,C05135_4-(beta-Acetylaminoethyl)imidazole,C05135,,not_in_njc19
+YACHIDA_CRC_2019,C09815_Benzamide,C09815,,not_in_njc19
+YACHIDA_CRC_2019,C06772_Diethanolamine,C06772,,not_in_njc19
+YACHIDA_CRC_2019,C05635_5-Hydroxyindoleacetate,C05635,,not_in_njc19
+YACHIDA_CRC_2019,C05660_5-Methoxyindoleacetate,C05660,,not_in_njc19
+YACHIDA_CRC_2019,C00805_o-Hydroxybenzoate,C00805,,not_in_njc19
+YACHIDA_CRC_2019,"C03793_N6,N6,N6-Trimethyllysine",C03793,,not_in_njc19
+YACHIDA_CRC_2019,C17714_Heptanoate,C17714,,not_in_njc19
+YACHIDA_CRC_2019,C00262_Hypoxanthine,C00262,,not_in_njc19
+YACHIDA_CRC_2019,C00233_4-Methyl-2-oxopentanoate,C00233,,not_in_njc19
+YACHIDA_CRC_2019,C02989_Methionine sulfoxide,C02989,,not_in_njc19
+YACHIDA_CRC_2019,C05771_Isopropanolamine,C05771,,not_in_njc19
+YACHIDA_CRC_2019,C00711_Malate,C00711,"L-Malate ([S]-Malate, L-Malic acid, Malate, D-Malate, [R]-Malate)",name
+YACHIDA_CRC_2019,C00214_Thymidine,C00214,Thymidine,kegg
+YACHIDA_CRC_2019,C01198_3-(2-Hydroxyphenyl)propionate,C01198,,not_in_njc19
+YACHIDA_CRC_2019,C00612_N1-Acetylspermidine,C00612,,not_in_njc19
+YACHIDA_CRC_2019,C05607_3-Phenyllactate,C05607,,not_in_njc19
+YACHIDA_CRC_2019,C00490_Itaconate,C00490,Itaconate,kegg
+YACHIDA_CRC_2019,C00493_Shikimate,C00493,Shikimate,kegg
+YACHIDA_CRC_2019,C00864_Pantothenate,C00864,"Pantothenic acid (Vitamin B5, Pantothenate)",kegg
+YACHIDA_CRC_2019,"C01026_N,N-Dimethylglycine",C01026,,not_in_njc19
+YACHIDA_CRC_2019,C01008_Trimethylsulfonium,C01008,,not_in_njc19
+YACHIDA_CRC_2019,C00253_Nicotinate,C00253,"Niacin (Vitamin B3, Nicotinic acid, Nicotinate, Nicotinamide, Vitamin B3)",kegg
+YACHIDA_CRC_2019,C00357_N-Acetylglucosamine 6-phosphate,C00357,,not_in_njc19
+YACHIDA_CRC_2019,C00197_3PG,C00197,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI12177__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_TF42__methylimidazole acetic acid,C05828,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_TF58__valine,C00183,"L-Valine (Valine, D-Valine)",kegg
+iHMP_IBDMDB_2019,HILp_TF55__phenylalanine,C00079,"L-Phenylalanine (Phenylalanine, D-Phenylalanine)",kegg
+iHMP_IBDMDB_2019,HILp_TF30__C16:0 LPC,C04230,"Lysophosphatidylcholine (1-Lysophosphatidylcholine, 2-Lysophosphatidylcholine)",kegg
+iHMP_IBDMDB_2019,HILp_QI12940__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI2044__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI797__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_TF54__leucine,,L-Leucine (Leucine),name
+iHMP_IBDMDB_2019,HILp_TF53__isoleucine,,L-Isoleucine (Isoleucine),name
+iHMP_IBDMDB_2019,HILp_TF51__spermidine,,Spermidine,name
+iHMP_IBDMDB_2019,HILp_TF9__2-deoxyadenosine,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI12643__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_TF57__tyrosine,,L-Tyrosine (Tyrosine),name
+iHMP_IBDMDB_2019,HILp_TF56__tryptophan,,L-Tryptophan (Tryptophan),name
+iHMP_IBDMDB_2019,HILp_QI13657__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI15002__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI3816__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI4405__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI12642__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI17838__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI11589__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI21361__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI1233__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI20478__urobilin,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_TF13__phytosphingosine,,,not_in_njc19
+iHMP_IBDMDB_2019,HILn_TF18__urate,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI22630__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI3840__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI9100__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI12572__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI12582__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI1325__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI23048__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI9290__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI23310__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C8p_QI111__NH4_C36:2 DAG,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI17331__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI20368__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C8p_QI109__NH4_C36:3 DAG,,,not_in_njc19
+iHMP_IBDMDB_2019,HILn_QI32827__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI10325__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI23185__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI17323__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI27__linoleate,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI21286__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI28__oleate,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI11227__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILn_QI7166__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C8p_QI194__NH4_C54:3 TAG,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_TF41__N6-acetyllysine,,,not_in_njc19
+iHMP_IBDMDB_2019,C8p_QI117__NH4_C36:4 DAG,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI8781__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI10987__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI18999__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI17230__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C8p_QI188__NH4_C54:6 TAG,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_TF4__pentadecanoate,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI24248__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI1326__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI9288__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI419__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C8p_QI190__NH4_C54:5 TAG,,,not_in_njc19
+iHMP_IBDMDB_2019,HILn_QI1594__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI10697__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C8p_QI192__NH4_C54:4 TAG,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI12490__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI9286__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI14069__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI17082__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI18456__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI24651__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI23008__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILn_QI30800__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI10769__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI18100__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI1759__butyrobetaine,,,not_in_njc19
+iHMP_IBDMDB_2019,HILn_QI2242__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI6926__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI19463__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI22670__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI12972__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI20534__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI11408__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI12432__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI22247__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI9287__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI23668__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI20414__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_TF3__dodecanedioate,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI9285__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI19860__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI2392__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI20541__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI21477__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI22786__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI18111__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI22160__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI7840__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI23080__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI4565__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI24221__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI22692__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI9717__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,HILp_QI1713__NA,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI50__deoxycholate,,,not_in_njc19
+iHMP_IBDMDB_2019,C18n_QI65__taurocholate,,,not_in_njc19

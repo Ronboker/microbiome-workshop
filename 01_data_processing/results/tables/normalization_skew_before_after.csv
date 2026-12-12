@@ -1,0 +1,7 @@
+Dataset,Species skew - raw,Species skew - CLR,Metabolite skew - raw,Metabolite skew - log+z,Metabolite max |z| - raw z,Metabolite max |z| - log+z
+Erawijantari (Gastric cancer),2.29,-0.02,2.98,0.6,5.7,5.7
+Franzosa (IBD),4.04,0.19,2.7,-0.12,13.2,6.1
+"Mars (IBS, longitudinal)",3.46,-0.06,1.66,0.13,12.9,6.6
+Wang (ESRD),3.93,0.3,5.8,-1.57,15.1,12.5
+Yachida (CRC),3.31,0.18,4.86,0.46,16.6,15.4
+"iHMP (IBD, longitudinal)",4.37,-0.09,6.56,0.28,17.4,6.8

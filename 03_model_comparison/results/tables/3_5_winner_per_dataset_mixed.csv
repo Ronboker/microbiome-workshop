@@ -1,0 +1,7 @@
+dataset,winner,r,ada_imp (log),mean
+Erawijantari,median (log),0.613,0.513,0.464
+Franzosa,lgbm_imp (log),0.843,0.84,0.749
+Mars,cat_imp (log),0.603,0.578,0.471
+Wang,lgbm_imp (log),0.594,0.584,0.551
+Yachida,enet_imp (log),0.656,0.626,0.599
+iHMP,ada_imp (log),0.674,0.674,0.641

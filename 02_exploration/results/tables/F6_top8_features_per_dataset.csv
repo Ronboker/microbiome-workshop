@@ -1,0 +1,49 @@
+dataset,feature,weight,omic
+Erawijantari,C03626_ADMA,0.010121212704307436,metabolite
+Erawijantari,C00719_Betaine,0.009629699988810154,metabolite
+Erawijantari,d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Ente,0.009528278967543645,species
+Erawijantari,d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Ente,0.009484385488321031,species
+Erawijantari,"C03793_N6,N6,N6-Trimethyllysine",0.009452023314934775,metabolite
+Erawijantari,C00818_Saccharate,0.009097532573838881,metabolite
+Erawijantari,C00791_Creatinine,0.009062658050319373,metabolite
+Erawijantari,-_SDMA,0.009054940383589621,metabolite
+Franzosa,C18-neg_Cluster_1258: cholate,0.01614292998095386,metabolite
+Franzosa,C18-neg_Cluster_0930: cholate,0.016054007467164524,metabolite
+Franzosa,C18-neg_Cluster_1129: chenodeoxycholate,0.014916754285909124,metabolite
+Franzosa,C18-neg_Cluster_1013: NA,0.01324590770844626,metabolite
+Franzosa,HILIC-neg_Cluster_1403: cholate,0.012807818115332747,metabolite
+Franzosa,HILIC-pos_Cluster_0090: creatine,0.011178136846783888,metabolite
+Franzosa,C8-pos_Cluster_0635: NA,0.011090977456722132,metabolite
+Franzosa,HILIC-neg_Cluster_0066: valine,0.010711110638137148,metabolite
+Mars,d__Bacteria;p__Firmicutes_A;c__Clostridia;o__Lachnospirales;,0.021609327178930136,species
+Mars,d__Bacteria;p__Firmicutes_A;c__Clostridia;o__Lachnospirales;,0.021019109747794015,species
+Mars,d__Bacteria;p__Firmicutes_A;c__Clostridia;o__Lachnospirales;,0.020850892447290336,species
+Mars,d__Bacteria;p__Firmicutes_A;c__Clostridia;o__Lachnospirales;,0.020451607330629416,species
+Mars,d__Bacteria;p__Firmicutes_A;c__Clostridia;o__Lachnospirales;,0.019938279071965746,species
+Mars,d__Bacteria;p__Firmicutes_A;c__Clostridia;o__Lachnospirales;,0.01960770369513188,species
+Mars,d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;,0.016777859562275,species
+Mars,d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;,0.014523405898555646,species
+Wang,"1-Pentene, 4,4-dimethyl-1,3-diphenyl-1-(trimethylsilyloxy)-",0.01615388721888553,metabolite
+Wang,"Cyclopentasiloxane, decamethyl-",0.015370923225116673,metabolite
+Wang,"2,5-Dihydroxybenzaldehyde, 2TMS derivative",0.015093184294117157,metabolite
+Wang,Indole,0.015068395536953506,metabolite
+Wang,2-Nonanol,0.014785753753371947,metabolite
+Wang,p-Cresol,0.01472385796299563,metabolite
+Wang,2-Tridecanone,0.014558871797173556,metabolite
+Wang,Hexadecane,0.014163797233283749,metabolite
+Yachida,C00791_Creatinine,0.021648168896293635,metabolite
+Yachida,C00581_Guanidinoacetate,0.021341926326387022,metabolite
+Yachida,"C01026_N,N-Dimethylglycine",0.020581730662587845,metabolite
+Yachida,C02571_o-Acetylcarnitine,0.020046840417149603,metabolite
+Yachida,C00086_Urea,0.019965449533868043,metabolite
+Yachida,C10172_Proline betaine,0.019851319762214662,metabolite
+Yachida,C00026_2-Oxoglutarate,0.019498136470597578,metabolite
+Yachida,C00257_Gluconate,0.019133056165787216,metabolite
+iHMP,HILp_QI23080__NA,0.03406959985548263,metabolite
+iHMP,HILp_QI18100__NA,0.034046872598717214,metabolite
+iHMP,HILp_QI18111__NA,0.03404083943683492,metabolite
+iHMP,HILp_QI22692__NA,0.034020669165762484,metabolite
+iHMP,HILp_QI20541__NA,0.03401063394729434,metabolite
+iHMP,HILp_QI22160__NA,0.03400825183394727,metabolite
+iHMP,HILp_QI20534__NA,0.03400770803296371,metabolite
+iHMP,HILp_QI17230__NA,0.03399025788663463,metabolite

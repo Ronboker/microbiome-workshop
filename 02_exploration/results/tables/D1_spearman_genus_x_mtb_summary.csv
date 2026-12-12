@@ -1,0 +1,7 @@
+Dataset,pairs,|rho| > 0.3 (%),|rho| > 0.5 (%),max |rho|,Mantel r (microbiome vs metabolome distances)
+Erawijantari (Gastric cancer),12210,16.1,1.3,0.71,0.042
+Franzosa (IBD),9555,10.0,1.1,0.77,0.371
+"Mars (IBS, longitudinal)",1896,2.5,0.0,0.44,0.074
+Wang (ESRD),10519,4.5,0.1,0.59,0.211
+Yachida (CRC),9540,2.7,0.0,0.49,0.172
+"iHMP (IBD, longitudinal)",4173,0.9,0.0,0.41,0.097

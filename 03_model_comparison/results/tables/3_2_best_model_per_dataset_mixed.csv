@@ -1,0 +1,7 @@
+dataset,best,r,second,r (second),gap,gap larger than sd?
+Erawijantari,knn (raw),0.60 ± 0.04,knn (log),0.59 ± 0.07,0.011,False
+Franzosa,ridge_imp (log),0.82 ± 0.02,rf (raw),0.81 ± 0.02,0.006,False
+Mars,ridge_imp (log),0.54 ± 0.03,ridge (raw),0.53 ± 0.03,0.002,False
+Wang,ridge_imp (log),0.59 ± 0.08,ridge_imp (raw),0.57 ± 0.07,0.013,False
+Yachida,ridge_imp (log),0.59 ± 0.11,knn (log),0.56 ± 0.09,0.028,False
+iHMP,ridge_imp (raw),0.55 ± 0.04,ridge_imp (log),0.55 ± 0.04,0.009,False

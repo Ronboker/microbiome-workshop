@@ -1,0 +1,7 @@
+Dataset,mtb median,mtb max,mtb zeros (%),species zeros (%),species row-sum mean
+Erawijantari (Gastric cancer),37.9,414000.0,41.6,1.7,1.0
+Franzosa (IBD),1690.0,372000.0,8.1,1.3,1.0
+"Mars (IBS, longitudinal)",25.8,56500.0,0.0,4.9,1.0
+Wang (ESRD),0.032,267.0,0.0,0.0,1.0
+Yachida (CRC),73.9,665000.0,35.9,1.7,1.0
+"iHMP (IBD, longitudinal)",7480000.0,118000000000.0,0.0,3.7,1.0

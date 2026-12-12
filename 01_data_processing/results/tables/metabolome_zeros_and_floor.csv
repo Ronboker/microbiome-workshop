@@ -1,0 +1,7 @@
+Dataset,zero cells (%),floor cells (%),metabolites >20% zero/floor,informative 0/1 columns (5-95%),of
+Erawijantari (Gastric cancer),41.6,0.0,120,132,187
+Franzosa (IBD),8.1,0.0,21,49,147
+"Mars (IBS, longitudinal)",0.0,0.0,0,0,24
+Wang (ESRD),0.0,10.3,34,71,157
+Yachida (CRC),35.9,0.0,87,101,159
+"iHMP (IBD, longitudinal)",0.0,0.0,0,0,107

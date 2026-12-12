@@ -1,0 +1,7 @@
+Dataset,Complete samples,PC1 var (%),PC2 var (%),PC1 species share (%),PC2 species share (%),n species,n metabolites
+Erawijantari (Gastric cancer),26,14.9,9.8,22,46,187,187
+Franzosa (IBD),132,9.5,5.6,38,48,147,147
+"Mars (IBS, longitudinal)",264,9.0,7.2,91,89,174,24
+Wang (ESRD),173,11.2,5.4,8,43,157,157
+Yachida (CRC),209,8.1,5.7,19,17,159,159
+"iHMP (IBD, longitudinal)",230,6.4,5.8,5,70,107,107

@@ -1,0 +1,7 @@
+Dataset,both,species only,metabolites only,p: status vs Study.Group,p: status vs Age,p: status vs time
+Erawijantari (Gastric cancer),26,9,8,0.716,0.172,
+Franzosa (IBD),132,44,44,0.777,0.646,
+"Mars (IBS, longitudinal)",264,88,88,0.36,0.688,0.716
+Wang (ESRD),173,57,57,0.025,0.691,
+Yachida (CRC),209,69,69,0.768,0.006,
+"iHMP (IBD, longitudinal)",230,76,76,0.401,0.449,0.062

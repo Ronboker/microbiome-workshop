@@ -1,0 +1,7 @@
+Dataset,Mantel r - species only,Mantel r - metabolites only
+Erawijantari (Gastric cancer),0.26,0.911
+Franzosa (IBD),0.712,0.696
+"Mars (IBS, longitudinal)",0.952,0.223
+Wang (ESRD),0.249,0.96
+Yachida (CRC),0.13,0.962
+"iHMP (IBD, longitudinal)",0.336,0.742

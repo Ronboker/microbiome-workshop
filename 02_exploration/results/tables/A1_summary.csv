@@ -1,0 +1,7 @@
+Dataset,Samples,Subjects (people),Species (features),Metabolites (features),Samples with both omics,Missing metabolome,Missing microbiome,Metabolome zeros (%)
+Erawijantari (Gastric cancer),43,43,187,187,26,9,8,40.3
+Franzosa (IBD),220,220,147,147,132,44,44,8.0
+"Mars (IBS, longitudinal)",440,75,174,24,264,88,88,0.0
+Wang (ESRD),287,287,157,157,173,57,57,0.0
+Yachida (CRC),347,347,159,159,209,69,69,35.8
+"iHMP (IBD, longitudinal)",382,105,107,107,230,76,76,0.0

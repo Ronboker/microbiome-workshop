@@ -1,0 +1,6 @@
+A,B,shared species,shared metabolites,pairs,"Spearman(rho_A, rho_B)",pairs |rho|>0.2 in both,same sign among them (%)
+Erawijantari,Franzosa,86,18,1548,0.35,158,82.3
+Erawijantari,Mars,101,15,1515,0.187,89,76.4
+Erawijantari,Yachida,131,133,17423,0.154,564,88.1
+Franzosa,Yachida,98,17,1666,0.354,103,98.1
+Mars,Yachida,110,13,1430,0.387,48,97.9

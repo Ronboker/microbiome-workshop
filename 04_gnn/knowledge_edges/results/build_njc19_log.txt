@@ -1,0 +1,9 @@
+                         dataset  n_species  species_mapped  species_mapped_pct  n_metabolites  metabolites_mapped  metabolites_mapped_pct  n_edges  species_with_edge  metabolites_with_edge
+ERAWIJANTARI_GASTRIC_CANCER_2020        187              69                36.9            187                  82                    43.9      266                 69                     44
+               FRANZOSA_IBD_2019        147              61                41.5            147                  23                    15.6      147                 52                     18
+                   MARS_IBS_2020        174              65                37.4             24                  21                    87.5      285                 63                     17
+                  WANG_ESRD_2020        157              69                43.9            157                  20                    12.7      228                 67                     14
+                YACHIDA_CRC_2019        159              67                42.1            159                  74                    46.5      257                 67                     39
+                iHMP_IBDMDB_2019        107              49                45.8            107                   8                     7.5        6                  2                      6
+
+סה"כ קשתות: 1189. הקבצים נכתבו ל-/sessions/rcw-01qbgm6fk6bfhu89oc6qpdmp/mnt/Workshop in Computational Analysis of the Microbiome/02_project/code/data/knowledge_edges

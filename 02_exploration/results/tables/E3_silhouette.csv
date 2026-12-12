@@ -1,0 +1,4 @@
+view,silhouette by dataset,silhouette by health
+"PCA, CLR (before centering)",-0.115,0.011
+"PCA, CLR (after per-dataset centering)",-0.084,0.02
+"PCoA, Bray-Curtis (raw abundance)",-0.076,0.015

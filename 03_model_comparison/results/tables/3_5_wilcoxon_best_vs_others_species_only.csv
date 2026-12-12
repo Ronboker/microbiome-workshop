@@ -1,0 +1,16 @@
+model,mean diff,best wins,of,p,p (Holm),significant
+linreg_imp (log),0.295,27,28,0.0,0.0,True
+pls (log),0.1104,25,28,0.0,0.0002,True
+tree_imp (log),0.1198,24,28,0.0001,0.0018,True
+mean,0.0387,24,28,0.001,0.0116,True
+median (log),0.0398,23,28,0.0016,0.0171,True
+rf (log),0.0244,16,28,0.0264,0.2636,False
+xgb_imp (log),0.0597,20,28,0.0264,0.2636,False
+mlp_imp (log),0.005,22,28,0.0477,0.382,False
+cat_imp (log),0.0321,19,28,0.0505,0.382,False
+lgbm_imp (log),0.0216,20,28,0.0595,0.382,False
+knn (log),0.0256,19,28,0.3272,1.0,False
+knn_dist (log),0.0245,19,28,0.362,1.0,False
+ridge_imp (log),0.0118,17,28,0.4117,1.0,False
+lasso_imp (log),0.0106,14,28,0.5824,1.0,False
+enet_imp (log),0.0004,13,28,0.9553,1.0,False

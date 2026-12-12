@@ -1,0 +1,5 @@
+dataset,missing,incomplete,with_donor,median_donors,median_time_gap,with donor (%)
+"Mars (IBS, longitudinal)",metabolites,88,84,5.0,1.0,95.5
+"Mars (IBS, longitudinal)",species,88,87,5.0,1.0,98.9
+"iHMP (IBD, longitudinal)",metabolites,76,72,2.0,8.5,94.7
+"iHMP (IBD, longitudinal)",species,76,75,3.0,8.0,98.7

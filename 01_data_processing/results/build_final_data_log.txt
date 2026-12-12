@@ -1,0 +1,154 @@
+raw data : /sessions/rcw-01qbgm6fk6bfhu89oc6qpdmp/mnt/Workshop in Computational Analysis of the Microbiome/02_project/code/data/raw
+final    : /sessions/rcw-01qbgm6fk6bfhu89oc6qpdmp/mnt/Workshop in Computational Analysis of the Microbiome/02_project/code/data/final_data
+datasets: ['ERAWIJANTARI_GASTRIC_CANCER_2020', 'FRANZOSA_IBD_2019', 'MARS_IBS_2020', 'WANG_ESRD_2020', 'YACHIDA_CRC_2019', 'iHMP_IBDMDB_2019']
+                               Samples  Subjects  Samples/subject max  Species  Metabolites  Complete  Complete (%)  Missing species  Missing metabolites  Both missing  Partial rows  \
+Dataset                                                                                                                                                                                 
+Erawijantari (Gastric cancer)       43        43                    1      187          187        26            60                8                    9             0             0   
+Franzosa (IBD)                     220       220                    1      147          147       132            60               44                   44             0             0   
+Mars (IBS, longitudinal)           440        75                    8      174           24       264            60               88                   88             0             0   
+Wang (ESRD)                        287       287                    1      157          157       173            60               57                   57             0             0   
+Yachida (CRC)                      347       347                    1      159          159       209            60               69                   69             0             0   
+iHMP (IBD, longitudinal)           382       105                    7      107          107       230            60               76                   76             0             0   
+
+                               Species rows sum to 1  Metadata = omics index  
+Dataset                                                                       
+Erawijantari (Gastric cancer)                   True                    True  
+Franzosa (IBD)                                  True                    True  
+Mars (IBS, longitudinal)                        True                    True  
+Wang (ESRD)                                     True                    True  
+Yachida (CRC)                                   True                    True  
+iHMP (IBD, longitudinal)                        True                    True  
+                                mtb median       mtb max  mtb zeros (%)  species zeros (%)  species row-sum mean
+Dataset                                                                                                         
+Erawijantari (Gastric cancer)       37.900  4.140000e+05           41.6                1.7                   1.0
+Franzosa (IBD)                    1690.000  3.720000e+05            8.1                1.3                   1.0
+Mars (IBS, longitudinal)            25.800  5.650000e+04            0.0                4.9                   1.0
+Wang (ESRD)                          0.032  2.670000e+02            0.0                0.0                   1.0
+Yachida (CRC)                       73.900  6.650000e+05           35.9                1.7                   1.0
+iHMP (IBD, longitudinal)       7480000.000  1.180000e+11            0.0                3.7                   1.0
+                      Dataset     Subject Study.Group  is_healthy  Age Age.Units  Age_group  Age_missing  age_<30  age_30-44  age_45-59  age_60+  grp_CD  grp_Control  grp_UC  has_species  has_mtb  \
+Sample                                                                                                                                                                                                
+PRISM.7122  FRANZOSA_IBD_2019  PRISM.7122          CD           0   38     Years  age_30-44            0        0          1          0        0       1            0       0            0        1   
+PRISM.7147  FRANZOSA_IBD_2019  PRISM.7147          CD           0   50     Years  age_45-59            0        0          0          1        0       1            0       0            1        1   
+PRISM.7150  FRANZOSA_IBD_2019  PRISM.7150          CD           0   41     Years  age_30-44            0        0          1          0        0       1            0       0            1        0   
+PRISM.7153  FRANZOSA_IBD_2019  PRISM.7153          CD           0   51     Years  age_45-59            0        0          0          1        0       1            0       0            1        1   
+PRISM.7184  FRANZOSA_IBD_2019  PRISM.7184          CD           0   68     Years    age_60+            0        0          0          0        1       1            0       0            1        1   
+
+            complete  sp_partial_nan  mtb_partial_nan  
+Sample                                                 
+PRISM.7122         0               0                0  
+PRISM.7147         1               0                0  
+PRISM.7150         0               0                0  
+PRISM.7153         1               0                0  
+PRISM.7184         1               0                0  
+Age_group                  age_<30  age_30-44  age_45-59  age_60+  Total
+dataset      Study.Group                                                
+Erawijantari Gastrectomy         0          4         17       21     42
+             Healthy             0          0          0        1      1
+             Total               0          4         17       22     43
+Franzosa     CD                 20         30         25       13     88
+             Control            18         23         11        4     56
+             UC                 24         17          3       32     76
+             Total              62         70         39       49    220
+Mars         C                   5          8          6        3     22
+             D                  11         10          7        1     29
+             H                  10          9          5        0     24
+             Total              26         27         18        4     75
+Wang         Control             3         22         27       15     67
+             ESRD                6         47         93       74    220
+             Total               9         69        120       89    287
+Yachida      HS                  0          5          7       18     30
+             Healthy             0          7         26       94    127
+             MP                  0          1         13       26     40
+             Stage_0             0          0          5       22     27
+             Stage_III_IV        1          4         19       30     54
+             Stage_I_II          0          1         17       51     69
+             Total               1         18         87      241    347
+iHMP         CD                 30         11          4        3     49
+             UC                 18          7          3        2     30
+             nonIBD             16          3          4        3     26
+             Total              64         21         11        8    105
+                               Species skew - raw  Species skew - CLR  Metabolite skew - raw  Metabolite skew - log+z  Metabolite max |z| - raw z  Metabolite max |z| - log+z
+Dataset                                                                                                                                                                      
+Erawijantari (Gastric cancer)                2.29               -0.02                   2.98                     0.60                         5.7                         5.7
+Franzosa (IBD)                               4.04                0.19                   2.70                    -0.12                        13.2                         6.1
+Mars (IBS, longitudinal)                     3.46               -0.06                   1.66                     0.13                        12.9                         6.6
+Wang (ESRD)                                  3.93                0.30                   5.80                    -1.57                        15.1                        12.5
+Yachida (CRC)                                3.31                0.18                   4.86                     0.46                        16.6                        15.4
+iHMP (IBD, longitudinal)                     4.37               -0.09                   6.56                     0.28                        17.4                         6.8
+                               zero cells (%)  floor cells (%)  metabolites >20% zero/floor  informative 0/1 columns (5-95%)   of
+Dataset                                                                                                                          
+Erawijantari (Gastric cancer)            41.6              0.0                          120                              132  187
+Franzosa (IBD)                            8.1              0.0                           21                               49  147
+Mars (IBS, longitudinal)                  0.0              0.0                            0                                0   24
+Wang (ESRD)                               0.0             10.3                           34                               71  157
+Yachida (CRC)                            35.9              0.0                           87                              101  159
+iHMP (IBD, longitudinal)                  0.0              0.0                            0                                0  107
+                               species  genus  family  phylum  zeros species (%)  zeros genus (%)  after prevalence>=10%  after prevalence>=25%  median skew raw  median skew arcsin-sqrt  \
+Dataset                                                                                                                                                                                     
+Erawijantari (Gastric cancer)      187     66      23       8                1.7              1.4                    187                    187             2.29                     1.20   
+Franzosa (IBD)                     147     65      21       7                1.3              1.3                    147                    147             4.04                     1.72   
+Mars (IBS, longitudinal)           174     79      26       7                4.9              5.0                    174                    174             3.46                     1.49   
+Wang (ESRD)                        157     67      21       7                0.0              0.1                    157                    157             3.93                     1.75   
+Yachida (CRC)                      159     60      22       8                1.7              1.8                    159                    159             3.31                     1.56   
+iHMP (IBD, longitudinal)           107     39      17       6                3.7              4.6                    107                    107             4.37                     1.77   
+
+                               median skew CLR  
+Dataset                                         
+Erawijantari (Gastric cancer)            -0.02  
+Franzosa (IBD)                            0.19  
+Mars (IBS, longitudinal)                 -0.06  
+Wang (ESRD)                               0.30  
+Yachida (CRC)                             0.18  
+iHMP (IBD, longitudinal)                 -0.09  
+         Subject Study.Group  is_healthy  Age  Age_group Timepoint   shannon   simpson  richness  top_species_share  log2_F_B_ratio   mtb_PC1  mtb_zero_frac
+Sample                                                                                                                                                      
+1.T.0   10007539           H           1   36  age_30-44         0       NaN       NaN       NaN                NaN             NaN -1.989982            0.0
+1.T.1   10007539           H           1   36  age_30-44         1  4.194502  0.972193     174.0           0.102814        3.804121       NaN            NaN
+1.T.2   10007539           H           1   36  age_30-44         2       NaN       NaN       NaN                NaN             NaN -2.063643            0.0
+1.T.3   10007539           H           1   36  age_30-44         3  4.203954  0.970973     173.0           0.109094        2.117695       NaN            NaN
+1.T.4   10007539           H           1   36  age_30-44         4  4.140020  0.965048     169.0           0.143686        2.476904 -1.853032            0.0
+66 species shared by all datasets, 1377 samples; union table (1377, 305)
+                               complete samples  subjects  features
+Dataset                                                            
+Erawijantari (Gastric cancer)                26        26       374
+Franzosa (IBD)                              132       132       294
+Mars (IBS, longitudinal)                    264        71       198
+Wang (ESRD)                                 173       173       314
+Yachida (CRC)                               209       209       318
+iHMP (IBD, longitudinal)                    230        97       214
+60 files written to /sessions/rcw-01qbgm6fk6bfhu89oc6qpdmp/mnt/Workshop in Computational Analysis of the Microbiome/02_project/code/data/final_data
+                                                 file  rows  size_kb
+0   ERAWIJANTARI_GASTRIC_CANCER_2020/sample_table.csv    43        5
+1   ERAWIJANTARI_GASTRIC_CANCER_2020/sample_table_...    43        6
+2                  FRANZOSA_IBD_2019/sample_table.csv   220       21
+3     FRANZOSA_IBD_2019/sample_table_age_quantile.csv   220       22
+4                      MARS_IBS_2020/sample_table.csv   440       42
+5         MARS_IBS_2020/sample_table_age_quantile.csv   440       44
+6                     WANG_ESRD_2020/sample_table.csv   287       22
+7        WANG_ESRD_2020/sample_table_age_quantile.csv   287       24
+8                   YACHIDA_CRC_2019/sample_table.csv   347       30
+9      YACHIDA_CRC_2019/sample_table_age_quantile.csv   347       33
+10                  iHMP_IBDMDB_2019/sample_table.csv   382       32
+11     iHMP_IBDMDB_2019/sample_table_age_quantile.csv   382       35
+12                      all_datasets_sample_table.csv  1719      265
+13         all_datasets_sample_table_age_quantile.csv  1719      275
+14   ERAWIJANTARI_GASTRIC_CANCER_2020/species_clr.csv    35      148
+15     ERAWIJANTARI_GASTRIC_CANCER_2020/mtb_log_z.csv    34      126
+16                  FRANZOSA_IBD_2019/species_clr.csv   176      516
+17                    FRANZOSA_IBD_2019/mtb_log_z.csv   176      502
+18                      MARS_IBS_2020/species_clr.csv   352     1197
+19                        MARS_IBS_2020/mtb_log_z.csv   352      165
+20                     WANG_ESRD_2020/species_clr.csv   230      712
+21                       WANG_ESRD_2020/mtb_log_z.csv   230      696
+22                   YACHIDA_CRC_2019/species_clr.csv   278      867
+23                     YACHIDA_CRC_2019/mtb_log_z.csv   278      857
+24                   iHMP_IBDMDB_2019/species_clr.csv   306      644
+25                     iHMP_IBDMDB_2019/mtb_log_z.csv   306      634
+26  ERAWIJANTARI_GASTRIC_CANCER_2020/phylum_abunda...    35        6
+27  ERAWIJANTARI_GASTRIC_CANCER_2020/family_abunda...    35       17
+28  ERAWIJANTARI_GASTRIC_CANCER_2020/genus_abundan...    35       46
+29             FRANZOSA_IBD_2019/phylum_abundance.csv   176       26
+3 figures in /sessions/rcw-01qbgm6fk6bfhu89oc6qpdmp/mnt/Workshop in Computational Analysis of the Microbiome/02_project/code/01_data_processing/results/figures
+9 tables in /sessions/rcw-01qbgm6fk6bfhu89oc6qpdmp/mnt/Workshop in Computational Analysis of the Microbiome/02_project/code/01_data_processing/results/tables
+run time: 0.1 min

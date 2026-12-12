@@ -1,0 +1,7 @@
+dataset,winner,r,lasso_imp (log),mean
+Erawijantari,mlp_imp (log),0.72,0.531,0.717
+Franzosa,lasso_imp (log),0.879,0.879,0.829
+Mars,ridge_imp (log),0.345,0.344,0.282
+Wang,rf (log),0.95,0.948,0.94
+Yachida,lgbm_imp (log),0.945,0.94,0.93
+iHMP,lasso_imp (log),0.623,0.623,0.595

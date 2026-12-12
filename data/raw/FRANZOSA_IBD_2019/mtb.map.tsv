@@ -1,0 +1,148 @@
+Compound	HMDB	KEGG	High.Confidence.Annotation	Compound.Name	Retention.Time	m.z	Cluster..if.DA.	Putative.Chemical.Class	Adduct
+C18-neg_Cluster_0219: 2-hydroxyhexadecanoate	HMDB0031057		True	2-hydroxyhexadecanoate	13.929959	271.228079	11.0		[M-H]-
+HILIC-pos_Cluster_0152: acetylcholine	HMDB0000895	C01996	True	acetylcholine	7.671379	146.116992		Quaternary ammonium salts	[M+H]+
+C18-neg_Cluster_0244: alpha-linolenic acid	HMDB0001388	C06427	True	alpha-linolenic acid	13.755078	277.217171	1.0	Lineolic acids and derivatives	[M-H]-
+HILIC-pos_Cluster_0817: atenolol	HMDB0001924	C13235	True	atenolol	6.74024	267.169068		Phenylacetamides	[M+H]+
+HILIC-pos_Cluster_0151: butyrobetaine	HMDB0001161	C01181	True	butyrobetaine	8.675049	146.116967		Fatty acids and conjugates	[M+H]+
+C8-pos_Cluster_0878: C16:0 LPC			True	C16:0 LPC	4.767281	496.339905	14.0	1-acyl-sn-glycero-3-phosphocholines	[M+H]+
+HILIC-pos_Cluster_0453: C2 carnitine	HMDB0000201	C02571	True	C2 carnitine	8.585624	204.12232			[M+H]+
+C8-pos_Cluster_1364: C36:2 DAG*			False	C36:2 DAG*	9.289324	638.572444	33.0		[M+NH4]+
+C8-pos_Cluster_1358: C36:3 DAG*			False	C36:3 DAG*	8.989347	636.558642	33.0	Lineolic acids and derivatives	[M+NH4]+
+C8-pos_Cluster_2140: C52:2 TAG*			False	C52:2 TAG*	12.044946	876.802961	33.0		[M+NH4]+
+C8-pos_Cluster_2136: C52:3 TAG*			False	C52:3 TAG*	11.787681	874.786794	33.0	Triacylglycerols	[M+NH4]+
+C8-pos_Cluster_2132: C52:4 TAG*			False	C52:4 TAG*	11.539806	872.77143	33.0		[M+NH4]+
+C8-pos_Cluster_2218: C54:3 TAG*			False	C54:3 TAG*	12.147274	902.816707	33.0	Triacylglycerols	[M+NH4]+
+C8-pos_Cluster_2211: C54:4 TAG*			False	C54:4 TAG*	11.888264	900.802205	33.0		[M+NH4]+
+C8-pos_Cluster_2207: C54:5 TAG*			False	C54:5 TAG*	11.63787	898.786339	33.0		[M+NH4]+
+C8-pos_Cluster_2201: C54:6 TAG*			False	C54:6 TAG*	11.395511	896.771255	33.0	Triacylglycerols	[M+NH4]+
+HILIC-pos_Cluster_0230: carnitine	HMDB0000062	C00487	True	carnitine	8.756221	162.111937	1.0	Quaternary ammonium salts	[M+H]+
+C18-neg_Cluster_1129: chenodeoxycholate	HMDB0000518	C02528	False	chenodeoxycholate	10.556245	438.291909	39.0	Bile acids, alcohols and derivatives	[Unknown]-
+HILIC-neg_Cluster_1360: chenodeoxycholate/deoxycholate*			False	chenodeoxycholate/deoxycholate*	4.051794	391.285236		Bile acids, alcohols and derivatives	[M-H]-
+C18-neg_Cluster_0930: cholate	HMDB0000619	C00695	False	cholate	9.127927	407.280078	39.0	Bile acids, alcohols and derivatives	[M-H]-
+C18-neg_Cluster_1258: cholate	HMDB0000619	C00695	False	cholate	9.128415	453.286095	39.0	Bile acids, alcohols and derivatives	[M+FA-H]-
+HILIC-neg_Cluster_1403: cholate	HMDB0000619	C00695	False	cholate	4.211117	407.279787	39.0	Bile acids, alcohols and derivatives	[M-H]-
+C8-pos_Cluster_0478: cholestenone	HMDB0000921	C00599	False	cholestenone	7.006923	385.346243	7.0	Cholesterols and derivatives	[M+H]+
+HILIC-pos_Cluster_0022: choline	HMDB0000097	C00114	True	choline	8.170531	104.107031		Quaternary ammonium salts	[M+H]+
+HILIC-pos_Cluster_0090: creatine	HMDB0000064	C00300	True	creatine	8.298269	132.07633	2.0	Alpha amino acids and derivatives	[M+H]+
+HILIC-pos_Cluster_0036: creatinine	HMDB0000562	C00791	True	creatinine	6.423718	114.066154		Amino acids, peptides, and analogues	[M+H]+
+C18-neg_Cluster_0833: deoxycholic acid	HMDB0000626	C04483	True	deoxycholic acid	10.769622	391.285468		Bile acids, alcohols and derivatives	[M-H]-
+HILIC-neg_Cluster_0166: glutamate	HMDB0000148	C00302	False	glutamate	5.321273	146.045723		Glutamic acid and derivatives	[M-H]-
+C18-neg_Cluster_1197: glycoursodeoxycholic acid	HMDB0000708		True	glycoursodeoxycholic acid	8.102488	448.30686			[M-H]-
+HILIC-pos_Cluster_0108: hypoxanthine	HMDB0000157	C00262	False	hypoxanthine	4.825592	137.045333		Purines and purine derivatives	[M+H]+
+C18-neg_Cluster_0900: ketodeoxycholate	HMDB0000391		False	ketodeoxycholate	8.346794	405.264403			[M-H]-
+HILIC-neg_Cluster_0020: lactate	HMDB0000190	C00186	True	lactate	4.030335	89.024276	1.0	Hydroxy acids and derivatives	[M-H]-
+HILIC-pos_Cluster_0091: leucine	HMDB0000687	C00123	False	leucine	6.911032	132.101541		Amino acids, peptides, and analogues	[M+H]+
+HILIC-neg_Cluster_0105: leucine	HMDB0000687	C00123	False	leucine	2.624067	130.087084		Amino acids, peptides, and analogues	[M-H]-
+C18-neg_Cluster_0246: linoleic acid	HMDB0000673	C01595	True	linoleic acid	14.484832	279.232943	9.0		[M-H]-
+HILIC-neg_Cluster_1303: lithocholate	HMDB0000761	C03990	False	lithocholate	3.949561	375.290195			[M-H]-
+HILIC-pos_Cluster_0157: lysine	HMDB0000182	C00047	True	lysine	9.37	147.112492		Amino acids, peptides, and analogues	[M+H]+
+HILIC-pos_Cluster_0086: N-acetylputrescine	HMDB0002064	C02714	False	N-acetylputrescine	7.827926	131.11756	2.0	Carboximidic acids and derivatives	[M+H]+
+HILIC-pos_Cluster_0082: N-methylproline	HMDB0094696		True	N-methylproline	8.568446	130.086042			[M+H]+
+C18-neg_Cluster_0250: oleic acid	HMDB0000207	C00712	True	oleic acid	15.272049	281.248551			[M-H]-
+HILIC-neg_Cluster_0697: pentadecanoate	HMDB0000826	C16537	True	pentadecanoate	3.341595	241.217098		Long-chain fatty acids	[M-H]-
+HILIC-pos_Cluster_0248: phenylalanine	HMDB0000159	C00079	False	phenylalanine	6.660172	166.085878		Phenylalanine and derivatives	[M+H]+
+HILIC-neg_Cluster_0242: phenylalanine	HMDB0000159	C00079	False	phenylalanine	3.23711	164.071506		Phenylpropanoic acids	[M-H]-
+C18-neg_Cluster_0031: phenyllactate	HMDB0000779	C05607	False	phenyllactate	2.554265	165.054458		Phenylpropanoic acids	[M-H]-
+HILIC-pos_Cluster_0927: piperine	HMDB0029377	C03882	False	piperine	1.891232	286.142786			[M+H]+
+C8-pos_Cluster_0136: piperine	HMDB0029377	C03882	False	piperine	3.671675	286.143984			[M+H]+
+HILIC-pos_Cluster_0041: proline	HMDB0000162	C00148	False	proline	8.073911	116.070546		Amino acids, peptides, and analogues	[M+H]+
+HILIC-neg_Cluster_0069: succite	HMDB0000254	C00042	False	succite	7.266082	117.019214		Dicarboxylic acids and derivatives	[M-H]-
+C18-neg_Cluster_1574: taurochenodesoxycholic acid	HMDB0000951	C05465	True	taurochenodesoxycholic acid	8.289154	498.289107		Bile acids, alcohols and derivatives	[M-H]-
+HILIC-pos_Cluster_0797: thiamine	HMDB0000235	C00378	True	thiamine	9.50362	265.110536	2.0	Pyrimidines and pyrimidine derivatives	[M]+
+C18-neg_Cluster_2021: urobilin	HMDB0004160	C05794	False	urobilin	6.512715	593.334522	15.0	Tetrapyrroles and derivatives	[M-H]-
+HILIC-neg_Cluster_0066: valine	HMDB0000883	C00183	False	valine	2.876993	116.071554		Amino acids, peptides, and analogues	[M-H]-
+HILIC-pos_Cluster_0093: NA			True		9.151023	132.10151	1.0	Oxazinanes	
+HILIC-pos_Cluster_0143: NA			True		7.670959	145.133032	1.0	Alpha-hydrogen aldehydes	
+HILIC-pos_Cluster_0220: NA			True		8.246005	160.132543	1.0	Amino acids, peptides, and analogues	
+HILIC-pos_Cluster_0611: NA			True		9.397282	229.153842	1.0	Dipeptides	
+HILIC-neg_Cluster_0395: NA			True		4.432753	191.056108			
+C18-neg_Cluster_0016: NA			True		1.079737	145.049305	1.0		
+HILIC-neg_Cluster_0894: NA			True		3.275854	279.232813	1.0	Long-chain fatty acids	
+HILIC-neg_Cluster_0981: NA			True		3.225243	297.243057	1.0	Long-chain fatty acids	
+C18-neg_Cluster_1377: NA			True		8.785943	471.242028	6.0		
+C18-neg_Cluster_1379: NA			True		7.50626	471.242259	6.0		
+HILIC-neg_Cluster_0882: NA			True		3.294787	277.216881	6.0	Lineolic acids and derivatives	
+HILIC-pos_Cluster_0122: NA			True		8.828742	141.065193	6.0	Azoles	
+C8-pos_Cluster_2194: NA			True		11.167364	894.756828	9.0		
+HILIC-neg_Cluster_1008: NA			True		3.217368	303.232571	13.0	Phenanthrenes and derivatives	
+C18-neg_Cluster_1810: NA			True		12.194529	540.330562	14.0		
+HILIC-neg_Cluster_0907: NA			True		3.252814	281.248223	3.0	Fatty acid esters	
+HILIC-pos_Cluster_0053: NA			True		6.221619	121.064632	3.0		
+C8-pos_Cluster_0585: NA			True		7.522139	413.377528	4.0	Cholesterols and derivatives	
+C18-neg_Cluster_1323: NA			True		13.861301	464.314538	5.0		
+C18-neg_Cluster_0807: NA			True		1.352592	389.098636		Tyrosine and derivatives	
+C18-neg_Cluster_0831: NA			True		9.712651	391.285448			
+C18-neg_Cluster_0924: NA			True		7.631712	407.279962			
+C18-neg_Cluster_1109: NA			True		12.508504	436.283366		1-(1Z-alkenyl)-glycero-3-phosphoethanolamines	
+C18-neg_Cluster_1114: NA			True		9.699073	437.290526			
+C18-neg_Cluster_1120: NA			True		9.240145	437.290904			
+C18-neg_Cluster_1121: NA			True		10.770356	437.290873			
+C18-neg_Cluster_0323: NA			True		13.184182	297.243601	21.0	Long-chain fatty acids	
+HILIC-pos_Cluster_0992: NA			True		1.653552	299.256863	21.0	Long-chain fatty acids	
+C18-neg_Cluster_1013: NA			True		12.432806	421.296228	22.0		
+C18-neg_Cluster_2047: NA			True		12.899974	599.524674	29.0		
+C8-pos_Cluster_0094: NA			True		4.617116	265.252376	29.0	Cyclic ketones	
+C8-pos_Cluster_0126: NA			True		4.626776	283.262646	29.0	Fatty acid esters	
+C8-pos_Cluster_0255: NA			True		4.626091	323.254866	29.0	Long-chain fatty acids	
+C8-pos_Cluster_0481: NA			True		7.500627	387.361234	29.0	Cholesterols and derivatives	
+C8-pos_Cluster_0564: NA			True		7.502331	409.34347	29.0	Cholesterols and derivatives	
+HILIC-neg_Cluster_0989: NA			True		3.371988	299.258747	29.0	Long-chain fatty acids	
+C18-neg_Cluster_1225: NA			True		8.359331	451.270318	39.0	Kaurane diterpenoids	
+C8-pos_Cluster_0375: NA			True		4.295536	357.278742	39.0	Very long-chain fatty acids	
+C8-pos_Cluster_0635: NA			True		4.021878	426.321052	39.0		
+C18-neg_Cluster_0010: NA			True		2.167537	131.069969			
+C18-neg_Cluster_0018: NA			True		1.354538	150.054691			
+C18-neg_Cluster_0037: NA			True		1.239571	180.029105			
+C18-neg_Cluster_0070: NA			True		1.274942	206.045105		Naphthalenes	
+C18-neg_Cluster_0072: NA			True		2.042682	208.060659		Benzene and substituted derivatives	
+C18-neg_Cluster_0317: NA			True		12.024586	297.243274		Long-chain fatty acids	
+C18-neg_Cluster_0318: NA			True		12.124877	297.243442		Long-chain fatty acids	
+C8-pos_Cluster_0222: NA			True		4.471834	313.273388			
+C8-pos_Cluster_0249: NA			True		4.891703	321.278915		Gluco/mineralocorticoids, progestogins and derivatives	
+C8-pos_Cluster_0311: NA			True		6.336735	338.341554			
+C8-pos_Cluster_0376: NA			True		4.36043	357.278212		Very long-chain fatty acids	
+C8-pos_Cluster_0378: NA			True		5.225176	357.299727		1-alkyl,3-acylglycerols	
+C8-pos_Cluster_0395: NA			True		4.896246	361.270886			
+C8-pos_Cluster_0450: NA			True		4.863072	377.265777			
+C8-pos_Cluster_0455: NA			True		5.206177	379.281483			
+C8-pos_Cluster_0544: NA			True		5.098785	403.281942		Bile acids, alcohols and derivatives	
+C8-pos_Cluster_0572: NA			True		4.360851	410.326409			
+C18-neg_Cluster_1254: NA			True		7.631259	453.285619			
+C18-neg_Cluster_1270: NA			True		10.115108	455.247457		Bile acids, alcohols and derivatives	
+C18-neg_Cluster_1329: NA			True		8.137119	465.301993		Cholesterols and derivatives	
+C18-neg_Cluster_1376: NA			True		8.274981	471.241481			
+C18-neg_Cluster_1378: NA			True		8.877015	471.241541			
+C18-neg_Cluster_1649: NA			True		12.404326	510.321978			
+C18-neg_Cluster_1735: NA			True		10.705557	526.317159			
+C18-neg_Cluster_1743: NA			True		10.962803	527.317876			
+C8-pos_Cluster_1882: NA			True		4.358224	785.593462			
+C8-pos_Cluster_2181: NA			True		10.670225	890.72337			
+C8-pos_Cluster_0860: NA			True		8.256279	490.426005			
+C8-pos_Cluster_1079: NA			True		8.999521	565.519206			
+C8-pos_Cluster_1335: NA			True		9.2809	628.55109			
+C8-pos_Cluster_1431: NA			True		9.668852	656.582781			
+C8-pos_Cluster_1570: NA			True		10.058016	684.613329			
+HILIC-neg_Cluster_0918: NA			True		3.24633	283.263827		Fatty acids and conjugates	
+HILIC-neg_Cluster_0194: NA			True		4.5223	152.035067		Phenols	
+HILIC-neg_Cluster_0315: NA			True		3.557788	178.053949		Sulfamic acid derivatives	
+HILIC-neg_Cluster_0406: NA			True		4.255925	194.045878		Acylaminobenzoic acid and derivatives	
+HILIC-neg_Cluster_0434: NA			True		3.434749	199.170071		Fatty acid esters	
+HILIC-neg_Cluster_0446: NA			True		4.05297	202.072363		Isothiocyanates	
+HILIC-neg_Cluster_0475: NA			True		4.069439	208.061224		Benzene and substituted derivatives	
+HILIC-neg_Cluster_0611: NA			True		3.366103	227.2016		Fatty acid esters	
+HILIC-neg_Cluster_0772: NA			True		3.307643	255.232731		Fatty acids and conjugates	
+HILIC-neg_Cluster_0813: NA			True		1.034032	263.097011			
+HILIC-pos_Cluster_0011: NA			True		4.249444	100.075872		Tertiary alcohols	
+HILIC-pos_Cluster_0112: NA			True		7.857392	138.054373		Pyridines and derivatives	
+HILIC-pos_Cluster_0142: NA			True		7.45815	145.132999		Alpha-hydrogen aldehydes	
+HILIC-pos_Cluster_0182: NA			True		5.341746	152.056197			
+HILIC-pos_Cluster_0193: NA			True		3.983886	154.049367		Phenols	
+HILIC-pos_Cluster_0196: NA			True		7.632127	154.096809		N-acetyl-2-arylethylamines	
+HILIC-pos_Cluster_0212: NA			True		7.311888	159.148696			
+HILIC-pos_Cluster_0359: NA			True		5.648763	186.221071			
+HILIC-pos_Cluster_1307: NA			True		1.940689	357.277358		Very long-chain fatty acids	
+HILIC-pos_Cluster_1430: NA			True		5.658562	388.252156			
+HILIC-pos_Cluster_1609: NA			True		5.914352	432.278438			
+HILIC-pos_Cluster_1763: NA			True		6.150918	476.304247			
+HILIC-pos_Cluster_1886: NA			True		6.374245	520.330542			
+HILIC-pos_Cluster_1994: NA			True		6.578456	564.356172			

@@ -1,0 +1,9 @@
+# KEGG raw downloads (made in Colab by 04_gnn/knowledge_edges/kegg_fetch.py)
+kegg_raw/
+
+# python / jupyter / os
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+catboost_info/
