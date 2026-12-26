@@ -22,6 +22,7 @@ for p in $PARTS; do
     4)
       echo "== 4. metabolite columns -> KEGG IDs; clinical + species + metabolites per dataset"
       (cd 04_data_processing_kegg/01_kegg_column_names && python3 kegg_column_names.py)
-      (cd 04_data_processing_kegg/02_combine_clinical_species_metabolites && python3 combine_tables.py) ;;
+      (cd 04_data_processing_kegg/02_combine_clinical_species_metabolites && python3 combine_tables.py)
+      (cd 04_data_processing_kegg/03_merge_all_datasets && python3 merge_all_datasets.py) ;;
   esac
 done
