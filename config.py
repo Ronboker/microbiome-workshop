@@ -4,9 +4,9 @@ The data is part of the repository, in the folder data/ inside the code folder:
 
     code/
         data/raw/             <- the 6 course datasets (metadata.tsv, species.tsv, mtb.tsv, mtb.map.tsv)
-        data/external/        <- NJC19 (only for 04_gnn/knowledge_edges)
+        data/external/        <- outside sources (NJC19; KEGG compound list, downloaded by 04_data_processing_kegg)
         data/final_data/      <- written by 01_data_processing
-        data/knowledge_edges/ <- written by 04_gnn/knowledge_edges
+        data/knowledge_edges/ <- species <-> metabolite edges (NJC19)
 
 Another location can be set with the environment variable MICROBIOME_DATA (the folder that holds
 raw/, final_data/, external/). In Google Colab the folder is found automatically in Drive.

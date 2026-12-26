@@ -20,11 +20,7 @@ for p in $PARTS; do
       echo "== 3. model comparison"
       (cd 03_model_comparison && mkdir -p results && python3 model_comparison.py > results/model_comparison_log.txt) ;;
     4)
-      echo "== 4. GNN inputs: NJC19 knowledge edges"
-      mkdir -p 04_gnn/knowledge_edges/results
-      python3 04_gnn/knowledge_edges/build_njc19_edges.py --data "$DATA/raw" \
-        --njc19 "$DATA/external/NJC19/NJC19_network_data_and_code.zip" --out "$DATA/knowledge_edges" \
-        > 04_gnn/knowledge_edges/results/build_njc19_log.txt
-      cp "$DATA/knowledge_edges/njc19_coverage.csv" 04_gnn/knowledge_edges/results/ ;;
+      echo "== 4. metabolite columns -> KEGG IDs"
+      (cd 04_data_processing_kegg && mkdir -p results && python3 kegg_rename.py > results/kegg_rename_log.txt) ;;
   esac
 done

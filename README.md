@@ -10,8 +10,8 @@ The score is the Mantel correlation with the course ground truth (StandardScaler
 01_data_processing/    loading, normalization, shared functions; writes data/final_data
 02_exploration/        exploration of the data
 03_model_comparison/   baselines and simple models (mean, KNN, Ridge, RF, boosting, ...)
-04_gnn/                notes for the GNN (GRAPE) and species–metabolite knowledge edges (NJC19)
-data/                  raw course data, NJC19, and the processed data
+04_data_processing_kegg/  metabolite columns renamed to KEGG IDs; writes data/final_data/mtb_kegg
+data/                  raw course data, outside sources, and the processed data
 ```
 
 Each part saves its figures and tables in its own `results/` folder.
@@ -32,4 +32,4 @@ Or run a single part from its folder, e.g. `python exploration.py`.
 - Which omic carries the ground truth depends on the dataset: metabolites in Erawijantari, Wang and Yachida; species in Mars.
 - Missingness looks random. In the longitudinal datasets (Mars, iHMP), almost every incomplete sample has the missing omic in another sample of the same subject.
 - Simple models improve only a little over filling with the mean: 0.588 → 0.638 (Ridge) / 0.645 (AdaBoost), mixed scenario, average over datasets. The best models are statistically tied.
-- GRAPE so far performs about the same as Ridge. Details in `04_gnn/README.md`.
+- GRAPE so far performs about the same as Ridge.

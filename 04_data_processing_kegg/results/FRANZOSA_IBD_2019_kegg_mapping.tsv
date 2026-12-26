@@ -1,0 +1,148 @@
+original_name	new_name	metabolite_name	kegg	kegg_source	match_variant	matched_as
+HILIC-pos_Cluster_0193: NA	HILIC-pos_Cluster_0193: NA			no chemical name		
+HILIC-neg_Cluster_0989: NA	HILIC-neg_Cluster_0989: NA			no chemical name		
+HILIC-neg_Cluster_0907: NA	HILIC-neg_Cluster_0907: NA			no chemical name		
+HILIC-neg_Cluster_0894: NA	HILIC-neg_Cluster_0894: NA			no chemical name		
+HILIC-neg_Cluster_0194: NA	HILIC-neg_Cluster_0194: NA			no chemical name		
+HILIC-neg_Cluster_0406: NA	HILIC-neg_Cluster_0406: NA			no chemical name		
+HILIC-neg_Cluster_0772: NA	HILIC-neg_Cluster_0772: NA			no chemical name		
+HILIC-pos_Cluster_0220: NA	HILIC-pos_Cluster_0220: NA			no chemical name		
+HILIC-neg_Cluster_0882: NA	HILIC-neg_Cluster_0882: NA			no chemical name		
+C18-neg_Cluster_1378: NA	C18-neg_Cluster_1378: NA			no chemical name		
+C18-neg_Cluster_1258: cholate	C00695	cholate	C00695	map		
+C8-pos_Cluster_0126: NA	C8-pos_Cluster_0126: NA			no chemical name		
+HILIC-pos_Cluster_0151: butyrobetaine	C01181	butyrobetaine	C01181	map		
+C8-pos_Cluster_0635: NA	C8-pos_Cluster_0635: NA			no chemical name		
+HILIC-neg_Cluster_0434: NA	HILIC-neg_Cluster_0434: NA			no chemical name		
+C18-neg_Cluster_1376: NA	C18-neg_Cluster_1376: NA			no chemical name		
+C18-neg_Cluster_1574: taurochenodesoxycholic acid	C05465	taurochenodesoxycholic acid	C05465	map		
+C18-neg_Cluster_0833: deoxycholic acid	C04483	deoxycholic acid	C04483	map		
+C18-neg_Cluster_0250: oleic acid	C00712	oleic acid	C00712	map		
+C18-neg_Cluster_1013: NA	C18-neg_Cluster_1013: NA			no chemical name		
+HILIC-pos_Cluster_0359: NA	HILIC-pos_Cluster_0359: NA			no chemical name		
+C18-neg_Cluster_1121: NA	C18-neg_Cluster_1121: NA			no chemical name		
+C18-neg_Cluster_0930: cholate	C00695_2	cholate	C00695	map		
+HILIC-pos_Cluster_0143: NA	HILIC-pos_Cluster_0143: NA			no chemical name		
+C18-neg_Cluster_0246: linoleic acid	C01595	linoleic acid	C01595	map		
+HILIC-pos_Cluster_0230: carnitine	C00487	carnitine	C00487	map		
+C8-pos_Cluster_2218: C54:3 TAG*	C8-pos_Cluster_2218: C54:3 TAG*	C54:3 TAG*		none		
+C18-neg_Cluster_1120: NA	C18-neg_Cluster_1120: NA			no chemical name		
+HILIC-pos_Cluster_0108: hypoxanthine	C00262	hypoxanthine	C00262	map		
+C18-neg_Cluster_1377: NA	C18-neg_Cluster_1377: NA			no chemical name		
+C8-pos_Cluster_0478: cholestenone	C00599	cholestenone	C00599	map		
+C8-pos_Cluster_2211: C54:4 TAG*	C8-pos_Cluster_2211: C54:4 TAG*	C54:4 TAG*		none		
+HILIC-pos_Cluster_0992: NA	HILIC-pos_Cluster_0992: NA			no chemical name		
+HILIC-pos_Cluster_0011: NA	HILIC-pos_Cluster_0011: NA			no chemical name		
+C8-pos_Cluster_0572: NA	C8-pos_Cluster_0572: NA			no chemical name		
+HILIC-neg_Cluster_0105: leucine	C00123	leucine	C00123	map		
+C18-neg_Cluster_2047: NA	C18-neg_Cluster_2047: NA			no chemical name		
+C8-pos_Cluster_2207: C54:5 TAG*	C8-pos_Cluster_2207: C54:5 TAG*	C54:5 TAG*		none		
+HILIC-pos_Cluster_0022: choline	C00114	choline	C00114	map		
+HILIC-pos_Cluster_0093: NA	HILIC-pos_Cluster_0093: NA			no chemical name		
+C18-neg_Cluster_0807: NA	C18-neg_Cluster_0807: NA			no chemical name		
+C8-pos_Cluster_1364: C36:2 DAG*	C8-pos_Cluster_1364: C36:2 DAG*	C36:2 DAG*		none		
+C18-neg_Cluster_0031: phenyllactate	C05607	phenyllactate	C05607	map		
+HILIC-pos_Cluster_0927: piperine	C03882	piperine	C03882	map		
+HILIC-neg_Cluster_0066: valine	C00183	valine	C00183	map		
+HILIC-neg_Cluster_0611: NA	HILIC-neg_Cluster_0611: NA			no chemical name		
+C18-neg_Cluster_0318: NA	C18-neg_Cluster_0318: NA			no chemical name		
+C8-pos_Cluster_2201: C54:6 TAG*	C8-pos_Cluster_2201: C54:6 TAG*	C54:6 TAG*		none		
+C8-pos_Cluster_1358: C36:3 DAG*	C8-pos_Cluster_1358: C36:3 DAG*	C36:3 DAG*		none		
+C18-neg_Cluster_0323: NA	C18-neg_Cluster_0323: NA			no chemical name		
+C8-pos_Cluster_0136: piperine	C03882_2	piperine	C03882	map		
+HILIC-neg_Cluster_1360: chenodeoxycholate/deoxycholate*	HILIC-neg_Cluster_1360: chenodeoxycholate/deoxycholate*	chenodeoxycholate/deoxycholate*		none		
+C18-neg_Cluster_1649: NA	C18-neg_Cluster_1649: NA			no chemical name		
+HILIC-pos_Cluster_0212: NA	HILIC-pos_Cluster_0212: NA			no chemical name		
+C8-pos_Cluster_0376: NA	C8-pos_Cluster_0376: NA			no chemical name		
+HILIC-neg_Cluster_0315: NA	HILIC-neg_Cluster_0315: NA			no chemical name		
+HILIC-neg_Cluster_0242: phenylalanine	C00079	phenylalanine	C00079	map		
+C18-neg_Cluster_2021: urobilin	C05794	urobilin	C05794	map		
+HILIC-pos_Cluster_1609: NA	HILIC-pos_Cluster_1609: NA			no chemical name		
+HILIC-neg_Cluster_0918: NA	HILIC-neg_Cluster_0918: NA			no chemical name		
+C18-neg_Cluster_0018: NA	C18-neg_Cluster_0018: NA			no chemical name		
+HILIC-pos_Cluster_0797: thiamine	C00378	thiamine	C00378	map		
+HILIC-pos_Cluster_1763: NA	HILIC-pos_Cluster_1763: NA			no chemical name		
+C8-pos_Cluster_0375: NA	C8-pos_Cluster_0375: NA			no chemical name		
+C8-pos_Cluster_0255: NA	C8-pos_Cluster_0255: NA			no chemical name		
+HILIC-neg_Cluster_0020: lactate	C00186	lactate	C00186	map		
+HILIC-pos_Cluster_0053: NA	HILIC-pos_Cluster_0053: NA			no chemical name		
+C18-neg_Cluster_1270: NA	C18-neg_Cluster_1270: NA			no chemical name		
+C18-neg_Cluster_1735: NA	C18-neg_Cluster_1735: NA			no chemical name		
+HILIC-pos_Cluster_0112: NA	HILIC-pos_Cluster_0112: NA			no chemical name		
+HILIC-neg_Cluster_1403: cholate	C00695_3	cholate	C00695	map		
+C8-pos_Cluster_0094: NA	C8-pos_Cluster_0094: NA			no chemical name		
+HILIC-neg_Cluster_0697: pentadecanoate	C16537	pentadecanoate	C16537	map		
+C8-pos_Cluster_0249: NA	C8-pos_Cluster_0249: NA			no chemical name		
+HILIC-pos_Cluster_0086: N-acetylputrescine	C02714	N-acetylputrescine	C02714	map		
+C8-pos_Cluster_0378: NA	C8-pos_Cluster_0378: NA			no chemical name		
+C18-neg_Cluster_0244: alpha-linolenic acid	C06427	alpha-linolenic acid	C06427	map		
+C18-neg_Cluster_0831: NA	C18-neg_Cluster_0831: NA			no chemical name		
+C8-pos_Cluster_2136: C52:3 TAG*	C8-pos_Cluster_2136: C52:3 TAG*	C52:3 TAG*		none		
+C8-pos_Cluster_0450: NA	C8-pos_Cluster_0450: NA			no chemical name		
+C18-neg_Cluster_1254: NA	C18-neg_Cluster_1254: NA			no chemical name		
+C8-pos_Cluster_0455: NA	C8-pos_Cluster_0455: NA			no chemical name		
+C8-pos_Cluster_0544: NA	C8-pos_Cluster_0544: NA			no chemical name		
+C8-pos_Cluster_2132: C52:4 TAG*	C8-pos_Cluster_2132: C52:4 TAG*	C52:4 TAG*		none		
+C8-pos_Cluster_2181: NA	C8-pos_Cluster_2181: NA			no chemical name		
+HILIC-neg_Cluster_0446: NA	HILIC-neg_Cluster_0446: NA			no chemical name		
+C8-pos_Cluster_0860: NA	C8-pos_Cluster_0860: NA			no chemical name		
+C18-neg_Cluster_0070: NA	C18-neg_Cluster_0070: NA			no chemical name		
+HILIC-pos_Cluster_1430: NA	HILIC-pos_Cluster_1430: NA			no chemical name		
+HILIC-pos_Cluster_0036: creatinine	C00791	creatinine	C00791	map		
+HILIC-pos_Cluster_1886: NA	HILIC-pos_Cluster_1886: NA			no chemical name		
+HILIC-pos_Cluster_0041: proline	C00148	proline	C00148	map		
+C18-neg_Cluster_1810: NA	C18-neg_Cluster_1810: NA			no chemical name		
+C18-neg_Cluster_0317: NA	C18-neg_Cluster_0317: NA			no chemical name		
+HILIC-neg_Cluster_0166: glutamate	C00302	glutamate	C00302	map		
+C8-pos_Cluster_0222: NA	C8-pos_Cluster_0222: NA			no chemical name		
+HILIC-pos_Cluster_0122: NA	HILIC-pos_Cluster_0122: NA			no chemical name		
+C18-neg_Cluster_0900: ketodeoxycholate	C18-neg_Cluster_0900: ketodeoxycholate	ketodeoxycholate		none		
+HILIC-pos_Cluster_0453: C2 carnitine	C02571	C2 carnitine	C02571	map		
+HILIC-neg_Cluster_1008: NA	HILIC-neg_Cluster_1008: NA			no chemical name		
+C8-pos_Cluster_0395: NA	C8-pos_Cluster_0395: NA			no chemical name		
+C8-pos_Cluster_2140: C52:2 TAG*	C8-pos_Cluster_2140: C52:2 TAG*	C52:2 TAG*		none		
+C18-neg_Cluster_1329: NA	C18-neg_Cluster_1329: NA			no chemical name		
+HILIC-pos_Cluster_0082: N-methylproline	HILIC-pos_Cluster_0082: N-methylproline	N-methylproline		none		
+HILIC-pos_Cluster_0611: NA	HILIC-pos_Cluster_0611: NA			no chemical name		
+HILIC-pos_Cluster_0817: atenolol	C13235	atenolol	C13235	map		
+C8-pos_Cluster_1882: NA	C8-pos_Cluster_1882: NA			no chemical name		
+C18-neg_Cluster_1197: glycoursodeoxycholic acid	C18-neg_Cluster_1197: glycoursodeoxycholic acid	glycoursodeoxycholic acid		none		
+HILIC-neg_Cluster_1303: lithocholate	C03990	lithocholate	C03990	map		
+HILIC-neg_Cluster_0395: NA	HILIC-neg_Cluster_0395: NA			no chemical name		
+HILIC-pos_Cluster_0248: phenylalanine	C00079_2	phenylalanine	C00079	map		
+C8-pos_Cluster_1431: NA	C8-pos_Cluster_1431: NA			no chemical name		
+C18-neg_Cluster_1109: NA	C18-neg_Cluster_1109: NA			no chemical name		
+C18-neg_Cluster_0924: NA	C18-neg_Cluster_0924: NA			no chemical name		
+C8-pos_Cluster_0878: C16:0 LPC	C04230	C16:0 LPC	C04230	name match: local maps	exact	C16:0 LPC
+C18-neg_Cluster_0219: 2-hydroxyhexadecanoate	C18-neg_Cluster_0219: 2-hydroxyhexadecanoate	2-hydroxyhexadecanoate		none		
+HILIC-neg_Cluster_0981: NA	HILIC-neg_Cluster_0981: NA			no chemical name		
+HILIC-pos_Cluster_0157: lysine	C00047	lysine	C00047	map		
+C18-neg_Cluster_0037: NA	C18-neg_Cluster_0037: NA			no chemical name		
+C8-pos_Cluster_1335: NA	C8-pos_Cluster_1335: NA			no chemical name		
+HILIC-neg_Cluster_0069: succite	C00042	succite	C00042	map		
+HILIC-pos_Cluster_1307: NA	HILIC-pos_Cluster_1307: NA			no chemical name		
+C18-neg_Cluster_0072: NA	C18-neg_Cluster_0072: NA			no chemical name		
+C8-pos_Cluster_0481: NA	C8-pos_Cluster_0481: NA			no chemical name		
+HILIC-pos_Cluster_0142: NA	HILIC-pos_Cluster_0142: NA			no chemical name		
+C18-neg_Cluster_1225: NA	C18-neg_Cluster_1225: NA			no chemical name		
+C8-pos_Cluster_0585: NA	C8-pos_Cluster_0585: NA			no chemical name		
+C18-neg_Cluster_1743: NA	C18-neg_Cluster_1743: NA			no chemical name		
+C8-pos_Cluster_2194: NA	C8-pos_Cluster_2194: NA			no chemical name		
+C18-neg_Cluster_1323: NA	C18-neg_Cluster_1323: NA			no chemical name		
+C18-neg_Cluster_0010: NA	C18-neg_Cluster_0010: NA			no chemical name		
+C18-neg_Cluster_1379: NA	C18-neg_Cluster_1379: NA			no chemical name		
+C8-pos_Cluster_1079: NA	C8-pos_Cluster_1079: NA			no chemical name		
+C18-neg_Cluster_1129: chenodeoxycholate	C02528	chenodeoxycholate	C02528	map		
+HILIC-pos_Cluster_1994: NA	HILIC-pos_Cluster_1994: NA			no chemical name		
+HILIC-pos_Cluster_0091: leucine	C00123_2	leucine	C00123	map		
+C8-pos_Cluster_1570: NA	C8-pos_Cluster_1570: NA			no chemical name		
+C18-neg_Cluster_0016: NA	C18-neg_Cluster_0016: NA			no chemical name		
+HILIC-pos_Cluster_0196: NA	HILIC-pos_Cluster_0196: NA			no chemical name		
+HILIC-pos_Cluster_0182: NA	HILIC-pos_Cluster_0182: NA			no chemical name		
+C8-pos_Cluster_0311: NA	C8-pos_Cluster_0311: NA			no chemical name		
+HILIC-neg_Cluster_0475: NA	HILIC-neg_Cluster_0475: NA			no chemical name		
+HILIC-pos_Cluster_0090: creatine	C00300	creatine	C00300	map		
+C18-neg_Cluster_1114: NA	C18-neg_Cluster_1114: NA			no chemical name		
+HILIC-neg_Cluster_0813: NA	HILIC-neg_Cluster_0813: NA			no chemical name		
+C8-pos_Cluster_0564: NA	C8-pos_Cluster_0564: NA			no chemical name		
+HILIC-pos_Cluster_0152: acetylcholine	C01996	acetylcholine	C01996	map		
