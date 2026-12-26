@@ -11,10 +11,11 @@ Input   data/raw/<dataset>/metadata.tsv, species.tsv, mtb.tsv, mtb.map.tsv
         data/external/kegg/compound_list.tsv   KEGG's compound names; downloaded on the first
                                                run from https://rest.kegg.jp/list/compound
                                                (KEGG does not allow redistributing it)
-Output  data/final_data/mtb_kegg/<dataset>_mtb_kegg.tsv       step 1: mtb.tsv, columns renamed
-        data/final_data/mtb_kegg/<dataset>_kegg_mapping.tsv   step 1: per column, old name,
-                                                              new name and how it was found
-        data/final_data/combined/<dataset>_combined.tsv       step 2: clinical | species | metabolites
+Output  (in this folder)
+        mtb_kegg/<dataset>_mtb_kegg.tsv       step 1: mtb.tsv, columns renamed
+        mtb_kegg/<dataset>_kegg_mapping.tsv   step 1: per column, old name,
+                                              new name and how it was found
+        combined/<dataset>_combined.tsv       step 2: clinical | species | metabolites
 
 Step 1, how a column gets its KEGG ID (the first rule that works):
   1. map          the 'KEGG' column of the dataset's own mtb.map.tsv
@@ -58,8 +59,8 @@ sys.path.insert(0, str(HERE.parent))
 import config  # noqa: E402
 
 RAW_DIR = config.RAW_DIR
-KEGG_DIR = config.FINAL_DIR / 'mtb_kegg'
-COMBINED_DIR = config.FINAL_DIR / 'combined'
+KEGG_DIR = HERE / 'mtb_kegg'
+COMBINED_DIR = HERE / 'combined'
 KEGG_LIST = config.EXTERNAL_DIR / 'kegg' / 'compound_list.tsv'
 KEGG_URL = 'https://rest.kegg.jp/list/compound'
 KEGG_RE = re.compile(r'^(C\d{5})(?:_|$)')
