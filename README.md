@@ -10,7 +10,7 @@ The score is the Mantel correlation with the course ground truth (StandardScaler
 01_data_processing/    loading, normalization, shared functions; writes data/final_data
 02_exploration/        exploration of the data
 03_model_comparison/   baselines and simple models (mean, KNN, Ridge, RF, boosting, ...)
-04_data_processing_kegg/  metabolite columns renamed to KEGG IDs; writes data/final_data/mtb_kegg
+04_data_processing_kegg/  metabolite columns -> KEGG IDs, then one table per dataset (clinical + species + metabolites)
 data/                  raw course data, outside sources, and the processed data
 ```
 

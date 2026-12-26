@@ -20,7 +20,7 @@ for p in $PARTS; do
       echo "== 3. model comparison"
       (cd 03_model_comparison && mkdir -p results && python3 model_comparison.py > results/model_comparison_log.txt) ;;
     4)
-      echo "== 4. metabolite columns -> KEGG IDs"
-      (cd 04_data_processing_kegg && mkdir -p results && python3 kegg_rename.py > results/kegg_rename_log.txt) ;;
+      echo "== 4. metabolite columns -> KEGG IDs; clinical + species + metabolites per dataset"
+      (cd 04_data_processing_kegg && python3 build_kegg_combined.py) ;;
   esac
 done
