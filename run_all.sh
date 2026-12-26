@@ -21,6 +21,7 @@ for p in $PARTS; do
       (cd 03_model_comparison && mkdir -p results && python3 model_comparison.py > results/model_comparison_log.txt) ;;
     4)
       echo "== 4. metabolite columns -> KEGG IDs; clinical + species + metabolites per dataset"
-      (cd 04_data_processing_kegg && python3 build_kegg_combined.py) ;;
+      (cd 04_data_processing_kegg/01_kegg_column_names && python3 kegg_column_names.py)
+      (cd 04_data_processing_kegg/02_combine_clinical_species_metabolites && python3 combine_tables.py) ;;
   esac
 done
