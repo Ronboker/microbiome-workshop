@@ -26,6 +26,7 @@ for p in $PARTS; do
       (cd 04_data_processing_kegg/03_merge_all_datasets && python3 merge_all_datasets.py)
       (cd 04_data_processing_kegg/04_complete_samples_zero_filled && python3 complete_samples_zero_filled.py)
       (cd 04_data_processing_kegg/05_train_validation_test_split && python3 split_train_validation_test.py)
-      (cd 04_data_processing_kegg/06_log_zscore_per_dataset && python3 log_zscore_per_dataset.py) ;;
+      (cd 04_data_processing_kegg/06_log_zscore_per_dataset && python3 log_zscore_per_dataset.py)
+      (cd 04_data_processing_kegg/07_grape_graph_train && python3 grape_graph_train.py) ;;
   esac
 done
