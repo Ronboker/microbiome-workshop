@@ -10,7 +10,9 @@ The score is the Mantel correlation with the course ground truth (StandardScaler
 01_data_processing/    loading, normalization, shared functions; writes data/final_data
 02_exploration/        exploration of the data
 03_model_comparison/   baselines and simple models (mean, KNN, Ridge, RF, boosting, ...)
-04_data_processing_kegg/  metabolite columns -> KEGG IDs, then one table per dataset (clinical + species + metabolites)
+04_data_processing_kegg/  metabolite columns -> KEGG IDs, tables per dataset and merged, train/validation/test split,
+                          log + z-score per dataset, GRAPE graph matrices (one folder per step)
+05_train_the_model/    GRAPE code (MIT, github.com/maxiaoba/GRAPE) with a whole-omic mask; run in Colab
 data/                  raw course data, outside sources, and the processed data
 ```
 
