@@ -56,16 +56,16 @@ def read_text(path):
     return pd.read_csv(path, sep='\t', dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)
 
 
-def main():
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    parts = {p: read_text(STEP5 / f'{p}.tsv') for p in PARTS}
-    feats = read_text(STEP3 / 'feature_table.tsv')
-    feats['datasets'] = feats['datasets'].str.split(';')
+def log_zscore(parts, feats, fit='train'):
+    """log + z-score every measured feature per dataset, with the numbers learned from parts[fit].
+    parts  {name: table as read by read_text}, all with the same columns
+    feats  feature_table.tsv of step 3, with 'datasets' already split into lists
+    Returns x and z ({name: DataFrame of the feature columns, raw / transformed}),
+    stats (one row per dataset x measured feature, as zscore_stats.tsv) and constant
+    ([(dataset, feature)] constant in parts[fit]). Also used by step 9 (CV folds)."""
+    names = list(parts)
     feature_cols = feats['column'].tolist()
     kind_of = dict(zip(feats['column'], feats['type']))
-    clinical_cols = [c for c in parts['train'].columns if c not in set(feature_cols)]
-    for t in parts.values():
-        assert t.columns.tolist() == clinical_cols + feature_cols
 
     # features as numbers (step 4 left no empty feature cell)
     x = {p: t[feature_cols].astype(float) for p, t in parts.items()}
@@ -74,18 +74,18 @@ def main():
     z = {p: v.copy() for p, v in x.items()}
 
     stats, constant = [], []
-    for ds in parts['train']['Dataset'].unique():
+    for ds in parts[fit]['Dataset'].unique():
         cols = [c for c, d in zip(feats['column'], feats['datasets']) if ds in d]
-        train_rows = parts['train']['Dataset'] == ds
-        xt = x['train'].loc[train_rows, cols]
+        train_rows = parts[fit]['Dataset'] == ds
+        xt = x[fit].loc[train_rows, cols]
         offset = xt.where(xt > 0).min() / 2               # NaN when the feature is 0 in all of train
-        logged = {p: np.log(x[p].loc[parts[p]['Dataset'] == ds, cols] + offset) for p in PARTS}
-        mean = logged['train'].mean()
-        std = logged['train'].std(ddof=0)
+        logged = {p: np.log(x[p].loc[parts[p]['Dataset'] == ds, cols] + offset) for p in names}
+        mean = logged[fit].mean()
+        std = logged[fit].std(ddof=0)
         const = std.index[~(std > 0)].tolist()              # std 0, or NaN (no c)
         constant += [(ds, c) for c in const]
         scaled = [c for c in cols if c not in const]
-        for p in PARTS:
+        for p in names:
             rows = parts[p]['Dataset'] == ds
             z[p].loc[rows, scaled] = (logged[p][scaled] - mean[scaled]) / std[scaled]
             z[p].loc[rows, const] = 0.0
@@ -98,23 +98,37 @@ def main():
                                    'std': std.where(keep).values, 'n_train': int(train_rows.sum())}))
 
         # ---- checks for this dataset
-        zt = z['train'].loc[train_rows, scaled]
+        zt = z[fit].loc[train_rows, scaled]
         assert np.allclose(zt.mean(), 0, atol=1e-9) and np.allclose(zt.std(ddof=0), 1, atol=1e-9), ds
-        for p in PARTS:
+        for p in names:
             rows = parts[p]['Dataset'] == ds
             back = np.exp(z[p].loc[rows, scaled] * std[scaled] + mean[scaled]) - offset[scaled]
             orig = x[p].loc[rows, scaled]
             assert ((back - orig).abs() <= 1e-9 * (orig + offset[scaled])).all().all(), (ds, p)
+    for p in names:
+        assert z[p].notna().all().all() and np.isfinite(z[p].to_numpy()).all(), f'{p}: NaN/inf'
+    return x, z, pd.concat(stats), constant
+
+
+def main():
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    parts = {p: read_text(STEP5 / f'{p}.tsv') for p in PARTS}
+    feats = read_text(STEP3 / 'feature_table.tsv')
+    feats['datasets'] = feats['datasets'].str.split(';')
+    feature_cols = feats['column'].tolist()
+    clinical_cols = [c for c in parts['train'].columns if c not in set(feature_cols)]
+    for t in parts.values():
+        assert t.columns.tolist() == clinical_cols + feature_cols
+    x, z, stats, constant = log_zscore(parts, feats, fit='train')
 
     for p, t in parts.items():
-        assert z[p].notna().all().all() and np.isfinite(z[p].to_numpy()).all(), f'{p}: NaN/inf'
         out = pd.concat([t[clinical_cols], z[p]], axis=1)
         assert out[clinical_cols].equals(t[clinical_cols]) and len(out) == len(t)
         out.to_csv(OUT_DIR / f'{p}.tsv', sep='\t', index=False, quoting=csv.QUOTE_NONE)
-    pd.concat(stats).to_csv(OUT_DIR / 'zscore_stats.tsv', sep='\t', index=False)
+    stats.to_csv(OUT_DIR / 'zscore_stats.tsv', sep='\t', index=False)
 
     print('samples per part:', {p: len(t) for p, t in parts.items()})
-    print('dataset x feature pairs scaled:', sum(len(s) for s in stats) - len(constant))
+    print('dataset x feature pairs scaled:', len(stats) - len(constant))
     print(f'constant in train (std = 0), set to 0 in all parts: {len(constant)}')
     for ds, c in constant:
         nonzero = {p: int((x[p].loc[parts[p]['Dataset'] == ds, c] != 0).sum()) for p in PARTS}

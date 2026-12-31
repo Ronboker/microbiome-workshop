@@ -40,15 +40,16 @@ def read_text(path):
     return pd.read_csv(path, sep='\t', dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)
 
 
-def split_subjects(sizes, rng):
+def split_subjects(sizes, rng, fractions=FRACTIONS):
     """sizes: number of samples of each subject (Series, index = subject).
-    Returns {subject: part}, each part getting close to its fraction of the samples."""
+    Returns {subject: part}, each part getting close to its fraction of the samples.
+    (Also used by step 9 for the CV folds, with other fractions.)"""
     order = sizes.sample(frac=1, random_state=rng.integers(2**32)).sort_values(ascending=False, kind='stable')
-    target = {p: f * sizes.sum() for p, f in FRACTIONS.items()}
-    have = dict.fromkeys(FRACTIONS, 0)
+    target = {p: f * sizes.sum() for p, f in fractions.items()}
+    have = dict.fromkeys(fractions, 0)
     out = {}
     for subject, n in order.items():
-        part = max(FRACTIONS, key=lambda p: target[p] - have[p])   # furthest below its target
+        part = max(fractions, key=lambda p: target[p] - have[p])   # furthest below its target
         out[subject] = part
         have[part] += n
     return out

@@ -11,3 +11,4 @@ catboost_info/
 
 # GRAPE training runs (05_train_the_model/train_omics.py writes them here)
 05_train_the_model/omics/
+05_train_the_model/cv_runs/
